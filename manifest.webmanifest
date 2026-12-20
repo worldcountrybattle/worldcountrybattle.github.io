@@ -1,0 +1,18 @@
+{
+  "name": "World Country Battle — Play & Earn",
+  "short_name": "Country Battle",
+  "description": "Play 17 fun games, invite friends, earn points, join country leaderboards and community seasons.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1236",
+  "theme_color": "#4b2fb3",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Arena Brawl</title>
+<style>
+body{background:#07090f;color:#fff;font-family:sans-serif;margin:0}
+.top{display:flex;justify-content:space-between;padding:10px;background:#111827}
+.card{background:#111827;border:1px solid #374151;border-radius:14px;padding:12px;margin:10px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+button{border:none;border-radius:8px;padding:10px;font-weight:900;cursor:pointer;color:#fff}
+.arena{background:linear-gradient(to bottom,#3aa7ff 0%,#7ec8ff 18%,#8fd14f 18%,#6db83a 35%,#e8d18a 35%,#f5e6a8 100%);height:260px;position:relative;border:3px solid #5a3d1a;border-radius:16px;overflow:hidden}
+.fighter{position:absolute;font-size:42px;top:130px}
+</style>
+</head>
+<body>
+<div class="top">
+<button style="background:#374151" onclick="location.href='index.html'">BACK</button>
+<b style="color:#fbbf24">ARENA BRAWL - BRAWLS ARENA</b>
+<span id="coins">COINS 200</span>
+</div>
+<div id="lobby">
+<div class="card"><b>WARRIOR SKINS</b><p>Iron Knight | Crimson | Shadow | Golden</p></div>
+<div class="card"><b>LEVELS 1-20 / 3000</b><div class="grid5" id="levels"></div></div>
+</div>
+<div id="fight" style="display:none;padding:10px">
+<button style="background:#374151" onclick="showLobby()">EXIT</button>
+<b id="fightTitle">LEVEL 1</b>
+<div class="arena" id="arenaBox">
+<div style="position:absolute;left:12px;top:150px;font-size:30px">📦</div>
+<div style="position:absolute;right:14px;top:160px;font-size:30px">📦</div>
+<div id="me" class="fighter" style="left:20px">🦸</div>
+<div id="enemy" class="fighter" style="left:260px">🥷</div>
+<div style="position:absolute;bottom:6px;left:0;right:0;text-align:center"><span id="log" style="background:#000a;padding:4px 10px;border-radius:8px">FIGHT!</span></div>
+</div>
+<p>YOU <span id="myHp">100</span> | ENEMY <span id="enHp">100</span></p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px">
+<button style="background:#1f2937" onclick="moveMe(-35)">⬅️</button>
+<button style="background:#1f2937" onclick="moveMe(35)">➡️</button>
+<button style="background:#f59e0b;color:#000" onclick="hit()">STRIKE</button>
+<button style="background:#059669" onclick="heal()">HEAL</button>
+</div>
+</div>
+<script>
+var unl=1;
+var myHp=100;
+var enHp=100;
+var myX=20;
+var enX=260;
+var lvl=1;
+function buildLevels(){
+var h="";
+for(var i=1;i<=20;i++){
+var open=i<=unl;
+h+='<button onclick="startFight('+i+')" style="background:'+(open?'#064e3b':'#111827')+'">'+(open?'PLAY '+i:'LOCK '+i)+'</button>';
+}
+document.getElementById("levels").innerHTML=h;
+}
+function showLobby(){
+document.getElementById("lobby").style.display="block";
+document.getElementById("fight").style.display="none";
+buildLevels();
+}
+function startFight(n){
+lvl=n;
+myHp=100;
+enHp=100+n*10;
+myX=20;
+enX=260;
+document.getElementById("lobby").style.display="none";
+document.getElementById("fight").style.display="block";
+document.getElementById("fightTitle").innerText="LEVEL "+n+" / 3000";
+update();
+}
+function update(){
+document.getElementById("myHp").innerText=myHp;
+document.getElementById("enHp").innerText=enHp;
+document.getElementById("me").style.left=myX+"px";
+document.getElementById("enemy").style.left=enX+"px";
+}
+function moveMe(d){
+myX=myX+d;
+if(myX<5){myX=5}
+if(myX>290){myX=290}
+document.getElementById("log").innerText="Moved!";
+update();
+}
+function hit(){
+enHp=enHp-25;
+myX=myX+20;
+if(enHp<=0){
+alert("YOU WIN! +80 COINS");
+unl=unl+1;
+if(unl>3000){unl=3000}
+showLobby();
+return;
+}
+myHp=myHp-10;
+if(myHp<=0){
+alert("YOU LOSE");
+showLobby();
+return;
+}
+document.getElementById("log").innerText="STRIKE! -25 HP";
+update();
+}
+function heal(){
+myHp=myHp+20;
+if(myHp>100){myHp=100}
+document.getElementById("log").innerText="HEAL +20";
+update();
+}
+buildLevels();
+</script>
+<script src="wcb-fix.js"></script>
+<script src="pi-hub.js"></script>
+<script src="monetag-real.js"></script>
+<script src="ads-master.js"></script>
+</body>
+</html>
