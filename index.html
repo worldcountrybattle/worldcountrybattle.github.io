@@ -472,7 +472,7 @@ details.card summary::after{content:"  ▾";color:var(--purple)}
 
 /* Inside Pi Browser: Pi SDK login + Pi transactions only. */
 html.wcb-pi-browser [data-nonpi-only]{display:none!important}
-</style>
+.gthumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:28px 0 2px;border:2px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(0,0,0,.25);display:block}.game .emoji{display:none}.game h3{margin-top:10px}</style>
 </head>
 <body class="locked">
 <div class="app" id="app">
@@ -1784,6 +1784,7 @@ var games=[
  {cat:3,e:"🎱",n:"8-Ball Billiards — Social Club",c:"g12",meta:"1v1 · pot table · invite",st:"🧪 Ready — please test",test:1,b:"▶ Open table · Invite",m:POT,d:"Inside Social Club Hub: 1v1 8-ball with aim guideline, power slider and pocket physics.",h:"How to Play: aim with the guideline, set power, shoot. Pocket your group, then the 8-ball to win the pot."},
  {cat:3,e:"🎱",n:"Bingo Plus — Social Club",c:"g18",meta:"4 players · 1/2/4 cards · pot",st:"🧪 Ready — please test",test:1,b:"▶ Open room · Invite",m:"🏆 <b>Bingo Plus pot:</b> stake Game Points per card (Bronze 10 · Silver 25 · Gold 50 · Diamond 100), choose 1, 2 or 4 cards, winner takes the pot. Create a private room + invite link; 60-second countdown for active users, then CPU fills empty seats. Pi and Non-Pi rooms separate — Game Points only, never money/Pi.",d:"Inside Social Club Hub: 75-ball Bingo Plus, glossy balls, 1/2/4 cards, invite room with 60-second countdown.",h:"How to Play: choose room and 1, 2 or 4 cards. Balls draw every 2 seconds — tap called numbers or use Auto-Mark. Complete one full line, then tap BINGO! Wrong claim locks 5 seconds."}
 ];
+var gameThumbs=["assets/wallpapers/arena-brawl.svg","assets/wallpapers/dragon-wings.svg","assets/wallpapers/country-legends-moba.svg","assets/wallpapers/hero-rescue.svg","assets/wallpapers/jump-hero.svg","assets/wallpapers/block-craft.svg","assets/wallpapers/bubble-epic.svg","assets/wallpapers/jam-bus-sandfall.svg","assets/wallpapers/math-algebra.svg","assets/wallpapers/candy-kingdom.svg","assets/wallpapers/snake-arena.svg","assets/wallpapers/zombie-dash.svg","assets/wallpapers/zombie-survival.svg","assets/wallpapers/tongits.svg","assets/wallpapers/poker.svg","assets/wallpapers/mahjong.svg","assets/wallpapers/billiards.svg","assets/wallpapers/bingo-plus.svg"];
 window.__ensureGames=function(){
   if(built.games)return;built.games=true;
   var html="";
@@ -1795,7 +1796,7 @@ window.__ensureGames=function(){
     }
     html+='<div class="games">'+inCat.map(function(x){
       var g=x.g;
-      return '<article class="game '+g.c+'" data-game="'+x.i+'" tabindex="0" role="button" aria-label="'+g.n+' — '+g.st+'"><span class="gnum">#'+(x.i+1)+' of 18</span><span class="lvl">'+g.meta+'</span><div class="emoji">'+g.e+'</div><h3>'+g.n+'</h3><p>'+g.d+'</p><span class="status'+(g.test?" test":"")+'">'+g.st+'</span><button type="button" class="play" data-game="'+x.i+'">'+g.b+'</button></article>';
+      return '<article class="game '+g.c+'" data-game="'+x.i+'" tabindex="0" role="button" aria-label="'+g.n+' — '+g.st+'"><span class="gnum">#'+(x.i+1)+' of 18</span><span class="lvl">'+g.meta+'</span><img class="gthumb" src="'+gameThumbs[x.i]+'" alt="" loading="lazy" decoding="async"><div class="emoji">'+g.e+'</div><h3>'+g.n+'</h3><p>'+g.d+'</p><span class="status'+(g.test?" test":"")+'">'+g.st+'</span><button type="button" class="play" data-game="'+x.i+'">'+g.b+'</button></article>';
     }).join("")+'</div>';
   });
   $("#gameGrid").innerHTML=html;
