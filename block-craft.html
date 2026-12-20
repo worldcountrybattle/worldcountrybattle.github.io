@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Block Craft 3D - World Country Battle</title>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;}
+body{background:#090d16;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden;touch-action:none;}
+#hud{position:fixed;top:0;left:0;width:100%;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:linear-gradient(180deg,rgba(0,0,0,0.8),transparent);}
+.pill{background:rgba(15,23,42,0.9);border:1px solid #10b981;padding:5px 11px;border-radius:20px;font-weight:700;font-size:12px;color:#a7f3d0;}
+.btn-top{background:#1e293b;border:1px solid #475569;color:#fff;padding:6px 10px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;}
+  #overlay{position:fixed;inset:0;background:rgba(5,8,15,0.9);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;}
+.card{background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid #10b981;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.85);}
+.card h1{font-size:21px;color:#34d399;margin-bottom:6px;text-transform:uppercase;}
+.btn{width:100%;padding:12px;margin-top:9px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;}
+.btn-play{background:linear-gradient(90deg,#10b981,#059669);box-shadow:0 4px 12px rgba(16,185,129,0.4);}
+.btn-ad{background:linear-gradient(90deg,#f59e0b,#d97706);}
+.btn-shop{background:linear-gradient(90deg,#3b82f6,#2563eb);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-height:170px;overflow-y:auto;}
+.item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:12px;}
+.item.active{border-color:#34d399;background:#064e3b;}
+#dropBtn{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:14px 32px;border-radius:30px;background:linear-gradient(90deg,#10b981,#059669);border:3px solid #a7f3d0;color:#fff;font-weight:900;font-size:15px;z-index:12;box-shadow:0 0 20px rgba(16,185,129,0.7);}
+</style>
+</head>
+<body>
+  <div id="hud">
+  <div class="pill">LVL <span id="lvlTxt">1</span>/3000</div>
+  <div class="pill">🧱 <span id="ptsTxt">0</span> | 🎯 <span id="goalTxt">10</span></div>
+  <div><button class="btn-top" id="muteBtn" onclick="toggleMute()">🔊</button> <button class="btn-top" onclick="location.href='index.html'">🏠</button></div>
+</div>
+<button id="dropBtn" ontouchstart="dropBlock()" onclick="dropBlock()">🧱 DROP BLOCK</button>
+<div id="overlay"><div class="card" id="modalBox"></div></div>
+<script>
+const SB_URL="https://supabase.co",SB_KEY="sb_publishable_5DAOoE8u_sy4hCoZfHTWsQ_3tecHuRx";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const MONETAG_VIDEO="https://otieu.com",MONETAG_VIGNETTE="12339774",CPAGRIP_URL="https://trianglerockers.com";
+const TEXTURES=[{id:0,name:"Emerald Stone",col:0x10b981,cost:0},{id:1,name:"Ruby Brick",col:0xef4444,cost:600},{id:2,name:"Royal Gold",col:0xfbbf24,cost:1600},{id:3,name:"Diamond Crystal",col:0x38bdf8,cost:3200}];
+let user=JSON.parse(localStorage.getItem("wcb_user")||"null")||{username:"Guest",country:"PH",points:0};
+let st=JSON.parse(localStorage.getItem("bc_save")||'{"lvl":1,"best":0,"tex":0,"owned":[0]}'),muted=false;
+  function triggerAd(type,cb){let u=type==="offer"?CPAGRIP_URL:(type==="vignette"?MONETAG_VIDEO+"?z="+MONETAG_VIGNETTE:MONETAG_VIDEO);window.open(u,"_blank");setTimeout(()=>{if(cb)cb();},2500);}
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+function sfx(f,t,d){if(muted)return;let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.14,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}
+function toggleMute(){muted=!muted;document.getElementById("muteBtn").innerText=muted?"🔇":"🔊";}
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090d16,0.025);
+const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,100);cam.position.set(4.5,5.5,7.5);cam.lookAt(0,1.5,0);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(ren.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff,0.65));const dl=new THREE.DirectionalLight(0xd1fae5,1.25);dl.position.set(6,12,8);scene.add(dl);
+let playing=false,score=0,stack=[],cur=null,dir=1,axis="x",curW=2.6,curD=2.6,goal=10,parts=[];
+function makeBox(w,d,y,col){const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.45,d),new THREE.MeshStandardMaterial({color:col,roughness:0.3,metalness:0.2}));m.position.y=y;scene.add(m);return m;}
+function burst(pos,col){for(let i=0;i<10;i++){let p=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,0.12),new THREE.MeshBasicMaterial({color:col}));p.position.copy(pos);p.userData={v:new THREE.Vector3((Math.random()-0.5)*0.22,Math.random()*0.2,(Math.random()-0.5)*0.22),l:18};scene.add(p);parts.push(p);}}
+function spawnNext(){
+  let y=stack.length*0.45,col=TEXTURES[st.tex].col;axis=stack.length%2===0?"x":"z";
+  cur=makeBox(curW,curD,y,col);let prev=stack[stack.length-1];cur.position.x=axis==="x"?-3.5:prev.position.x;cur.position.z=axis==="z"?-3.5:prev.position.z;dir=1;
+    }
+  function dropBlock(){
+  if(!playing||!cur)return;
+  if(actx.state==="suspended")actx.resume();
+  let prev=stack[stack.length-1],diff=axis==="x"?cur.position.x-prev.position.x:cur.position.z-prev.position.z;
+  let size=axis==="x"?curW:curD,ov=size-Math.abs(diff);
+  if(ov<=0.08){scene.remove(cur);cur=null;sfx(150,"sawtooth",0.35);gameOver();return;}
+  if(Math.abs(diff)<0.12){cur.position.x=prev.position.x;cur.position.z=prev.position.z;score+=40;sfx(780,"sine",0.15);burst(cur.position,0xfacc15);}else{score+=20;sfx(480,"triangle",0.12);if(axis==="x"){curW=ov;cur.scale.x=curW/2.6;cur.position.x=prev.position.x+diff/2;}else{curD=ov;cur.scale.z=curD/2.6;cur.position.z=prev.position.z+diff/2;}}
+      stack.push(cur);updateHUD();
+  if(stack.length-1>=goal){winLevel();return;}
+  spawnNext();
+}
+function updateHUD(){document.getElementById("lvlTxt").innerText=st.lvl;document.getElementById("ptsTxt").innerText=score;document.getElementById("goalTxt").innerText=Math.max(0,goal-(stack.length-1));}
+function showMenu(){
+  playing=false;const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+    mb.innerHTML=`<h1>🧱 Block Craft 3D</h1><p style="font-size:13px;color:#cbd5e1">Level <b>${st.lvl}</b> / 3,000 • Best: <b>${st.best}</b></p><button class="btn btn-play" onclick="startGame(false)">▶ BUILD LEVEL ${st.lvl}</button><button class="btn btn-shop" onclick="openShop()">💎 BLOCK TEXTURES</button><button class="btn btn-ad" onclick="triggerAd('offer',()=>{user.points+=150;saveAll();alert('+150 PTS Bonus Added!');})">🎁 SUPER BONUS (CPAgrip)</button>`;
+}
+function openShop(){
+  const mb=document.getElementById("modalBox");
+  let h=`<h1>💎 Block Textures</h1><p style="font-size:12px;color:#94a3b8">Points: <b>${user.points}</b></p><div class="grid">`;
+  TEXTURES.forEach(t=>{let ow=st.owned.includes(t.id);h+=`<div class="item ${st.tex===t.id?'active':''}" onclick="buyTex(${t.id})"><b>${t.name}</b><br>${ow?(st.tex===t.id?'✅ Equipped':'Equip'):'🔥 '+t.cost+' PTS'}</div>`;});
+  mb.innerHTML=h+`</div><button class="btn btn-play" onclick="showMenu()">⬅ BACK</button>`;
+}
+  function buyTex(id){let t=TEXTURES[id];if(st.owned.includes(id)){st.tex=id;saveAll();openShop();}else if(user.points>=t.cost){user.points-=t.cost;st.owned.push(id);st.tex=id;sfx(750,"sine",0.2);saveAll();openShop();}else alert("Not enough points!");}
+function startGame(revive){
+  document.getElementById("overlay").style.display="none";
+  if(!revive){score=0;stack.forEach(b=>scene.remove(b));stack=[];curW=2.6;curD=2.6;goal=8+Math.min(Math.floor(st.lvl/15),20);stack.push(makeBox(curW,curD,0,0x334155));}else{curW=Math.max(curW,1.5);curD=Math.max(curD,1.5);}
+  updateHUD();spawnNext();playing=true;
+}
+function winLevel(){
+    playing=false;sfx(820,"sine",0.3);score+=st.lvl*10;if(st.lvl<3000)st.lvl++;
+  const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>🏰 Tower Complete!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p><button class="btn btn-shop" onclick="triggerAd('vignette',()=>{score*=2;finishRun();})">✨ WATCH AD: 2X SCORE & CLAIM</button><button class="btn btn-play" onclick="finishRun()">✅ CLAIM & NEXT LEVEL</button>`;
+}
+function gameOver(){
+  playing=false;const ov=document.getElementById("overlay"),mb=document.getElementById("modalBox");ov.style.display="flex";
+  mb.innerHTML=`<h1>💥 Block Missed!</h1><p style="font-size:13px">Score: <b>${score}</b> PTS</p><button class="btn btn-ad" onclick="triggerAd('video',()=>startGame(true))">🎬 WATCH VIDEO AD: EXTRA LIFE & SAVE PTS</button><button class="btn btn-play" onclick="finishRun()">✅ SAVE SCORE & MENU</button>`;
+}
+  async function finishRun(){if(score>st.best)st.best=score;user.points=(user.points||0)+score;score=0;saveAll();if(sb&&user.username!=="Guest"){try{await sb.from("game_scores").upsert({username:user.username,country:user.country,game:"block-craft",score:st.best},{onConflict:"username,game"});}catch(e){}}showMenu();}
+function saveAll(){localStorage.setItem("bc_save",JSON.stringify(st));localStorage.setItem("wcb_user",JSON.stringify(user));}
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+function animate(){
+  requestAnimationFrame(animate);let spd=0.06+Math.min(st.lvl*0.00025,0.12);
+  if(playing&&cur){cur.position[axis]+=dir*spd;if(cur.position[axis]>3.6)dir=-1;if(cur.position[axis]<-3.6)dir=1;cam.position.y+=(stack.length*0.45+5.5-cam.position.y)*0.08;cam.lookAt(0,stack.length*0.45,0);}
+  parts.forEach((p,i)=>{p.position.add(p.userData.v);if(--p.userData.l<=0){scene.remove(p);parts.splice(i,1);}});ren.render(scene,cam);
+  }
+showMenu();animate();</script></body></html>
+<script src="wcb-fix.js"></script>
+<script src="pi-hub.js"></script>
+<script src="games-3d.js"></script>
+<script src="wcb-upgrade.js"></script>
+<script src="monetag-real.js"></script>
+<script src="ads-master.js"></script>
+<script src="games-3d-fix.js"></script>
+<script src="adult-aaa-3d.js"></script>
