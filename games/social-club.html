@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Social Card Tile Club</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--teal:#0b8577;--gold:#ffc93c;--ink:#fff;--mut:#d8ccff;--vw:100vw;--vh:100dvh;--stageW:var(--vw);--stageH:var(--vh)}
+@media(orientation:portrait){:root{--stageW:var(--vh);--stageH:var(--vw)}}
+html,body{margin:0;padding:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;
+ background:
+  radial-gradient(70% 45% at 50% -5%,rgba(255,201,60,.28),transparent 60%),
+  radial-gradient(90% 60% at 50% 108%,rgba(20,184,162,.35),transparent 62%),
+  radial-gradient(120% 90% at 50% 0%,#5b2ea6 0%,#341763 52%,#170838 100%)}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:38px;padding:8px 16px;font-weight:800}
+button:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(180deg,#ffd95e,#f5a623);color:#4a2c00;box-shadow:0 3px 0 #b97a0e}
+.btn-teal{background:#0e9a8a;color:#fff;box-shadow:0 3px 0 #06685c}
+.btn-ghost{background:rgba(255,255,255,.14);color:var(--ink);border:1px solid rgba(255,255,255,.35)}
+.btn-small{min-height:34px;padding:5px 12px;font-size:13px}
+button:disabled{opacity:.4;cursor:default;transform:none}
+.wrap{max-width:880px;margin:0 auto;padding:12px 12px 20px}
+body.inGame{padding-bottom:0;overflow:hidden;height:var(--vh)}
+body.inGame .wrap{position:fixed;inset:0;max-width:none;padding:0}
+/* lobby */
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.coinbar{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,201,60,.55);border-radius:999px;padding:4px 12px 4px 5px;font-weight:800;font-size:14px}
+.coin-ic{width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#f5a623);color:#7a4d00;display:grid;place-items:center;font-size:12px}
+.seg{display:flex;background:rgba(0,0,0,.35);border-radius:999px;padding:3px;gap:3px}
+.seg button{min-height:30px;padding:3px 12px;background:transparent;color:var(--mut);font-size:13px}
+.seg button.on{background:var(--gold);color:#4a2c00}
+h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
+.sub{color:var(--mut);margin:0 auto 16px;font-size:14px;text-align:center;max-width:560px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
+.gcard{background:linear-gradient(165deg,#0d9484,#065a50);border:2px solid rgba(255,255,255,.28);border-radius:22px;padding:16px 10px 14px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.gicon{height:58px;display:grid;place-items:center}
+.gcard h2{margin:4px 0 2px;font-size:19px}
+.gcard p{margin:0 0 12px;color:#c9f2ec;font-size:12.5px}
+.gcard .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.mini-cards{display:flex;justify-content:center}
+.mini-cards span{width:36px;height:52px;background:#fff;border-radius:6px;display:grid;place-items:center;font-size:20px;font-weight:800;box-shadow:0 3px 8px rgba(0,0,0,.4);margin:0 -5px}
+.mini-tile{width:40px;height:56px;background:linear-gradient(180deg,#fff,#e8f4f1);border-radius:7px;border-bottom:6px solid #1a9e6b;display:grid;place-items:center;font-size:24px;color:#c22;font-weight:800;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.ball8{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#000 65%);display:grid;place-items:center;box-shadow:0 5px 12px rgba(0,0,0,.5)}
+.ball8 i{width:27px;height:27px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:16px}
+.adslot{margin:16px auto 0;max-width:640px;border:1.5px dashed rgba(255,255,255,.4);border-radius:12px;padding:8px;text-align:center;color:var(--mut);font-size:12px;background:rgba(0,0,0,.22)}
+.adslot b{color:var(--gold);letter-spacing:1px;font-size:11px}
+.footrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.note{color:var(--mut);font-size:12.5px;text-align:center;margin:12px auto 0;line-height:1.5;max-width:620px}
+.ver{opacity:.55;font-size:11px;text-align:center;margin-top:8px}
+/* table lobby */
+#tableLobby{display:none}
+.lobbyCard{background:linear-gradient(165deg,#0d7a6c,#05473f);border:2px solid rgba(255,255,255,.28);border-radius:24px;padding:16px 14px;box-shadow:0 12px 30px rgba(0,0,0,.45);max-width:600px;margin:0 auto}
+.lobbyCard h2{margin:2px 0 2px;font-size:clamp(22px,5vw,28px);text-align:center}
+.lobbyMeta{text-align:center;color:#c9f2ec;font-size:13px;margin:0 0 6px}
+.lobbyLbl{font-weight:900;font-size:12px;letter-spacing:.6px;margin:16px 0 8px;color:#ffe9a8}
+.tierGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:560px){.tierGrid{grid-template-columns:1fr 1fr}}
+.tierBtn{background:rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.3);color:var(--ink);border-radius:14px;padding:8px 4px;min-height:62px;line-height:1.25}
+.tierBtn .tn{display:block;font-size:10px;font-weight:900;letter-spacing:1px;color:#c9f2ec}
+.tierBtn .te{display:block;font-size:18px;font-weight:900}
+.tierBtn .tp{display:block;font-size:11px;color:#ffe9a8;font-weight:700}
+.tierBtn.on{background:linear-gradient(180deg,#ffd95e,#f5a623);color:#4a2c00;border-color:#ffd95e}
+.tierBtn.on .tn,.tierBtn.on .tp{color:#6b4400}
+.seatList{display:flex;flex-direction:column;gap:7px}
+.seatRowItem{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:7px 12px 7px 8px}
+.seatRowItem .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:11px;border:2px solid #fff;flex:0 0 auto}
+.seatRowItem.you .av{background:linear-gradient(160deg,#ffd95e,#e8890c);color:#4a2c00}
+.seatRowItem.bot .av{background:linear-gradient(160deg,#9fd8ff,#2b7fd4);color:#fff}
+.seatRowItem.open .av{background:rgba(255,255,255,.12);color:#c9f2ec;border-style:dashed}
+.seatRowItem .sn{font-weight:800;font-size:14px}
+.seatRowItem .ss{margin-left:auto;font-size:12px;color:#ffe9a8;font-weight:700;text-align:right}
+@keyframes seatPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.seatRowItem.open .av{animation:seatPulse 1.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.seatRowItem.open .av{animation:none}}
+.countBar{height:8px;background:rgba(0,0,0,.4);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.countBar i{display:block;height:100%;background:linear-gradient(90deg,#ffd95e,#f5a623);border-radius:999px;transition:width .9s linear}
+.lobbyStatus{text-align:center;font-weight:700;font-size:13.5px;min-height:20px;margin:8px 0 0;line-height:1.45;color:#eafffb}
+.inviteBox{display:none;background:rgba(0,0,0,.42);border:1.5px dashed var(--gold);border-radius:14px;padding:12px;margin-top:12px;text-align:center}
+.inviteBox.show{display:block}
+.inviteBox .roomLbl{font-size:11px;font-weight:900;letter-spacing:1px;color:#c9f2ec}
+.inviteLink{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:800;color:var(--gold);word-break:break-all;margin:6px 0 10px}
+.lobbyBtns{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.lobbyBtns button{min-height:50px;font-size:16px;border-radius:14px}
+.joinRow{display:flex;gap:8px;margin-top:12px}
+.joinRow input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;padding:10px 14px;font-size:16px}
+.joinRow input::placeholder{color:#c9f2ec}
+/* game: one big teal table, POT pill top center only */
+#gameScreen{display:none;position:relative;width:var(--stageW);height:var(--stageH);margin:0 auto;container-type:size}
+@media(orientation:portrait){
+ body.inGame #gameScreen{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
+}
+.gtop{position:absolute;inset:0 0 auto 0;height:0;z-index:20;pointer-events:none}
+.gtop button{pointer-events:auto}
+.iconBtn{position:absolute;top:14px;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.45);font-size:18px;display:grid;place-items:center}
+#backBtn{left:14px}#howBtn{right:14px;font-size:15px}#soundBtn{right:60px;font-size:17px}
+#soundBtn.muted,.soundPill.muted{opacity:.45;text-decoration:line-through}
+.potbadge{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);border:2px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 22px;font-weight:900;font-size:17px;letter-spacing:.5px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#tableLobby .potbadge{position:static;transform:none;font-size:15px;padding:4px 16px}
+.felt{position:relative;margin:0 auto;width:100%;height:100%;max-width:none;
+ background:
+  radial-gradient(75% 85% at 50% 38%,rgba(255,255,255,.16),transparent 55%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 14px,transparent 14px 28px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.035) 0 14px,transparent 14px 28px),
+  radial-gradient(88% 95% at 50% 40%,#17bfa8,#0b8577 52%,#05594d 88%,#04453c);
+ border:clamp(5px,1.7cqh,11px) solid #5a3418;border-radius:clamp(26px,8cqh,56px);
+ box-shadow:inset 0 0 0 3px rgba(255,201,60,.75),inset 0 0 90px rgba(0,0,0,.45),0 14px 36px rgba(0,0,0,.5);
+ overflow:hidden}
+.felt.pool{position:absolute;left:50%;top:calc(50% - 25px);transform:translate(-50%,-50%);
+ width:min(100%,calc((100cqh - 50px)*1.8));height:auto;aspect-ratio:9/5;border-radius:clamp(18px,5cqh,34px)}
+.corner{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:5;text-align:center;width:92px}
+.corner .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(160deg,#ffd95e,#e8890c);color:#4a2c00;display:grid;place-items:center;font-weight:900;font-size:12px;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.corner .av.cpu{background:linear-gradient(160deg,#9fd8ff,#2b7fd4);color:#fff}
+.corner .nm{font-size:12px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.65);line-height:1.15}
+.corner .cn{font-size:10.5px;color:#ffe9a8;font-weight:800;background:rgba(0,0,0,.42);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.corner.turn .av{outline:3px solid var(--gold);outline-offset:2px}
+.corner.turn .nm{color:var(--gold)}
+.c-tl{top:52px;left:12px}.c-tr{top:52px;right:12px}.c-tc{top:54px;left:50%;transform:translateX(-50%)}
+.c-bl{bottom:12px;left:12px}.c-br{bottom:12px;right:12px}
+.champTag{font-size:9px;background:var(--gold);color:#4a2c00;border-radius:999px;padding:1px 7px;font-weight:900}
+.centerZone{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);display:flex;gap:14px;align-items:flex-start;z-index:3}
+.deckPile{width:44px;height:62px;border-radius:7px;background:repeating-linear-gradient(45deg,#c0392b 0 6px,#96281b 6px 12px);border:2.5px solid #fff;box-shadow:3px 3px 0 rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.45);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;cursor:pointer;text-align:center}
+.deckPile small{display:block;font-size:8px;font-weight:800;letter-spacing:.5px}
+.discardLbl{font-size:10px;text-align:center;color:#dff7f2;font-weight:700;margin-top:3px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.pcard{width:44px;height:62px;background:#fff;border-radius:7px;box-shadow:0 4px 10px rgba(0,0,0,.4);position:relative;font-weight:800;color:#222;flex:0 0 auto}
+.pcard .r{position:absolute;top:3px;left:5px;font-size:15px;line-height:1}
+.pcard .s{position:absolute;top:19px;left:5px;font-size:13px;line-height:1}
+.pcard .big{position:absolute;inset:0;display:grid;place-items:center;font-size:27px}
+.pcard.red{color:#d61f2c}
+.pcard.back{background:repeating-linear-gradient(45deg,#2456a6 0 6px,#173a73 6px 12px);border:2.5px solid #fff}
+.boardRow{display:flex;gap:6px;justify-content:center}
+.boardRow .pcard{width:46px;height:65px}
+.handZone{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:0 96px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.actionRow{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:7px;flex-wrap:wrap}
+.actionRow .btn-small{min-height:31px;padding:4px 14px;font-size:12.5px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ptsBadge{background:rgba(0,0,0,.55);border:1px solid rgba(255,201,60,.8);color:#ffe9a8;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
+.hand{display:flex;justify-content:center;align-items:flex-end;min-height:88px}
+.hand .pcard{width:clamp(42px,7.2vw,62px);height:auto;aspect-ratio:5/7;margin:0 -6px;cursor:pointer;transition:transform .12s}
+.hand .pcard.sel{transform:translateY(-16px);outline:3px solid var(--gold)}
+/* AUTO-FILE / buo / chow / sapaw highlights (Tongits Go style) */
+.btn-auto{background:linear-gradient(180deg,#ffd95e,#f5a623);color:#4a2c00;box-shadow:0 3px 0 #b97a0e;font-size:12.5px;padding:5px 12px}
+.actionRow{gap:5px}.actionRow .btn-small{padding:4px 10px;font-size:12px}
+.btn-auto.ready{background:linear-gradient(180deg,#3ee06f,#12a150);color:#fff;box-shadow:0 3px 0 #0a6e37,0 0 16px rgba(46,230,107,.85);animation:autoPulse .8s ease-in-out infinite}
+/* big AUTO-FILE button on the RIGHT side of the player's cards (Tongits Go style) */
+.handZone.tongitsZone{padding:0 clamp(84px,22cqh,108px) 8px}
+.tongitsHandRow{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3cqh,16px)}
+.handZone.tongitsZone .hand .pcard{width:clamp(40px,13.8cqh,60px);margin:0 -8px}
+.btn-auto-side{flex:0 0 auto;align-self:center;width:clamp(110px,31cqh,140px);min-height:clamp(74px,21cqh,100px);
+ border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ padding:10px 8px;touch-action:manipulation;position:relative;z-index:8;border:2px solid rgba(255,255,255,.65)}
+.btn-auto-side .autoMain{font-size:clamp(14px,4.1cqh,18px);font-weight:900;letter-spacing:.2px;line-height:1.08;text-align:center;white-space:nowrap}
+.btn-auto-side .autoSub{font-size:clamp(11px,3.4cqh,14px);font-weight:800;line-height:1.1;text-align:center;opacity:.95}
+.btn-auto-side:active{transform:scale(.96)}
+/* sequential filing animation: next buo lifts + glows, filed meld pops onto the table */
+.hand .pcard.filingNext{transform:translateY(-20px) scale(1.07);outline:3.5px solid var(--gold);
+ box-shadow:0 0 22px rgba(255,201,60,1),0 8px 16px rgba(0,0,0,.45);z-index:9;transition:transform .25s ease-out}
+.meld.justFiled{animation:meldFiled .5s ease-out}
+.meld.justFiled .pcard{outline:3px solid #35e065;box-shadow:0 0 14px rgba(53,224,101,.95),0 4px 10px rgba(0,0,0,.4)}
+@keyframes meldFiled{0%{transform:translateY(30px) scale(.75);opacity:.25}60%{transform:translateY(-4px) scale(1.08);opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.meld.justFiled{animation:none}.hand .pcard.filingNext{transition:none}}
+.btn-ready{background:linear-gradient(180deg,#3ee06f,#12a150)!important;color:#fff!important;box-shadow:0 3px 0 #0a6e37,0 0 16px rgba(46,230,107,.9)!important;animation:autoPulse .8s ease-in-out infinite}
+@keyframes autoPulse{0%,100%{box-shadow:0 3px 0 #0a6e37,0 0 8px rgba(46,230,107,.55)}50%{box-shadow:0 3px 0 #0a6e37,0 0 22px rgba(46,230,107,1)}}
+.hand .pcard.badgeCard{z-index:5}
+@media(prefers-reduced-motion:reduce){.btn-auto.ready,.btn-ready,.centerZone .pcard.eatGlow{animation:none}}
+.hand .pcard.buo{outline:3px solid #35e065;box-shadow:0 0 12px rgba(53,224,101,.9),0 4px 10px rgba(0,0,0,.4);z-index:2}
+.hand .pcard.chowCard{outline:3px solid var(--gold);box-shadow:0 0 14px rgba(255,201,60,.95),0 4px 10px rgba(0,0,0,.4);z-index:2}
+.hand .pcard.sapawCard{outline:3px solid #37d5f2;box-shadow:0 0 12px rgba(55,213,242,.9),0 4px 10px rgba(0,0,0,.4);z-index:2}
+.hand .pcard.suggest{box-shadow:0 0 16px rgba(255,140,0,1),0 4px 10px rgba(0,0,0,.4);z-index:3}
+.hand .pcard.grpStart{margin-left:3px}
+.pcard[data-badge]::after{content:attr(data-badge);position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#12a150;color:#fff;font-size:8.5px;font-weight:900;letter-spacing:.3px;padding:1px 6px;border-radius:999px;white-space:nowrap;z-index:6;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.hand .pcard.suggest[data-badge]::after{background:#f07818}
+.centerZone .pcard.eatGlow{outline:3.5px solid #35e065;box-shadow:0 0 20px rgba(53,224,101,1),0 4px 10px rgba(0,0,0,.4);animation:autoPulse .8s ease-in-out infinite;z-index:4}
+.centerZone .pcard[data-badge]::after{font-size:10px;top:-12px;padding:2px 9px}
+.hand .pcard .r{font-size:17px}.hand .pcard .big{font-size:32px}
+.melds{position:absolute;z-index:4;display:flex;flex-direction:column;gap:3px}
+.melds .meld{display:flex}
+.melds .pcard{width:25px;height:35px;margin:0 -4px;border-radius:4px}
+.melds .pcard .r{font-size:10px;top:2px;left:3px}.melds .pcard .s{display:none}.melds .pcard .big{font-size:14px}
+.melds .tile{width:21px;height:31px;border-bottom-width:3px;border-radius:4px}
+.melds .tile .n{font-size:11px}.melds .tile .u{font-size:8px}
+.m-left{left:14px;top:146px}.m-right{right:14px;top:146px;align-items:flex-end}
+.m-player{left:110px;bottom:128px}
+.sideNotice{position:absolute;left:50%;bottom:134px;transform:translateX(-50%);z-index:9;max-width:88%;background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:11.5px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sideNotice.show{opacity:1}
+.tile{width:34px;height:50px;background:linear-gradient(180deg,#fff,#e6f2ee);border-radius:6px;border-bottom:5px solid #1a9e6b;box-shadow:0 3px 7px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto;color:#123}
+.tile .n{font-size:16px;line-height:1}.tile .u{font-size:12px;line-height:1.1}
+.tile.honor .u,.tile.joker .u{font-size:7.5px;letter-spacing:.4px;font-weight:800}
+.tile.dots{color:#2456d6}.tile.bam{color:#0a8a4a}.tile.char{color:#c22}.tile.honor{color:#123}.tile.joker{color:#b8860b}
+.hand .tile{width:clamp(31px,5.6vw,45px);height:auto;aspect-ratio:2/3;margin:0 -1px;cursor:pointer;transition:transform .12s}
+.hand .tile.sel{transform:translateY(-14px);outline:3px solid var(--gold)}
+.hand .tile .n{font-size:17px}.hand .tile .u{font-size:12px}
+.hand .tile.honor .u,.hand .tile.joker .u{font-size:7px;letter-spacing:0}
+.discardTiles{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
+.discardTiles .tile{width:36px;height:53px}
+.wallInfo{font-size:10.5px;font-weight:800;background:rgba(0,0,0,.42);border-radius:999px;padding:2px 10px}
+#poolCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.poolCtl{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;z-index:30;display:flex;gap:10px;align-items:center;justify-content:center;background:rgba(10,4,30,.68);border:1px solid rgba(255,201,60,.5);border-radius:999px;padding:4px 6px 4px 16px;white-space:nowrap}
+.poolCtl input[type=range]{width:min(150px,32vw);height:32px;accent-color:var(--gold)}
+.poolCtl button{min-height:38px;padding:6px 22px}
+#poolInfo{display:none}
+/* in-game stage is always landscape: size everything from stage height */
+.corner .av{width:clamp(34px,11.5cqh,50px);height:clamp(34px,11.5cqh,50px)}
+.c-tl,.c-tr{top:clamp(40px,13cqh,58px)}.c-tc{top:clamp(42px,13.5cqh,60px)}
+.c-bl{bottom:10px;left:12px}.c-br{bottom:10px;right:12px}
+.m-left,.m-right{top:clamp(104px,34cqh,160px)}
+.m-player{bottom:clamp(96px,31cqh,140px)}
+.centerZone,.discardTiles{top:35%}
+.handZone{padding:0 clamp(76px,20cqh,120px) 8px}
+.hand{min-height:clamp(62px,20cqh,96px)}
+.hand .pcard{width:clamp(44px,15.5cqh,68px);margin:0 -7px}
+.hand .tile{width:clamp(32px,12cqh,50px)}
+.boardRow .pcard{width:clamp(42px,16cqh,68px);height:auto;aspect-ratio:5/7}
+.deckPile{width:clamp(42px,15cqh,62px);height:auto;aspect-ratio:5/7}
+.centerZone .pcard{width:clamp(42px,15cqh,62px);height:auto;aspect-ratio:5/7}
+.discardTiles .tile{width:clamp(34px,14cqh,54px);height:auto;aspect-ratio:2/3}
+.sideNotice{bottom:clamp(150px,40cqh,205px)}
+.actionRow{margin-bottom:5px}.actionRow .btn-small{min-height:34px}
+.poolYou{bottom:60px;left:16px}.poolBot{top:52px;right:60px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(10,4,30,.68);display:none;place-items:center;z-index:50;padding:14px}
+.overlay.open{display:grid}
+.sheet{background:linear-gradient(165deg,#0d7a6c,#05473f);border:1px solid rgba(255,255,255,.3);border-radius:20px;max-width:440px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.6);max-height:88dvh;overflow:auto}
+.sheet h2{margin:0 0 8px;font-size:21px}
+.sheet p,.sheet li{font-size:14px;line-height:1.55;color:#e6fff9}
+.sheet ul{padding-left:18px;margin:6px 0}
+.sheet .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sheet .row button{flex:1}
+.bigWin{font-size:28px;text-align:center;margin:4px 0}
+#watchdog{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:99;background:#7a1f1f;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= LOBBY ================= -->
+<section id="lobby">
+  <div class="toprow">
+    <div class="coinbar"><span class="coin-ic">¢</span><span id="coinBal">5,000</span>&nbsp;<span data-en="Virtual Points" data-bi="Virtual Points">Virtual Points</span></div>
+    <div class="seg" role="group" aria-label="Track">
+      <button id="trackNonPi" class="on" onclick="setTrack('nonpi')">Non-Pi</button>
+      <button id="trackPi" onclick="setTrack('pi')">Pi</button>
+    </div>
+    <button class="btn-ghost btn-small soundPill" id="soundPill" onclick="toggleSound()" aria-label="Sound on or off">♪ <span data-en="Sound" data-bi="Tingog">Sound</span></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="langEn" class="on" onclick="setLang('en')">EN</button>
+      <button id="langBi" onclick="setLang('bi')">Bisaya</button>
+    </div>
+  </div>
+
+  <h1>Social Card &amp; Tile Club</h1>
+  <p class="sub" data-en="Tongits • Poker • Mahjong • Billiards — one clean table, invite friends, winner takes all. Games open in landscape automatically."
+     data-bi="Tongits • Poker • Mahjong • Billiards — usa ka limpyo nga lamesa, invite higala, winner takes all. Automatic landscape inig sulod sa dula.">Tongits • Poker • Mahjong • Billiards — one clean table, invite friends, winner takes all. Games open in landscape automatically.</p>
+
+  <div class="grid" id="gameGrid"></div>
+
+  <div class="adslot"><b>AD</b><br><span data-en="Menu placement preview — passive &amp; capped, never during a game." data-bi="Menu placement preview — passive ug capped, dili gyud tunga sa dula.">Menu placement preview — passive &amp; capped, never during a game.</span></div>
+
+  <div class="footrow">
+    <button class="btn-ghost btn-small" onclick="openModal('adsModal')" data-en="Where the 5 ads go" data-bi="Asa ibutang ang 5 ads">Where the 5 ads go</button>
+    <button class="btn-ghost btn-small" onclick="openModal('clubModal')" data-en="Club rules" data-bi="Mga lagda sa club">Club rules</button>
+  </div>
+  <p class="note" data-en="BOT = computer player. When the live server connects, real active users take open seats first-come, first-seated — a BOT fills a seat only if it is still empty after 10 seconds. No fake online users."
+     data-bi="BOT = computer player. Inig connect sa live server, tinuod nga active users mokuha sa open seats paunhanay — BOT ra mopuno kung bakante pa human sa 10 segundos. Walay fake online users.">BOT = computer player. When the live server connects, real active users take open seats first-come, first-seated — a BOT fills a seat only if it is still empty after 10 seconds. No fake online users.</p>
+  <p class="ver">Social Card Tile Club v3.2 AUTO-FILE • World Country Battle</p>
+</section>
+
+<!-- ================= SHARED TABLE LOBBY (all 4 games) ================= -->
+<section id="tableLobby">
+  <div class="toprow" style="max-width:640px;margin:0 auto 10px">
+    <button class="btn-ghost btn-small" onclick="leaveTableLobby()">← <span data-en="Club Lobby" data-bi="Club Lobby">Club Lobby</span></button>
+    <span class="potbadge" id="lobbyPotBadge">POT 0</span>
+    <div class="coinbar"><span class="coin-ic">¢</span><span id="coinBal3">5,000</span></div>
+  </div>
+  <div class="lobbyCard">
+    <div class="gicon" id="lobbyIcon"></div>
+    <h2 id="lobbyTitle">Tongits</h2>
+    <p class="lobbyMeta" id="lobbyMeta"></p>
+
+    <p class="lobbyLbl" data-en="1 • VIRTUAL POINTS POT TIER (entry per player)" data-bi="1 • VIRTUAL POINTS POT TIER (entry matag player)">1 • VIRTUAL POINTS POT TIER (entry per player)</p>
+    <div class="tierGrid" id="tierGrid"></div>
+    <p class="note" id="tierNote" style="margin-top:8px"></p>
+
+    <p class="lobbyLbl" data-en="2 • OPEN SEATS — first come, first seated" data-bi="2 • OPEN SEATS — paunhanay musulod">2 • OPEN SEATS — first come, first seated</p>
+    <div class="seatList" id="seatRow"></div>
+    <div class="countBar" id="countBar" style="display:none"><i id="countFill" style="width:100%"></i></div>
+    <p class="lobbyStatus" id="lobbyStatus"></p>
+
+    <div class="inviteBox" id="inviteBox">
+      <div class="roomLbl" id="roomLbl">PRIVATE TABLE</div>
+      <div class="inviteLink" id="inviteLink">?game=tongits&amp;room=1234&amp;ref=cheroy13</div>
+      <button class="btn-gold" id="copyInviteBtn" onclick="copyInviteLink()" data-en="📋 1-Tap Invite Link — Copy" data-bi="📋 1-Tap Invite Link — Kopyaha">📋 1-Tap Invite Link — Copy</button>
+    </div>
+
+    <div class="lobbyBtns" id="lobbyBtns">
+      <button class="btn-gold" id="quickBtn" onclick="quickMatch()" data-en="▶ Quick Match" data-bi="▶ Quick Match">▶ Quick Match</button>
+      <button class="btn-teal" id="createBtn" onclick="createPrivateTable()" data-en="🔒 Create Private Table + 1-Tap Invite Link" data-bi="🔒 Create Private Table + 1-Tap Invite Link">🔒 Create Private Table + 1-Tap Invite Link</button>
+      <button class="btn-gold" id="startNowBtn" style="display:none" onclick="fillBotsAndStart()" data-en="Start now with BOT (computer)" data-bi="Sugdi dayon uban BOT (computer)">Start now with BOT (computer)</button>
+      <button class="btn-ghost" id="cancelWaitBtn" style="display:none" onclick="cancelWaiting()" data-en="Cancel waiting" data-bi="Kansela ang paghulat">Cancel waiting</button>
+    </div>
+
+    <div class="joinRow" id="joinRow">
+      <input type="text" id="joinRoomInput" inputmode="numeric" maxlength="12" autocomplete="off"
+             placeholder="Room no. — e.g. 1234" aria-label="Room number">
+      <button class="btn-teal" onclick="joinPrivateRoom()" data-en="Join Table" data-bi="Sulod sa Lamesa">Join Table</button>
+    </div>
+    <p class="note" data-en="Preview: real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Virtual Points only, winner takes all."
+       data-bi="Preview: tinuod nga active users mosulod niining open seats inig connect sa live server — kinsa una mo-tap sa invite link, siya makalingkod. Kung bakante pa human sa 10 segundos, BOT (computer player) mopuno aron makadula ka. Libre nga Virtual Points lang, winner takes all.">Preview: real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Virtual Points only, winner takes all.</p>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="gameScreen">
+  <div class="gtop">
+    <button class="iconBtn" id="backBtn" onclick="backToLobby()" aria-label="Lobby">‹</button>
+    <span class="potbadge" id="potBadge">POT 0</span>
+    <button class="iconBtn" id="soundBtn" onclick="toggleSound()" aria-label="Sound on or off">♪</button>
+    <button class="iconBtn" id="howBtn" onclick="showHow(currentGame)" aria-label="How to Play">?</button>
+  </div>
+  <div class="felt" id="felt"></div>
+  <div id="belowFelt"></div>
+</section>
+</div>
+
+<!-- modals -->
+<div class="overlay" id="howModal"><div class="sheet">
+  <h2 id="howTitle">How to Play</h2><div id="howBody"></div>
+  <div class="row"><button class="btn-gold" onclick="closeModal('howModal')" data-en="Got it" data-bi="Nasabtan">Got it</button></div>
+</div></div>
+
+<div class="overlay" id="adsModal"><div class="sheet">
+  <h2 data-en="The 5 ad placements" data-bi="Ang 5 ka ad placements">The 5 ad placements</h2>
+  <p data-en="Monetag ads live at app level, in the right places only — passive, frequency-capped, never mid-game, never forced, and no points for ad views or clicks:"
+     data-bi="Ang Monetag ads naa sa app level, sa tamang lugar lang — passive, frequency-capped, dili tunga sa dula, dili pinugos, ug walay points sa ad views o clicks:">Monetag ads live at app level, in the right places only — passive, frequency-capped, never mid-game, never forced, and no points for ad views or clicks:</p>
+  <ul>
+    <li><b>1.</b> <span data-en="Dashboard / daily check-in" data-bi="Dashboard / daily check-in">Dashboard / daily check-in</span></li>
+    <li><b>2.</b> <span data-en="Games menu / level start (this club lobby)" data-bi="Games menu / level start (kini nga club lobby)">Games menu / level start (this club lobby)</span></li>
+    <li><b>3.</b> <span data-en="Result screen / between games" data-bi="Result screen / taliwala sa mga dula">Result screen / between games</span></li>
+    <li><b>4.</b> <span data-en="Community / Leaderboards" data-bi="Community / Leaderboards">Community / Leaderboards</span></li>
+    <li><b>5.</b> <span data-en="Wallet / Bonus" data-bi="Wallet / Bonus">Wallet / Bonus</span></li>
+  </ul>
+  <div class="row"><button class="btn-gold" onclick="closeModal('adsModal')" data-en="Got it" data-bi="Nasabtan">Got it</button></div>
+</div></div>
+
+<div class="overlay" id="clubModal"><div class="sheet">
+  <h2 data-en="Club rules" data-bi="Mga lagda sa club">Club rules</h2>
+  <ul>
+    <li data-en="Stakes are free Virtual Points only — never payout points, never real money, never Pi." data-bi="Ang taya libre nga Virtual Points lang — dili payout points, dili tinuod nga kwarta, dili Pi.">Stakes are free Virtual Points only — never payout points, never real money, never Pi.</li>
+    <li data-en="All 4 games use the same lobby: pick a Virtual Points pot tier, Quick Match or Create Private Table + 1-Tap Invite Link, and the winner takes all points in the pot." data-bi="Parehas nga lobby ang 4 ka dula: pili og Virtual Points pot tier, Quick Match o Create Private Table + 1-Tap Invite Link, ug winner takes all points sa pot.">All 4 games use the same lobby: pick a Virtual Points pot tier, Quick Match or Create Private Table + 1-Tap Invite Link, and the winner takes all points in the pot.</li>
+    <li data-en="BOT means computer player. When the live server connects, real active users take open seats first-come, first-seated; a BOT fills a seat only if nobody joined within 10 seconds. No fake online users." data-bi="Kung walay kontra mosulod sulod sa 10 segundos, BOT kay computer player. Inig connect sa live server, paunhanay musulod ang tinuod active users; BOT ra mopuno kung walay nisulod sulod sa 10 segundos. Walay fake online users.">BOT means computer player. When the live server connects, real active users take open seats first-come, first-seated; a BOT fills a seat only if nobody joined within 10 seconds. No fake online users.</li>
+    <li data-en="Pi and Non-Pi players have separate tracks and leaderboards. On the Pi track there is no real-money or Pi gambling — free Virtual Points only." data-bi="Lahi ang track ug leaderboard sa Pi ug Non-Pi. Sa Pi track walay real-money o Pi gambling — libre nga Virtual Points lang.">Pi and Non-Pi players have separate tracks and leaderboards. On the Pi track there is no real-money or Pi gambling — free Virtual Points only.</li>
+  </ul>
+  <div class="row"><button class="btn-gold" onclick="closeModal('clubModal')" data-en="Got it" data-bi="Nasabtan">Got it</button></div>
+</div></div>
+
+<div class="overlay" id="resultModal"><div class="sheet" style="text-align:center">
+  <div class="bigWin" id="resultTitle">🏆</div>
+  <p id="resultBody"></p>
+  <div class="adslot" style="margin:12px 0"><b>AD</b><br><span data-en="Result / between-games placement preview — capped." data-bi="Result / between-games placement preview — capped.">Result / between-games placement preview — capped.</span></div>
+  <div class="row">
+    <button class="btn-ghost" onclick="closeModal('resultModal');backToLobby()" data-en="Lobby" data-bi="Lobby">Lobby</button>
+    <button class="btn-gold" onclick="closeModal('resultModal');nextRound()" data-en="Next round" data-bi="Sunod round">Next round</button>
+  </div>
+</div></div>
+
+<div id="watchdog"><span data-en="Something went blank. Tap Retry to reload the club." data-bi="Naay nahimong blanko. Tap Retry aron i-reload ang club.">Something went blank. Tap Retry to reload the club.</span><button class="btn-gold btn-small" onclick="location.reload()">Retry</button></div>
+
+<script>
+"use strict";
+/* ================= common ================= */
+/* pixel-sized in-page landscape stage (no fullscreen / orientation lock) */
+function fitStage(){var w=window.innerWidth,h=window.innerHeight;
+ if(window.visualViewport){w=Math.round(window.visualViewport.width);h=Math.round(window.visualViewport.height)}
+ var r=document.documentElement.style;r.setProperty("--vw",w+"px");r.setProperty("--vh",h+"px")}
+window.addEventListener("resize",fitStage);
+window.addEventListener("orientationchange",function(){setTimeout(fitStage,60);setTimeout(fitStage,350)});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",fitStage);
+fitStage();
+/* ================= pleasant sound effects (synthesized, mutable) ================= */
+var soundOn=true,AC=null,lastBallSnd=0;
+function ac(){if(!soundOn)return null;
+ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+ if(AC.state==="suspended")AC.resume();return AC}
+document.addEventListener("pointerdown",function(){ac()},{once:false});
+function tone(f,dur,type,vol,slide,delay){var c=ac();if(!c)return;
+ var t0=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(f,t0);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t0+dur);
+ g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||0.12,t0+0.012);
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+ o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}
+function noiseHit(dur,freq,vol,type,delay){var c=ac();if(!c)return;
+ var t0=c.currentTime+(delay||0),len=Math.max(1,c.sampleRate*dur),
+ buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ var src=c.createBufferSource();src.buffer=buf;
+ var fl=c.createBiquadFilter();fl.type=type||"bandpass";fl.frequency.value=freq;fl.Q.value=0.9;
+ var g=c.createGain();g.gain.setValueAtTime(vol||0.15,t0);
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+ src.connect(fl);fl.connect(g);g.connect(c.destination);src.start(t0)}
+function sfx(name){if(!soundOn)return;
+ if(name==="tap")tone(660,0.07,"triangle",0.06,520);
+ else if(name==="card"){noiseHit(0.13,2600,0.16,"highpass");noiseHit(0.09,1400,0.10,"bandpass",0.03)}
+ else if(name==="deal"){sfx("card");setTimeout(function(){sfx("card")},110);setTimeout(function(){sfx("card")},220)}
+ else if(name==="chip"){tone(2093,0.09,"sine",0.10);tone(2637,0.12,"sine",0.09,null,0.05);noiseHit(0.05,5200,0.07,"highpass")}
+ else if(name==="tile"){tone(1180,0.07,"triangle",0.14,640);noiseHit(0.045,3200,0.12,"bandpass")}
+ else if(name==="cue"){noiseHit(0.06,900,0.22,"lowpass");tone(220,0.08,"triangle",0.10,140)}
+ else if(name==="ball"){var now=Date.now();if(now-lastBallSnd<70)return;lastBallSnd=now;
+  noiseHit(0.045,3400,0.16,"bandpass");tone(1560,0.05,"sine",0.05,1100)}
+ else if(name==="pocket"){tone(392,0.16,"sine",0.14,196);noiseHit(0.12,700,0.12,"lowpass",0.05);tone(1046,0.14,"triangle",0.08,null,0.1)}
+ else if(name==="turn"){tone(880,0.1,"sine",0.07);tone(1174,0.14,"sine",0.07,null,0.09)}
+ else if(name==="win"){[523,659,784,1046].forEach(function(f,i){tone(f,0.28,"triangle",0.13,null,i*0.11)});
+  setTimeout(function(){sfx("chip")},460)}
+ else if(name==="lose"){[440,392,330].forEach(function(f,i){tone(f,0.26,"triangle",0.09,null,i*0.14)})}}
+function toggleSound(){soundOn=!soundOn;
+ var b=document.getElementById("soundBtn"),pill=document.getElementById("soundPill");
+ if(b)b.classList.toggle("muted",!soundOn);
+ if(pill)pill.classList.toggle("muted",!soundOn);
+ if(soundOn)sfx("turn")}
+var coins=5000, stake=100, lang="en", track="nonpi", currentGame=null;
+var REF_USER="cheroy13";
+var TIERS=[{name:"BRONZE",entry:50},{name:"SILVER",entry:100},{name:"GOLD",entry:250},{name:"DIAMOND",entry:500}];
+var lobbyGame=null,lobbyRoom=null,lobbyMode=null,lobbyWaiting=false,lobbyBotsFilled=false,lobbyCount=10,lobbyInterval=null,lobbyLaunchTimer=null;
+var GAMES={
+ tongits:{name:"Tongits",players:3,icon:'<div class="mini-cards"><span style="color:#d61f2c">A♥</span><span style="color:#222">K♠</span><span style="color:#d61f2c">Q♦</span></div>',
+  desc:{en:"3 players • ★ AUTO-FILE buo, Chow &amp; Fight",bi:"3 ka player • ★ AUTO-FILE buo, Chow ug Fight"},
+  how:{en:["Everyone stakes free Virtual Points into the pot at the top.","Buo cards glow green. One tap on the big ★ AUTO-FILE button on the right side of your cards files every buo set one after another (plus Sapaw) for you — just like Tongits Go.","When the discard can be eaten it glows and the CHOW ✓ button lights up — tap it to eat. Sapaw cards glow blue.","After you draw, the best card to dump is highlighted and already selected — just tap Dump, or tap another card.","Fight when your remaining points are low — lowest points wins. Empty your hand in melds for a Tongits win.","Winner takes all: whoever wins the round takes the whole Virtual Points pot."],
+       bi:["Tanan motaya og libre nga Virtual Points sa pot sa ibabaw.","Mo-glow og berde ang buo nga cards. Usa ka tap sa dako nga ★ AUTO-FILE button sa tuo nga kilid sa imong cards mo-file sa tanang buo nga set sunod-sunod (apil Sapaw) para nimo — parehas sa Tongits Go.","Kung makaon ang gilabay, mo-glow kini ug mosiga ang CHOW ✓ button — tap aron mokaon. Mo-glow og asul ang Sapaw cards.","Human ka mokuha, ang pinakamaayong ilabay naka-highlight ug napili na — tap lang Dump, o tap og laing card.","Fight kung ubos na imong nahibilin nga points — pinakaubos modaog. Hutda imong kamot sa melds para Tongits win.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Virtual Points pot."]}},
+ poker:{name:"Texas Hold'em Poker",players:3,icon:'<div class="mini-cards"><span style="color:#222">A♠</span><span style="color:#d61f2c">A♥</span></div>',
+  desc:{en:"3 players • best 5-card hand wins",bi:"3 ka player • pinakamaayong 5-card hand modaog"},
+  how:{en:["Everyone antes free Virtual Points into the pot at the top.","You get 2 cards. Five community cards come out: flop, turn, river.","Check, Call, Raise or Fold each round. Best 5-card hand at showdown wins the round.","Winner takes all: whoever wins the round takes the whole Virtual Points pot."],
+       bi:["Tanan mo-ante og libre nga Virtual Points sa pot sa ibabaw.","Makakuha ka og 2 ka card. Lima ka community cards mogawas: flop, turn, river.","Check, Call, Raise o Fold matag round. Pinakamaayong 5-card hand sa showdown modaog sa round.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Virtual Points pot."]}},
+ mahjong:{name:"Mahjong",players:4,icon:'<div class="mini-tile">中</div>',
+  desc:{en:"4 players • 13 tiles, Pung &amp; Chow",bi:"4 ka player • 13 ka tiles, Pung ug Chow"},
+  how:{en:["Everyone stakes free Virtual Points into the pot at the top.","You hold 13 tiles. Draw one, then tap a tile and Discard.","Pung claims a discard that matches your pair. Chow claims a discard that completes your sequence. Jokers are wild.","Win with 4 sets + 1 pair — tap Mahjong! when your hand is complete.","Winner takes all: whoever wins the round takes the whole Virtual Points pot."],
+       bi:["Tanan motaya og libre nga Virtual Points sa pot sa ibabaw.","Nagkupot ka og 13 ka tiles. Kuha og usa, dayon tap og tile ug Discard.","Ang Pung mokuha sa gilabay nga pareha sa imong pair. Ang Chow mokuha sa gilabay nga mokompleto sa imong sequence. Wild ang jokers.","Daog uban sa 4 ka sets + 1 ka pair — tap Mahjong! kung kompleto na imong kamot.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Virtual Points pot."]}},
+ billiards:{name:"Billiards 8-Ball",players:2,icon:'<div class="ball8"><i>8</i></div>',
+  desc:{en:"You vs BOT • aim, power, winner takes pot",bi:"Ikaw kontra BOT • tutok, kusog, modaog mokuha sa pot"},
+  how:{en:["Both players stake free Virtual Points — winner takes the whole pot.","Drag on the table to aim, set the power, tap Shoot.","First ball you pocket sets your group: solids or stripes. Pocket your group, then the 8-ball to win.","Pocket the 8-ball too early, or scratch on it, and you lose."],
+       bi:["Duha motaya og libre nga Virtual Points — ang modaog mokuha sa tibuok pot.","I-drag sa lamesa aron motutok, i-set ang kusog, tap Shoot.","Ang unang bola nga imong mapasulod maoy imong grupo: solids o stripes. Pasulda imong grupo, dayon ang 8-ball aron modaog.","Kung sayo nimo mapasulod ang 8-ball, o ma-scratch ka niini, pildi ka."]}}
+};
+var carry={tongits:{pot:0,champ:-1},poker:{pot:0,champ:-1},mahjong:{pot:0,champ:-1},billiards:{pot:0,champ:-1}};
+function t(en,bi){return lang==="bi"?bi:en}
+function fmt(n){return n.toLocaleString("en-US")}
+function updateCoins(){["coinBal","coinBal2","coinBal3"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=fmt(coins)})}
+function setPot(n){document.getElementById("potBadge").textContent="POT "+fmt(n)}
+function setTrack(tr){track=tr;document.getElementById("trackPi").classList.toggle("on",tr==="pi");document.getElementById("trackNonPi").classList.toggle("on",tr==="nonpi");
+ noticeLobby(tr==="pi"?t("Pi track: free Virtual Points only, separate leaderboard.","Pi track: libre nga Virtual Points lang, lahi nga leaderboard."):t("Non-Pi track selected.","Non-Pi track napili."))}
+function noticeLobby(msg){var el=document.getElementById("lobbyMsg");if(el)el.textContent=msg}
+function setLang(l){lang=l;document.getElementById("langEn").classList.toggle("on",l==="en");document.getElementById("langBi").classList.toggle("on",l==="bi");
+ var els=document.querySelectorAll("[data-en]");for(var i=0;i<els.length;i++){els[i].innerHTML=l==="bi"?els[i].dataset.bi:els[i].dataset.en}
+ buildGrid();if(lobbyGame)renderTableLobby();if(currentGame)renderCurrent()}
+function buildGrid(){var g=document.getElementById("gameGrid"),html="";
+ for(var k in GAMES){var gm=GAMES[k];
+  html+='<div class="gcard"><div class="gicon">'+gm.icon+'</div><h2>'+gm.name+'</h2><p>'+gm.desc[lang]+'</p><div class="row">'
+   +'<button class="btn-gold btn-small" onclick="openTableLobby(\''+k+'\')">'+t("▶ Enter Lobby","▶ Sulod Lobby")+'</button>'
+   +'<button class="btn-ghost btn-small" onclick="showHow(\''+k+'\')">'+t("How to Play","Unsaon Pagdula")+'</button>'
+   +'</div></div>'}
+ g.innerHTML=html+'<p class="note" id="lobbyMsg" style="grid-column:1/-1;margin:0"></p>'}
+function openModal(id){document.getElementById(id).classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function showHow(k){if(!k)return;document.getElementById("howTitle").textContent=GAMES[k].name+" — "+t("How to Play","Unsaon Pagdula");
+ document.getElementById("howBody").innerHTML="<ul>"+GAMES[k].how[lang].map(function(s){return "<li>"+s+"</li>"}).join("")+"</ul>";openModal("howModal")}
+/* ---- shared Tongits Go-style table lobby: same flow for all 4 games ---- */
+function inviteLinkText(){return "?game="+lobbyGame+"&room="+lobbyRoom+"&ref="+REF_USER}
+function openTableLobby(k,joinedRoom,invitedBy){
+ stopLobbyTimers();document.body.classList.remove("inGame");lobbyGame=k;lobbyRoom=joinedRoom||null;
+ lobbyMode=joinedRoom?"joined":null;lobbyWaiting=false;lobbyBotsFilled=false;lobbyCount=10;
+ document.getElementById("lobby").style.display="none";
+ document.getElementById("gameScreen").style.display="none";
+ document.getElementById("tableLobby").style.display="block";
+ document.getElementById("joinRoomInput").value="";
+ document.getElementById("lobbyStatus").textContent="";
+ document.getElementById("copyInviteBtn").textContent=t("📋 1-Tap Invite Link — Copy","📋 1-Tap Invite Link — Kopyaha");
+ window.scrollTo(0,0);renderTableLobby();
+ if(joinedRoom)document.getElementById("lobbyStatus").textContent=
+  t("You joined Private Room ","Nisulod ka sa Private Room ")+joinedRoom+(invitedBy?t(" — invited by "," — gi-invite ni ")+invitedBy:"")
+  +t(". Pick your pot tier, then Quick Match.",". Pili og pot tier, dayon Quick Match.")}
+function renderTableLobby(){if(!lobbyGame)return;var gm=GAMES[lobbyGame],seats=gm.players,pot=stake*seats;
+ document.getElementById("lobbyIcon").innerHTML=gm.icon;
+ document.getElementById("lobbyTitle").textContent=gm.name;
+ document.getElementById("lobbyMeta").textContent=seats+" "+t("players","ka player")+" • "+(track==="pi"?"Pi":"Non-Pi")+" • "+t("Winner Takes All","Winner Takes All");
+ document.getElementById("lobbyPotBadge").textContent="POT "+fmt(pot);
+ document.getElementById("tierGrid").innerHTML=TIERS.map(function(tr){
+  return '<button class="tierBtn'+(stake===tr.entry?" on":"")+'" '+(lobbyWaiting?"disabled":"")
+   +' onclick="setTier('+tr.entry+')"><span class="tn">'+tr.name+'</span><span class="te">¢ '+fmt(tr.entry)+'</span>'
+   +'<span class="tp">'+t("Winner takes ","Modaog mokuha ")+fmt(tr.entry*seats)+'</span></button>'}).join("");
+ document.getElementById("tierNote").textContent=
+  t("Entry ","Entry ")+fmt(stake)+t(" Virtual Points × "," Virtual Points × ")+seats+t(" players = "," ka player = ")+fmt(pot)
+  +t(" pot. Winner takes all."," pot. Winner takes all.");
+ var sh='<div class="seatRowItem you"><div class="av">YOU</div><div class="sn">'+REF_USER+'</div><div class="ss">'+t("Seated ✓","Nakalingkod ✓")+'</div></div>';
+ for(var i=1;i<seats;i++){
+  if(lobbyBotsFilled)sh+='<div class="seatRowItem bot"><div class="av">BOT</div><div class="sn">BOT '+i+' <span style="font-weight:600;font-size:11px;opacity:.85">('+t("computer","computer")+')</span></div><div class="ss">'+t("Filled after 10s ✓","Napuno human 10s ✓")+'</div></div>';
+  else sh+='<div class="seatRowItem open"><div class="av">?</div><div class="sn">'+t("Open seat ","Open seat ")+i+'</div><div class="ss">'
+   +(lobbyWaiting?t("First user to join gets it • BOT in ","Paunhanay musulod • BOT sa ")+lobbyCount+"s":t("First come, first seated","Paunhanay musulod"))+'</div></div>'}
+ document.getElementById("seatRow").innerHTML=sh;
+ var box=document.getElementById("inviteBox");
+ if(lobbyRoom){box.classList.add("show");
+  document.getElementById("roomLbl").textContent=(lobbyMode==="joined"?t("PRIVATE TABLE — ROOM ","PRIVATE TABLE — ROOM "):t("YOUR PRIVATE TABLE — ROOM ","IMONG PRIVATE TABLE — ROOM "))+lobbyRoom;
+  document.getElementById("inviteLink").textContent=inviteLinkText()}
+ else box.classList.remove("show");
+ document.getElementById("quickBtn").style.display=lobbyWaiting?"none":"";
+ document.getElementById("createBtn").style.display=lobbyWaiting?"none":"";
+ document.getElementById("joinRow").style.display=lobbyWaiting?"none":"";
+ document.getElementById("startNowBtn").style.display=lobbyWaiting&&!lobbyBotsFilled?"":"none";
+ document.getElementById("cancelWaitBtn").style.display=lobbyWaiting&&!lobbyBotsFilled?"":"none";
+ document.getElementById("countBar").style.display=lobbyWaiting?"":"none";
+ document.getElementById("countFill").style.width=(lobbyCount*10)+"%";
+ updateCoins()}
+function setTier(entry){if(lobbyWaiting)return;stake=entry;sfx("chip");renderTableLobby()}
+function quickMatch(){if(!lobbyGame||lobbyWaiting)return;sfx("tap");
+ if(!lobbyRoom)lobbyMode="quick";startWaiting()}
+function createPrivateTable(){if(!lobbyGame||lobbyWaiting)return;sfx("tap");
+ lobbyRoom=String(1000+Math.floor(Math.random()*9000));lobbyMode="private";
+ renderTableLobby();startWaiting();
+ document.getElementById("lobbyStatus").textContent=
+  t("Private Room ","Private Room ")+lobbyRoom+t(" created — tap 1-Tap Invite Link to copy and send to friends. "," nahimo — tap 1-Tap Invite Link aron kopyahon ug ipadala sa higala. ")
+  +waitingText()}
+function joinPrivateRoom(){if(!lobbyGame||lobbyWaiting)return;
+ var raw=document.getElementById("joinRoomInput").value.trim();
+ var m=raw.match(/room=(\d{3,6})/i)||raw.match(/(\d{3,6})/);
+ if(!m){document.getElementById("lobbyStatus").textContent=
+   t("Type your friend's room number first — e.g. 1234.","I-type una ang room number sa imong higala — e.g. 1234.");return}
+ lobbyRoom=m[1];lobbyMode="joined";renderTableLobby();startWaiting()}
+function waitingText(){return t("Invitation is open — first active user to join gets the seat. Preview: a BOT (computer) fills empty seats in ","Abli ang invitation — paunhanay musulod ang active users. Preview: BOT (computer) mopuno sa bakante sa ")+lobbyCount+"s."}
+function startWaiting(){lobbyWaiting=true;lobbyBotsFilled=false;lobbyCount=10;renderTableLobby();
+ document.getElementById("lobbyStatus").textContent=waitingText();
+ stopLobbyTimers();
+ lobbyInterval=setInterval(function(){lobbyCount--;
+  if(lobbyCount<=0){fillBotsAndStart();return}
+  renderTableLobby();document.getElementById("lobbyStatus").textContent=waitingText()},1000)}
+function fillBotsAndStart(){if(!lobbyGame||lobbyBotsFilled)return;
+ stopLobbyTimers();lobbyCount=0;lobbyBotsFilled=true;renderTableLobby();
+ document.getElementById("lobbyStatus").textContent=
+  t("No real user joined yet — BOT (computer) filled the empty seats. Starting ","Wala pay tinuod user nisulod — BOT (computer) mipuno sa bakante. Sugod na ang ")
+  +GAMES[lobbyGame].name+"…";
+ lobbyLaunchTimer=setTimeout(function(){var k=lobbyGame,room=lobbyRoom;
+  lobbyWaiting=false;startGame(k,room?"Room "+room:"")},1100)}
+function cancelWaiting(){stopLobbyTimers();lobbyWaiting=false;lobbyBotsFilled=false;lobbyCount=10;
+ renderTableLobby();
+ document.getElementById("lobbyStatus").textContent=t("Waiting cancelled. Pick a tier or create a private table.","Gikansela ang paghulat. Pili og tier o paghimo og private table.")}
+function stopLobbyTimers(){if(lobbyInterval)clearInterval(lobbyInterval);lobbyInterval=null;
+ if(lobbyLaunchTimer)clearTimeout(lobbyLaunchTimer);lobbyLaunchTimer=null}
+function leaveTableLobby(){stopLobbyTimers();lobbyWaiting=false;lobbyGame=null;lobbyRoom=null;
+ document.getElementById("tableLobby").style.display="none";
+ document.getElementById("lobby").style.display="block";updateCoins()}
+function copyInviteLink(){if(!lobbyRoom)return;sfx("chip");var txt=inviteLinkText(),btn=document.getElementById("copyInviteBtn");
+ function done(){btn.textContent=t("✓ Copied — send it to your friends!","✓ Nakopya — ipadala sa imong higala!");
+  setTimeout(function(){btn.textContent=t("📋 1-Tap Invite Link — Copy","📋 1-Tap Invite Link — Kopyaha")},2600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(txt).then(done,function(){document.getElementById("lobbyStatus").textContent=txt});
+ else document.getElementById("lobbyStatus").textContent=txt}
+function ensureCoins(){if(coins<stake){coins+=1000;updateCoins();return true}return false}
+function startGame(k,code){stopLobbyTimers();lobbyWaiting=false;currentGame=k;document.body.classList.add("inGame");
+ document.getElementById("lobby").style.display="none";
+ document.getElementById("tableLobby").style.display="none";
+ document.getElementById("gameScreen").style.display="block";
+ fitStage();window.scrollTo(0,0);sfx("deal");nextRound()}
+function backToLobby(){stopTimers();currentGame=null;lobbyGame=null;lobbyRoom=null;document.body.classList.remove("inGame");
+ document.getElementById("gameScreen").style.display="none";
+ document.getElementById("tableLobby").style.display="none";
+ document.getElementById("lobby").style.display="block";updateCoins()}
+function nextRound(){if(!currentGame)return;ensureCoins();
+ var feltEl=document.getElementById("felt");feltEl.removeAttribute("style");feltEl.className="felt";
+ if(currentGame==="tongits")tongitsStart();else if(currentGame==="poker")pokerStart();
+ else if(currentGame==="mahjong")mahjongStart();else billiardsStart()}
+function renderCurrent(){if(currentGame==="tongits")tongitsRender();else if(currentGame==="poker")pokerRender();
+ else if(currentGame==="mahjong")mahjongRender();else if(currentGame==="billiards")billiardsRenderShell()}
+var timers=[];function later(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id}
+function stopTimers(){timers.forEach(clearTimeout);timers=[];stopLobbyTimers();if(poolRAF)cancelAnimationFrame(poolRAF);poolRAF=null}
+function notice(msg){var el=document.getElementById("sideNotice");if(!el)return;el.textContent=msg;el.classList.add("show");
+ clearTimeout(el._h);el._h=setTimeout(function(){el.classList.remove("show")},2600)}
+function cornerHTML(pos,name,isCpu,coinsTxt,countTxt,isTurn,champ){
+ return '<div class="corner '+pos+(isTurn?" turn":"")+'"><div class="av'+(isCpu?" cpu":"")+'">'+(isCpu?"BOT":"YOU")+'</div>'
+ +'<div class="nm">'+name+'</div>'+(champ?'<div class="champTag">★ CHAMPION</div>':"")
+ +'<div class="cn">¢ '+coinsTxt+(countTxt?" • "+countTxt:"")+'</div></div>'}
+function winnerTakesAll(game,winnerIdx,detail){
+ sfx(winnerIdx===0?"win":"lose");
+ var c=carry[game],pot=c.pot;
+ if(winnerIdx===0){coins+=pot;updateCoins()}
+ c.pot=0;c.champ=-1;setPot(0);
+ document.getElementById("resultTitle").textContent=winnerIdx===0
+  ?t("🏆 You take the pot!","🏆 Imo ang pot!")
+  :t("🏆 BOT "+winnerIdx+" takes the pot","🏆 BOT "+winnerIdx+" mokuha sa pot");
+ document.getElementById("resultBody").textContent=detail+" "
+  +t("Winner takes all ","Winner takes all — kuhaon sa modaog ang tanang ")+fmt(pot)+t(" Virtual Points."," ka Virtual Points.");
+ later(function(){openModal("resultModal")},650);
+}
+/* cards */
+var SUITS=["♠","♥","♦","♣"],RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function newDeck(){var d=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++)d.push({r:r,s:s});
+ for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=d[i];d[i]=d[j];d[j]=tmp}return d}
+function cardHTML(c,cls,onclick,badge){var red=(c.s===1||c.s===2);
+ return '<div class="pcard'+(red?" red":"")+(cls?" "+cls:"")+'"'+(badge?' data-badge="'+badge+'"':"")+(onclick?' onclick="'+onclick+'"':"")+'><span class="r">'+RANKS[c.r-1]+'</span><span class="s">'+SUITS[c.s]+'</span><span class="big">'+SUITS[c.s]+'</span></div>'}
+function sortHand(h){h.sort(function(a,b){return a.s-b.s||a.r-b.r})}
+/* ================= TONGITS ================= */
+var T=null;
+function isMeld(cards){if(cards.length<3)return false;
+ var sameRank=cards.every(function(c){return c.r===cards[0].r});
+ if(sameRank)return cards.length<=4;
+ if(!cards.every(function(c){return c.s===cards[0].s}))return false;
+ var rs=cards.map(function(c){return c.r}).sort(function(a,b){return a-b});
+ if(new Set(rs).size!==rs.length)return false;
+ if(rs[rs.length-1]-rs[0]===rs.length-1)return true;
+ /* Q-K-A */
+ var rs2=rs.map(function(r){return r===1?14:r}).sort(function(a,b){return a-b});
+ return rs2[rs2.length-1]-rs2[0]===rs2.length-1}
+function cardPts(c){return Math.min(c.r,10)}
+function meldMasks(hand){var n=hand.length,out=[];
+ for(var mask=1;mask<(1<<n);mask++){var idx=[];for(var i=0;i<n;i++)if(mask>>i&1)idx.push(i);
+  if(idx.length<3)continue;var cards=idx.map(function(i){return hand[i]});
+  if(isMeld(cards))out.push({mask:mask,idx:idx,val:cards.reduce(function(a,c){return a+cardPts(c)},0)*100+idx.length})}
+ return out}
+function bestMeldValue(hand){var n=hand.length,melds=meldMasks(hand),memo={};
+ function dp(mask){if(mask===0)return 0;if(memo[mask]!==undefined)return memo[mask];
+  var i=0;while(!(mask>>i&1))i++;
+  var best=dp(mask&~(1<<i));
+  for(var k=0;k<melds.length;k++){var m=melds[k];if((m.mask&mask)===m.mask&&(m.mask>>i&1))best=Math.max(best,m.val+dp(mask&~m.mask))}
+  return memo[mask]=best}
+ return dp((1<<n)-1)}
+function deadwood(hand){var total=hand.reduce(function(a,c){return a+cardPts(c)},0);
+ return total-Math.floor(bestMeldValue(hand)/100)}
+function findMeldWith(hand,extra){ /* indices in hand that with extra card form a meld */
+ var n=hand.length;
+ for(var mask=1;mask<(1<<n);mask++){var idx=[];for(var i=0;i<n;i++)if(mask>>i&1)idx.push(i);
+  if(idx.length<2)continue;var cards=idx.map(function(i){return hand[i]});cards.push(extra);
+  if(isMeld(cards))return idx}
+ return null}
+function findAnyMeld(hand){var ms=meldMasks(hand);if(!ms.length)return null;
+ ms.sort(function(a,b){return b.val-a.val});return ms[0].idx}
+/* best set of non-overlapping buo melds in a hand: [[idx,...],...] */
+function bestMeldPartition(hand){var n=hand.length,melds=meldMasks(hand),memo={};
+ function dp(mask){if(mask===0)return{val:0,masks:[]};if(memo[mask])return memo[mask];
+  var i=0;while(!(mask>>i&1))i++;
+  var best=dp(mask&~(1<<i));
+  for(var k=0;k<melds.length;k++){var m=melds[k];
+   if((m.mask&mask)===m.mask&&(m.mask>>i&1)){var sub=dp(mask&~m.mask);
+    if(m.val+sub.val>best.val)best={val:m.val+sub.val,masks:[m.mask].concat(sub.masks)}}}
+  return memo[mask]=best}
+ return dp((1<<n)-1).masks.map(function(mask){var idx=[];
+  for(var i=0;i<n;i++)if(mask>>i&1)idx.push(i);return idx})}
+function sortMeldCards(cards){var hi=cards.some(function(c){return c.r>10});
+ cards.sort(function(a,b){var ra=a.r===1&&hi?14:a.r,rb=b.r===1&&hi?14:b.r;
+  return ra-rb||a.s-b.s});return cards}
+function sapawFit(card){if(!T)return null;
+ for(var p=0;p<3;p++)for(var m=0;m<T.exposed[p].length;m++)
+  if(isMeld(T.exposed[p][m].concat([card])))return{p:p,m:m};
+ return null}
+function sapawIndices(hand){var out=[];
+ for(var i=0;i<hand.length;i++)if(sapawFit(hand[i]))out.push(i);return out}
+/* best card to dump: lowest deadwood left, keeps pairs / near-runs, dumps high cards */
+function bestDiscardIdx(hand){if(!hand.length)return -1;
+ var bestI=0,bestScore=1e18;
+ for(var i=0;i<hand.length;i++){
+  var rest=hand.filter(function(_,j){return j!==i});
+  var score=deadwood(rest)*10-cardPts(hand[i])*0.2;
+  for(var j=0;j<hand.length;j++){if(j===i)continue;
+   if(hand[j].r===hand[i].r)score+=2.5;
+   else if(hand[j].s===hand[i].s){var d=Math.abs(hand[j].r-hand[i].r);
+    if(d===1)score+=2;else if(d===2)score+=0.8}}
+  if(score<bestScore){bestScore=score;bestI=i}}
+ return bestI}
+/* arrange player's hand Tongits Go style: buo groups, pairs, near-runs, singles.
+   In discard phase the suggested dump is pre-selected. */
+function arrangePlayerHand(){if(!T)return;
+ var hand=T.hands[0],groups=bestMeldPartition(hand),used={},ordered=[];
+ groups.forEach(function(g){g.forEach(function(i){used[i]=1});
+  ordered=ordered.concat(sortMeldCards(g.map(function(i){return hand[i]})))});
+ var rest=hand.filter(function(_,i){return !used[i]});
+ /* pairs / triples of a rank */
+ var byRank={};rest.forEach(function(c){(byRank[c.r]=byRank[c.r]||[]).push(c)});
+ Object.keys(byRank).map(Number).sort(function(a,b){return cardPts({r:b})-cardPts({r:a})})
+  .forEach(function(r){if(byRank[r].length>=2){ordered=ordered.concat(byRank[r]);
+   rest=rest.filter(function(c){return c.r!==r})}});
+ /* suited near-runs (2+ in a row) */
+ sortHand(rest);var singles=[];
+ for(var i=0;i<rest.length;){var j=i;
+  while(j+1<rest.length&&rest[j+1].s===rest[i].s&&rest[j+1].r===rest[j].r+1)j++;
+  if(j>i)ordered=ordered.concat(rest.slice(i,j+1));
+  else singles.push(rest[i]);
+  i=j+1}
+ singles.sort(function(a,b){return cardPts(b)-cardPts(a)||a.s-b.s||a.r-b.r});
+ T.hands[0]=ordered.concat(singles);
+ if(T.phase==="discard"){T.suggest=bestDiscardIdx(T.hands[0]);T.sel=T.suggest}
+ else{T.suggest=-1;T.sel=-1}}
+function tongitsTurnNotice(){var top=T.discard[T.discard.length-1];
+ if(top&&findMeldWith(T.hands[0],top))
+  return t("Makaon nimo ang gilabay! Tap the glowing CHOW ✓ button.","Makaon nimo ang gilabay! Tap ang nagsiga nga CHOW ✓ button.");
+ var buo=bestMeldPartition(T.hands[0]).length,sap=sapawIndices(T.hands[0]).length;
+ if(buo||sap)return t("You have a buo! Tap the big ★ AUTO-FILE button beside your cards to file it, then draw.","Naay buo! Tap ang dako nga ★ AUTO-FILE button sa kilid sa imong cards aron i-file, dayon kuha.");
+ return t("Your turn — tap the deck to draw.","Imong turno — tap ang deck aron mokuha.")}
+function tongitsDiscardNotice(){
+ var buo=bestMeldPartition(T.hands[0]).length,sap=sapawIndices(T.hands[0]).length;
+ if(buo||sap)return t("Buo ready! Tap ★ AUTO-FILE, then Dump the highlighted card.","Andam ang buo! Tap ★ AUTO-FILE, dayon Dump ang naka-highlight.");
+ return t("Suggested dump is highlighted — tap Dump, or tap another card.","Naka-highlight ang suggested ilabay — tap Dump, o tap og laing card.")}
+function tongitsStart(){stopTimers();coins-=stake;updateCoins();
+ var deck=newDeck(),hands=[[],[],[]];
+ for(var i=0;i<12;i++)for(var p=0;p<3;p++)hands[p].push(deck.pop());
+ hands.forEach(sortHand);
+ carry.tongits.pot+=stake*3;setPot(carry.tongits.pot);
+ T={hands:hands,deck:deck,discard:[deck.pop()],exposed:[[],[],[]],turn:0,phase:"draw",sel:-1,suggest:-1,over:false,filing:false,filingCards:null,justFiled:null};
+ document.getElementById("belowFelt").innerHTML="";
+ arrangePlayerHand();tongitsRender();
+ notice(tongitsTurnNotice())}
+function tongitsRender(){if(!T)return;var f=document.getElementById("felt");
+ var dw=deadwood(T.hands[0]);
+ var html='<div class="sideNotice" id="sideNotice"></div>';
+ html+=cornerHTML("c-tl","BOT 1",true,fmt(stake*10),T.hands[1].length+" "+t("cards","cards"),T.turn===1,carry.tongits.champ===1);
+ html+=cornerHTML("c-tr","BOT 2",true,fmt(stake*10),T.hands[2].length+" "+t("cards","cards"),T.turn===2,carry.tongits.champ===2);
+ html+=cornerHTML("c-bl",REF_USER,false,fmt(coins),T.hands[0].length+" "+t("cards","cards"),T.turn===0&&!T.over,carry.tongits.champ===0);
+ /* exposed melds at sides, small */
+ [1,2].forEach(function(p){var cls=p===1?"m-left":"m-right";
+  if(T.exposed[p].length)html+='<div class="melds '+cls+'">'+T.exposed[p].map(function(m,mi){
+   return '<div class="meld'+(T.justFiled===p+":"+mi?" justFiled":"")+'">'+m.map(function(c){return cardHTML(c)}).join("")+'</div>'}).join("")+'</div>'});
+ if(T.exposed[0].length)html+='<div class="melds m-player">'+T.exposed[0].map(function(m,mi){
+   return '<div class="meld'+(T.justFiled==="0:"+mi?" justFiled":"")+'">'+m.map(function(c){return cardHTML(c)}).join("")+'</div>'}).join("")+'</div>';
+ /* highlights: buo melds, chow/eat, sapaw, suggested dump */
+ var myTurn=T.turn===0&&!T.over;
+ var top=T.discard[T.discard.length-1];
+ var buoGroups=bestMeldPartition(T.hands[0]),buoSet={},buoStarts={};
+ buoGroups.forEach(function(g){g.forEach(function(i){buoSet[i]=1});
+  buoStarts[Math.min.apply(null,g)]=1});
+ var chowIdx=(myTurn&&T.phase==="draw"&&top)?findMeldWith(T.hands[0],top):null;
+ var chowSet={};if(chowIdx)chowIdx.forEach(function(i){chowSet[i]=1});
+ var sapIdx=myTurn?sapawIndices(T.hands[0]):[],sapSet={};
+ sapIdx.forEach(function(i){sapSet[i]=1});
+ var suggestIdx=(myTurn&&T.phase==="discard"&&T.hands[0].length)
+  ?(T.suggest>=0&&T.suggest<T.hands[0].length?T.suggest:bestDiscardIdx(T.hands[0])):-1;
+ var autoReady=myTurn&&!T.filing&&(buoGroups.length>0||sapIdx.length>0);
+ var filingSet={};(T.filingCards||[]).forEach(function(k){filingSet[k]=1});
+ /* center deck + discard */
+ html+='<div class="centerZone"><div><div class="deckPile" onclick="tongitsDraw()">'+T.deck.length+'<small>'+t("DRAW","KUHA")+'</small></div><div class="discardLbl">'+t("Deck","Deck")+'</div></div>'
+  +'<div>'+(top?cardHTML(top,chowIdx?"eatGlow":"",chowIdx?"tongitsChow()":"",chowIdx?t("EAT ✓","KAON ✓"):""):'<div class="pcard"></div>')
+  +'<div class="discardLbl">'+(chowIdx?t("EAT IT! Tap CHOW ✓","KAON! Tap CHOW ✓"):t("Discard","Gilabay"))+'</div></div></div>';
+ /* player zone */
+ var autoSub=T.filing?t("Filing…","Gina-file…")
+  :(myTurn&&buoGroups.length?buoGroups.length+" buo — "+t("tap to file!","tap aron i-file!")
+  :(myTurn&&sapIdx.length?"sapaw — "+t("tap!","tap!")
+  :t("arrange hand","arrange kamot")));
+ html+='<div class="handZone tongitsZone"><div class="actionRow"><span class="ptsBadge">POINT '+dw+'</span>'
+  +'<button class="btn-teal btn-small'+(chowIdx&&!T.filing?" btn-ready":"")+'" '+(myTurn&&!T.filing&&T.phase==="draw"?"":"disabled")+' onclick="tongitsChow()">'+(chowIdx?"CHOW ✓ KAON":"Chow")+'</button>'
+  +'<button class="btn-teal btn-small'+(sapIdx.length&&!T.filing?" btn-ready":"")+'" '+(myTurn&&!T.filing?"":"disabled")+' onclick="tongitsSapaw()">'+(sapIdx.length?"SAPAW ✓":"Sapaw")+'</button>'
+  +'<button class="btn-gold btn-small" '+(myTurn&&!T.filing?"":"disabled")+' onclick="tongitsFight()">Fight</button>'
+  +'<button class="btn-gold btn-small" '+(myTurn&&!T.filing&&T.phase==="discard"?"":"disabled")+' onclick="tongitsDump()">Dump</button></div>'
+  +'<div class="tongitsHandRow"><div class="hand">'+T.hands[0].map(function(c,i){
+    var cls=[];
+    if(i===T.sel&&!T.filing)cls.push("sel");
+    if(buoSet[i])cls.push("buo");
+    if(chowSet[i])cls.push("chowCard");
+    if(sapSet[i]&&!buoSet[i])cls.push("sapawCard");
+    if(i===suggestIdx&&!T.filing)cls.push("suggest");
+    if(buoStarts[i]&&i>0)cls.push("grpStart");
+    var isFiling=!!filingSet[c.r+"-"+c.s];
+    if(isFiling)cls.push("filingNext");
+    var badge=isFiling?t("FILING…","GINA-FILE…")
+     :(i===suggestIdx&&!T.filing?"DUMP ↓":(buoStarts[i]?"BUO ✓"
+     :(chowIdx&&i===chowIdx[0]?t("EAT ✓","KAON ✓")
+     :(sapIdx.length&&i===sapIdx[0]&&!buoSet[i]?"SAPAW":""))));
+    if(badge)cls.push("badgeCard");
+    return cardHTML(c,cls.join(" "),"tongitsSelect("+i+")",badge)}).join("")+'</div>'
+  /* big AUTO-FILE button, right side of the cards — one tap files every set */
+  +'<button id="autoFileBtn" class="btn-auto btn-auto-side'+(autoReady?" ready":"")+'" '
+  +(myTurn&&!T.filing?"":"disabled")+' onclick="tongitsAutoFile()" '
+  +'aria-label="'+t("Auto-file all buo sets","I-auto-file tanang buo nga set")+'">'
+  +'<span class="autoMain">★ AUTO-FILE</span><span class="autoSub">'+autoSub+'</span></button>'
+  +'</div></div>';
+ f.innerHTML=html}
+function tongitsSelect(i){if(!T||T.turn!==0||T.over||T.filing)return;T.justFiled=null;sfx("tap");T.sel=(T.sel===i?-1:i);tongitsRender()}
+function tongitsCheckWin(p){if(T.hands[p].length===0||deadwood(T.hands[p])===0){tongitsEnd(p,t("Tongits! All cards melded.","Tongits! Tanan cards na-meld."));return true}return false}
+function tongitsDraw(){if(!T||T.turn!==0||T.phase!=="draw"||T.over||T.filing)return;
+ if(!T.deck.length){tongitsDeckEmpty();return}
+ sfx("card");T.justFiled=null;T.hands[0].push(T.deck.pop());T.phase="discard";
+ arrangePlayerHand();tongitsRender();
+ if(!tongitsCheckWin(0))notice(tongitsDiscardNotice())}
+function tongitsChow(){if(!T||T.turn!==0||T.phase!=="draw"||T.over||T.filing)return;
+ var top=T.discard[T.discard.length-1];if(!top)return;
+ var idx=findMeldWith(T.hands[0],top);
+ if(!idx){notice(t("That discard does not complete your meld.","Kanang gilabay dili mokompleto sa imong meld."));return}
+ sfx("card");setTimeout(function(){sfx("chip")},90);
+ T.discard.pop();var meld=idx.map(function(i){return T.hands[0][i]});meld.push(top);
+ idx.sort(function(a,b){return b-a}).forEach(function(i){T.hands[0].splice(i,1)});
+ T.exposed[0].push(sortMeldCards(meld));T.phase="discard";
+ arrangePlayerHand();tongitsRender();
+ if(!tongitsCheckWin(0))notice(t("Chow! Nakaon nimo. ","Chow! Nakaon nimo. ")+tongitsDiscardNotice())}
+/* ★ AUTO-FILE (big button, right side of the cards): one tap files every
+   buo set one after another — each set lifts + glows, then pops onto the
+   table — then sapaws what fits, one card at a time. */
+function tongitsAutoFile(){if(!T||T.turn!==0||T.over||T.filing)return;
+ var game=T; /* if the round changes mid-animation, stop touching the new one */
+ var groups=bestMeldPartition(T.hands[0]).map(function(g){
+  return sortMeldCards(g.map(function(i){return T.hands[0][i]}))});
+ var hasSapaw=sapawIndices(T.hands[0]).length>0;
+ if(!groups.length&&!hasSapaw){ /* nothing to file: just arrange, as before */
+  arrangePlayerHand();tongitsRender();sfx("tap");
+  var top=T.discard[T.discard.length-1];
+  if(T.phase==="draw"&&top&&findMeldWith(T.hands[0],top))
+   notice(t("No buo in hand yet — but makaon nimo ang gilabay! Tap CHOW ✓.","Wala pay buo sa kamot — pero makaon nimo ang gilabay! Tap CHOW ✓."));
+  else if(T.phase==="discard")
+   notice(t("No buo yet — hand arranged, pairs grouped. ","Wala pay buo — na-arrange ang kamot, nag-grupo ang pairs. ")+tongitsDiscardNotice());
+  else notice(t("No buo yet — hand arranged, pairs grouped. Tap the deck to draw.","Wala pay buo — na-arrange ang kamot, nag-grupo ang pairs. Tap ang deck aron mokuha."));
+  return}
+ var filed=0,sapawed=0,total=groups.length;
+ var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var liftMs=calm?40:430,pauseMs=calm?40:340;
+ T.filing=true;T.sel=-1;T.suggest=-1;
+ function alive(){return T===game&&!T.over&&currentGame==="tongits"}
+ function finish(){if(!alive())return;
+  T.filing=false;T.filingCards=null;
+  arrangePlayerHand();tongitsRender();
+  if(tongitsCheckWin(0))return;
+  sfx("turn");
+  var parts=[];
+  if(filed)parts.push(filed+" "+t("buo filed","ka buo na-file"));
+  if(sapawed)parts.push(sapawed+" sapaw");
+  notice("★ AUTO-FILE ✓ "+parts.join(" + ")+"! "
+   +(T.phase==="discard"?tongitsDiscardNotice()
+     :t("Now tap the deck to draw.","Karon tap ang deck aron mokuha.")))}
+ function fileSapawNext(){if(!alive())return;
+  var idx=-1,fit=null;
+  for(var i=0;i<T.hands[0].length;i++){fit=sapawFit(T.hands[0][i]);if(fit){idx=i;break}}
+  if(idx<0){finish();return}
+  var card=T.hands[0][idx];
+  T.filingCards=[card.r+"-"+card.s];T.justFiled=null;tongitsRender();
+  notice(t("★ Sapaw — filing it onto the meld…","★ Sapaw — gina-file sa meld…"));
+  sfx("card");
+  later(function(){if(!alive())return;
+   var at=T.hands[0].indexOf(card);if(at<0){fileSapawNext();return}
+   var f2=sapawFit(card);if(!f2){fileSapawNext();return}
+   T.hands[0].splice(at,1);
+   T.exposed[f2.p][f2.m].push(card);sortMeldCards(T.exposed[f2.p][f2.m]);
+   T.justFiled=f2.p+":"+f2.m;T.filingCards=null;sapawed++;
+   tongitsRender();sfx("chip");
+   later(fileSapawNext,pauseMs)},liftMs)}
+ function fileNext(){if(!alive())return;
+  if(!groups.length){fileSapawNext();return}
+  var meld=groups.shift();
+  T.filingCards=meld.map(function(c){return c.r+"-"+c.s});
+  T.justFiled=null;tongitsRender();
+  notice("★ "+t("Filing buo ","Gina-file ang buo ")+(filed+1)+" / "+total+"…");
+  sfx("card");
+  later(function(){if(!alive())return;
+   meld.forEach(function(c){var at=T.hands[0].indexOf(c);
+    if(at>=0)T.hands[0].splice(at,1)});
+   T.exposed[0].push(meld);
+   T.justFiled="0:"+(T.exposed[0].length-1);
+   T.filingCards=null;filed++;
+   tongitsRender();sfx("chip");
+   later(fileNext,pauseMs)},liftMs)}
+ fileNext()}
+function tongitsMeld(){tongitsAutoFile()}
+function tongitsSapaw(){if(!T||T.turn!==0||T.over||T.filing)return;
+ /* selected card first, otherwise auto-find a sapaw card — one tap */
+ var order=[];
+ if(T.sel>=0&&T.sel<T.hands[0].length)order.push(T.sel);
+ T.hands[0].forEach(function(_,i){if(order.indexOf(i)<0)order.push(i)});
+ for(var k=0;k<order.length;k++){var i=order[k],fit=sapawFit(T.hands[0][i]);
+  if(fit){sfx("chip");T.exposed[fit.p][fit.m].push(T.hands[0].splice(i,1)[0]);
+   sortMeldCards(T.exposed[fit.p][fit.m]);
+   arrangePlayerHand();tongitsRender();
+   if(!tongitsCheckWin(0))notice(t("Sapaw! Card added to the meld. ","Sapaw! Nadugang ang card sa meld. ")
+    +(T.phase==="discard"?tongitsDiscardNotice():""));return}}
+ notice(T.exposed[0].length||T.exposed[1].length||T.exposed[2].length
+  ?t("No card fits an exposed meld yet.","Wala pay card mohaom sa exposed meld.")
+  :t("No exposed meld yet — file a buo first with ★ AUTO-FILE.","Wala pay exposed meld — i-file una og buo gamit ★ AUTO-FILE."))}
+function tongitsFight(){if(!T||T.turn!==0||T.over||T.filing)return;
+ if(!T.exposed[0].length){notice(t("Expose a meld first before you Fight.","I-expose una og meld bag-o mo-Fight."));return}
+ var scores=[0,1,2].map(function(p){return deadwood(T.hands[p])});
+ var win=0;for(var p=1;p<3;p++)if(scores[p]<scores[win])win=p;
+ tongitsEnd(win,t("Fight! Points — You ","Fight! Points — Ikaw ")+scores[0]+", BOT 1: "+scores[1]+", BOT 2: "+scores[2]+".")}
+function tongitsDump(){if(!T||T.turn!==0||T.phase!=="discard"||T.over||T.filing)return;
+ if(T.sel<0){notice(t("Tap the card you want to dump first.","Tap una ang card nga ilabay."));return}
+ sfx("card");T.discard.push(T.hands[0].splice(T.sel,1)[0]);T.sel=-1;T.suggest=-1;
+ if(tongitsCheckWin(0))return;
+ T.turn=1;T.phase="draw";tongitsRender();later(function(){tongitsCpu(1)},800)}
+function tongitsCpu(p){if(!T||T.over||currentGame!=="tongits")return;
+ if(!T.deck.length){tongitsDeckEmpty();return}
+ /* chow if it completes a meld */
+ var top=T.discard[T.discard.length-1],idx=top?findMeldWith(T.hands[p],top):null;
+ if(idx&&Math.random()<0.8){T.discard.pop();var meld=idx.map(function(i){return T.hands[p][i]});meld.push(top);
+  idx.sort(function(a,b){return b-a}).forEach(function(i){T.hands[p].splice(i,1)});T.exposed[p].push(meld)}
+ else T.hands[p].push(T.deck.pop());
+ sortHand(T.hands[p]);tongitsRender();
+ if(tongitsCheckWin(p))return;
+ /* expose a meld sometimes */
+ var mi=findAnyMeld(T.hands[p]);
+ if(mi&&Math.random()<0.7){var m2=mi.map(function(i){return T.hands[p][i]});
+  mi.sort(function(a,b){return b-a}).forEach(function(i){T.hands[p].splice(i,1)});T.exposed[p].push(m2);
+  tongitsRender();if(tongitsCheckWin(p))return}
+ /* sapaw */
+ for(var q=0;q<3;q++)for(var mm=0;mm<T.exposed[q].length;mm++){
+  var done=false;
+  for(var ci=0;ci<T.hands[p].length;ci++)if(isMeld(T.exposed[q][mm].concat([T.hands[p][ci]]))){
+   T.exposed[q][mm].push(T.hands[p].splice(ci,1)[0]);done=true;break}
+  if(done)break}
+ tongitsRender();if(tongitsCheckWin(p))return;
+ /* fight if very low */
+ if(T.exposed[p].length&&deadwood(T.hands[p])<=4&&Math.random()<0.6){
+  var scores=[0,1,2].map(function(x){return deadwood(T.hands[x])});
+  var win=0;for(var x=1;x<3;x++)if(scores[x]<scores[win])win=x;
+  tongitsEnd(win,t("BOT ","BOT ")+p+t(" called Fight! Points — You "," mi-Fight! Points — Ikaw ")+scores[0]+", BOT 1: "+scores[1]+", BOT 2: "+scores[2]+".");return}
+ /* discard card that leaves lowest deadwood */
+ var bestI=0,bestDw=1e9;
+ for(var i=0;i<T.hands[p].length;i++){var rest=T.hands[p].filter(function(_,j){return j!==i});
+  var dw=deadwood(rest)-cardPts(T.hands[p][i])*0.01;
+  if(dw<bestDw){bestDw=dw;bestI=i}}
+ sfx("card");T.discard.push(T.hands[p].splice(bestI,1)[0]);
+ if(tongitsCheckWin(p))return;
+ var next=(p+1)%3;T.turn=next;T.phase="draw";tongitsRender();
+ if(next===0){sfx("turn");arrangePlayerHand();tongitsRender();notice(tongitsTurnNotice())}
+ else later(function(){tongitsCpu(next)},850)}
+function tongitsDeckEmpty(){var scores=[0,1,2].map(function(p){return deadwood(T.hands[p])});
+ var win=0;for(var p=1;p<3;p++)if(scores[p]<scores[win])win=p;
+ tongitsEnd(win,t("Deck empty. Lowest points wins — You ","Hurot ang deck. Pinakaubos points modaog — Ikaw ")+scores[0]+", BOT 1: "+scores[1]+", BOT 2: "+scores[2]+".")}
+function tongitsEnd(winner,detail){if(T.over)return;T.over=true;tongitsRender();winnerTakesAll("tongits",winner,detail)}
+/* ================= POKER ================= */
+var P=null;
+function eval5(cards){var rs=cards.map(function(c){return c.r===1?14:c.r}).sort(function(a,b){return b-a});
+ var flush=cards.every(function(c){return c.s===cards[0].s});
+ var uniq=[...new Set(rs)];var straight=false,top=0;
+ if(uniq.length===5){if(uniq[0]-uniq[4]===4){straight=true;top=uniq[0]}
+  else if(JSON.stringify(uniq)==="[14,5,4,3,2]"){straight=true;top=5}}
+ var counts={};rs.forEach(function(r){counts[r]=(counts[r]||0)+1});
+ var groups=Object.keys(counts).map(function(r){return{cnt:counts[r],r:+r}})
+  .sort(function(a,b){return b.cnt-a.cnt||b.r-a.r});
+ var cat,name;
+ if(straight&&flush){cat=8;name="Straight Flush"}
+ else if(groups[0].cnt===4){cat=7;name="Four of a Kind"}
+ else if(groups[0].cnt===3&&groups[1].cnt===2){cat=6;name="Full House"}
+ else if(flush){cat=5;name="Flush"}
+ else if(straight){cat=4;name="Straight"}
+ else if(groups[0].cnt===3){cat=3;name="Three of a Kind"}
+ else if(groups[0].cnt===2&&groups[1].cnt===2){cat=2;name="Two Pair"}
+ else if(groups[0].cnt===2){cat=1;name="One Pair"}
+ else{cat=0;name="High Card"}
+ var tb=straight?[top]:groups.map(function(g){return g.r});
+ var score=cat;tb.forEach(function(v){score=score*15+v});
+ for(var i=tb.length;i<5;i++)score*=15;
+ return{score:score,name:name}}
+function evalBest(cards){var best=null,n=cards.length;
+ function rec(start,chosen){if(chosen.length===5){var e=eval5(chosen);
+   if(!best||e.score>best.score)best=e;return}
+  for(var i=start;i<n;i++){chosen.push(cards[i]);rec(i+1,chosen);chosen.pop()}}
+ rec(0,[]);return best}
+function pokerStart(){stopTimers();coins-=stake;updateCoins();
+ var deck=newDeck(),hands=[[],[],[]];
+ for(var i=0;i<2;i++)for(var p=0;p<3;p++)hands[p].push(deck.pop());
+ carry.poker.pot+=stake*3;setPot(carry.poker.pot);
+ P={hands:hands,deck:deck,board:[],stage:0,folded:[false,false,false],toCall:0,over:false,showdown:false};
+ document.getElementById("belowFelt").innerHTML="";
+ pokerRender();
+ notice(t("Your two cards are at the bottom. Check, Call, Raise or Fold.","Imong duha ka card naa sa ubos. Check, Call, Raise o Fold."))}
+function pokerStageName(){return [t("Pre-flop","Pre-flop"),"Flop","Turn","River",t("Showdown","Showdown")][P.stage]}
+function pokerRender(){if(!P)return;var f=document.getElementById("felt");
+ var html='<div class="sideNotice" id="sideNotice"></div>';
+ html+=cornerHTML("c-bl",REF_USER,false,fmt(coins),P.folded[0]?t("folded","mi-fold"):t("in hand","naa sa dula"),!P.over&&!P.folded[0],carry.poker.champ===0);
+ [1,2].forEach(function(p){var pos=p===1?"c-tl":"c-tr";
+  html+=cornerHTML(pos,"BOT "+p,true,fmt(stake*10),P.folded[p]?t("folded","mi-fold"):t("in hand","naa sa dula"),false,carry.poker.champ===p);
+  /* cpu cards small near corner */
+  var cards=P.showdown&&!P.folded[p]?P.hands[p].map(function(c){return cardHTML(c)}).join("")
+   :'<div class="pcard back"></div><div class="pcard back"></div>';
+  html+='<div class="melds '+(p===1?"m-left":"m-right")+'"><div class="meld">'+cards+'</div></div>'});
+ /* board center */
+ var boardHtml="";
+ for(var i=0;i<5;i++)boardHtml+=P.board[i]?cardHTML(P.board[i]):'<div class="pcard" style="background:rgba(255,255,255,.18);box-shadow:none;border:2px dashed rgba(255,255,255,.5)"></div>';
+ html+='<div class="centerZone"><div class="boardRow">'+boardHtml+'</div></div>';
+ var myTurn=!P.over&&!P.folded[0];
+ html+='<div class="handZone"><div class="actionRow"><span class="ptsBadge">'+pokerStageName().toUpperCase()+(P.toCall>0?" • CALL "+P.toCall:"")+'</span>'
+  +(P.toCall>0
+    ?'<button class="btn-teal btn-small" '+(myTurn?"":"disabled")+' onclick="pokerAct(\'call\')">Call '+P.toCall+'</button>'
+    :'<button class="btn-teal btn-small" '+(myTurn?"":"disabled")+' onclick="pokerAct(\'check\')">Check</button>')
+  +'<button class="btn-gold btn-small" '+(myTurn?"":"disabled")+' onclick="pokerAct(\'raise\')">Raise +50</button>'
+  +'<button class="btn-ghost btn-small" '+(myTurn?"":"disabled")+' onclick="pokerAct(\'fold\')">Fold</button></div>'
+  +'<div class="hand">'+P.hands[0].map(function(c){return cardHTML(c)}).join("")+'</div></div>';
+ f.innerHTML=html}
+function cpuStrength(p){var cards=P.hands[p].concat(P.board);
+ if(cards.length<5){var rs=P.hands[p].map(function(c){return c.r===1?14:c.r});
+  if(rs[0]===rs[1])return 0.75;return Math.max(rs[0],rs[1])/14*0.55}
+ return Math.min(0.95,0.25+evalBest(cards).score/Math.pow(15,5)*0.09)}
+function pokerAct(action){if(!P||P.over)return;sfx(action==="fold"?"card":"chip");
+ if(action==="fold"){P.folded[0]=true;pokerRender();
+  var alive=[1,2].filter(function(p){return !P.folded[p]});
+  /* finish board then judge BOTs */
+  while(P.board.length<5)P.board.push(P.deck.pop());
+  P.stage=4;P.showdown=true;pokerRender();
+  var win=alive[0],best=-1;
+  alive.forEach(function(p){var e=evalBest(P.hands[p].concat(P.board));if(e.score>best){best=e.score;win=p}});
+  pokerEnd(win,t("You folded. BOT ","Mi-fold ka. BOT ")+win+t(" wins the round."," modaog sa round."));return}
+ if(action==="call"){coins-=P.toCall;carry.poker.pot+=P.toCall;P.toCall=0}
+ if(action==="raise"){coins-=50;carry.poker.pot+=50}
+ updateCoins();setPot(carry.poker.pot);pokerRender();
+ later(pokerCpuRound,650)}
+function pokerCpuRound(){if(!P||P.over||currentGame!=="poker")return;
+ var msgs=[];
+ [1,2].forEach(function(p){if(P.folded[p])return;
+  var str=cpuStrength(p),roll=Math.random();
+  if(str<0.32&&roll<0.55){P.folded[p]=true;msgs.push("BOT "+p+" "+t("folds","mi-fold"))}
+  else{carry.poker.pot+=20;msgs.push("BOT "+p+" "+t("calls 20","mi-call 20"));
+   if(str>0.72&&roll<0.4){P.toCall=20;carry.poker.pot+=20;msgs.push("BOT "+p+" "+t("raises!","mi-raise!"))}}});
+ setPot(carry.poker.pot);
+ var alive=[0,1,2].filter(function(p){return !P.folded[p]});
+ if(alive.length===1){pokerRender();pokerEnd(alive[0],msgs.join(" • ")+". "+t("Everyone else folded.","Mi-fold ang uban."));return}
+ if(P.toCall>0){pokerRender();notice(msgs.join(" • ")+". "+t("Call 20 to stay in, or Fold.","Call 20 aron magpabilin, o Fold."));return}
+ /* advance street */
+ P.stage++;
+ if(P.stage===1){P.board.push(P.deck.pop(),P.deck.pop(),P.deck.pop())}
+ else if(P.stage===2||P.stage===3){P.board.push(P.deck.pop())}
+ else{P.stage=4;P.showdown=true;pokerRender();
+  var win=-1,best=-1,winName="";
+  alive.forEach(function(p){var e=evalBest(P.hands[p].concat(P.board));
+   if(e.score>best){best=e.score;win=p;winName=e.name}});
+  var myName=evalBest(P.hands[0].concat(P.board)).name;
+  pokerEnd(win,t("Showdown — you: ","Showdown — ikaw: ")+myName+". "+(win===0?t("You win with ","Modaog ka uban sa "):"BOT"+win+t(" wins with "," modaog uban sa "))+winName+".");
+  return}
+ sfx("card");pokerRender();notice(msgs.join(" • ")+". "+pokerStageName()+"!")}
+function pokerEnd(winner,detail){if(P.over)return;P.over=true;P.showdown=true;pokerRender();
+ winnerTakesAll("poker",winner,detail)}
+/* ================= MAHJONG ================= */
+/* tile: {k:"D3"|"B5"|"C9"|"WE"|"DR"|"J"}  D=dots B=bamboo C=characters W=wind D-dragon conflict -> use G=dragon */
+var M=null;
+function mahjongWall(){var w=[];
+ ["D","B","C"].forEach(function(s){for(var n=1;n<=9;n++)for(var i=0;i<4;i++)w.push({k:s+n})});
+ ["WE","WS","WW","WN","GR","GG","GW"].forEach(function(k){for(var i=0;i<4;i++)w.push({k:k})});
+ for(var j=0;j<4;j++)w.push({k:"J"});
+ for(var i=w.length-1;i>0;i--){var x=Math.floor(Math.random()*(i+1)),tmp=w[i];w[i]=w[x];w[x]=tmp}
+ return w}
+function tileHTML(tile,cls,onclick){var k=tile.k,n,u,clsSuit;
+ if(k==="J"){n="★";u="JOKER";clsSuit="joker"}
+ else if(k[0]==="D"){n=k[1];u="●";clsSuit="dots"}
+ else if(k[0]==="B"){n=k[1];u="|||";clsSuit="bam"}
+ else if(k[0]==="C"){n=k[1];u="萬";clsSuit="char"}
+ else if(k[0]==="W"){n={WE:"東",WS:"南",WW:"西",WN:"北"}[k];u="WIND";clsSuit="honor"}
+ else{n={GR:"中",GG:"發",GW:"白"}[k];u="DRAGON";clsSuit="honor"}
+ return '<div class="tile '+clsSuit+(cls?" "+cls:"")+'"'+(onclick?' onclick="'+onclick+'"':"")+' title="'+k+'"><span class="n">'+n+'</span><span class="u">'+u+'</span></div>'}
+function sortTiles(h){var order={D:0,B:1,C:2,W:3,G:4,J:5};
+ h.sort(function(a,b){return order[a.k[0]]-order[b.k[0]]||a.k.localeCompare(b.k)})}
+function mahjongWin(hand,exposedCount){
+ var setsNeeded=4-exposedCount;
+ if(hand.length!==setsNeeded*3+2)return false;
+ var counts={},jokers=0;
+ hand.forEach(function(tile){if(tile.k==="J")jokers++;else counts[tile.k]=(counts[tile.k]||0)+1});
+ var memo={};
+ function rec(counts,j,sets,pair){
+  var keys=Object.keys(counts).filter(function(k){return counts[k]>0}).sort();
+  if(sets===0&&pair)return keys.length===0&&j===0;
+  if(keys.length===0){ /* only jokers left */
+   return pair?j===sets*3:j===sets*3+2}
+  var key=keys.map(function(k){return k+counts[k]}).join(",")+"|"+j+"|"+sets+"|"+(pair?1:0);
+  if(memo[key]!==undefined)return memo[key];
+  var k=keys[0],res=false;
+  function use(list,jUse,newSets,newPair){ /* list of [key,count] */
+   var c2=Object.assign({},counts);
+   for(var i=0;i<list.length;i++){c2[list[i][0]]-=list[i][1];if(c2[list[i][0]]<0)return false}
+   return rec(c2,j-jUse,newSets,newPair)}
+  /* pair */
+  if(!pair){
+   if(counts[k]>=2&&use([[k,2]],0,sets,true))res=true;
+   else if(counts[k]>=1&&j>=1&&use([[k,1]],1,sets,true))res=true;
+  }
+  /* triplet */
+  if(!res&&sets>0){
+   if(counts[k]>=3&&use([[k,3]],0,sets-1,pair))res=true;
+   else if(counts[k]>=2&&j>=1&&use([[k,2]],1,sets-1,pair))res=true;
+   else if(counts[k]>=1&&j>=2&&use([[k,1]],2,sets-1,pair))res=true;
+  }
+  /* sequence */
+  if(!res&&sets>0&&"DBC".indexOf(k[0])>=0){
+   var n=+k[1];
+   if(n<=7){var k2=k[0]+(n+1),k3=k[0]+(n+2);
+    var have=[counts[k]>0?1:0,counts[k2]>0?1:0,counts[k3]>0?1:0];
+    var needJ=3-(have[0]+have[1]+have[2]);
+    if(needJ<=j){
+     var list=[[k,have[0]],[k2,have[1]],[k3,have[2]]].filter(function(x){return x[1]>0});
+     if(use(list,needJ,sets-1,pair))res=true}}
+  }
+  return memo[key]=res}
+ return rec(counts,jokers,setsNeeded,false)}
+function mahjongStart(){stopTimers();coins-=stake;updateCoins();
+ var wall=mahjongWall(),hands=[[],[],[],[]];
+ for(var i=0;i<13;i++)for(var p=0;p<4;p++)hands[p].push(wall.pop());
+ hands.forEach(sortTiles);
+ carry.mahjong.pot+=stake*4;setPot(carry.mahjong.pot);
+ M={hands:hands,wall:wall,exposed:[[],[],[],[]],discard:null,discardFrom:-1,turn:0,sel:-1,over:false,claimWait:false,drew:false};
+ document.getElementById("belowFelt").innerHTML="";
+ mahjongPlayerDraw(true)}
+function mahjongPlayerDraw(first){if(!M||M.over)return;
+ if(!M.wall.length){mahjongWallEmpty();return}
+ sfx("tile");M.hands[0].push(M.wall.pop());sortTiles(M.hands[0]);M.turn=0;M.drew=true;M.sel=-1;
+ mahjongRender();
+ if(mahjongWin(M.hands[0],M.exposed[0].length))notice(t("Your hand is complete — tap Mahjong!","Kompleto imong kamot — tap Mahjong!"));
+ else notice(first?t("You drew first. Tap a tile, then Discard.","Ikaw una mokuha. Tap og tile, dayon Discard.")
+  :t("Your draw. Tap a tile, then Discard.","Imong kuha. Tap og tile, dayon Discard."))}
+function mahjongRender(){if(!M)return;var f=document.getElementById("felt");
+ var html='<div class="sideNotice" id="sideNotice"></div>';
+ html+=cornerHTML("c-tl","BOT 1",true,fmt(stake*10),M.hands[1].length+" "+t("tiles","tiles"),M.turn===1,carry.mahjong.champ===1);
+ html+=cornerHTML("c-tc","BOT 2",true,fmt(stake*10),M.hands[2].length+" "+t("tiles","tiles"),M.turn===2,carry.mahjong.champ===2);
+ html+=cornerHTML("c-tr","BOT 3",true,fmt(stake*10),M.hands[3].length+" "+t("tiles","tiles"),M.turn===3,carry.mahjong.champ===3);
+ html+=cornerHTML("c-bl",REF_USER,false,fmt(coins),M.hands[0].length+" "+t("tiles","tiles"),M.turn===0&&!M.over,carry.mahjong.champ===0);
+ [1,2,3].forEach(function(p){if(!M.exposed[p].length)return;
+  var cls=p===1?"m-left":(p===3?"m-right":"m-left");
+  var style=p===2?' style="left:50%;transform:translateX(-50%);top:148px;flex-direction:row"':"";
+  html+='<div class="melds '+cls+'"'+style+'>'+M.exposed[p].map(function(m){
+   return '<div class="meld">'+m.map(function(tile){return tileHTML(tile)}).join("")+'</div>'}).join("")+'</div>'});
+ if(M.exposed[0].length)html+='<div class="melds m-player">'+M.exposed[0].map(function(m){
+   return '<div class="meld">'+m.map(function(tile){return tileHTML(tile)}).join("")+'</div>'}).join("")+'</div>';
+ /* center: wall count + last discard */
+ html+='<div class="discardTiles"><span class="wallInfo">'+t("Wall","Wall")+': '+M.wall.length+'</span>'
+  +(M.discard?tileHTML(M.discard):'<div class="tile" style="opacity:.35"><span class="n">?</span></div>')
+  +'<span class="discardLbl">'+(M.discard?(M.discardFrom===0?t("your discard","imong gilabay"):"BOT"+M.discardFrom+" "+t("discard","gilabay")):t("discard","gilabay"))+'</span></div>';
+ var myTurn=M.turn===0&&!M.over&&!M.claimWait;
+ var canClaim=M.claimWait&&!M.over;
+ html+='<div class="handZone"><div class="actionRow"><span class="ptsBadge">'+"4 SETS + PAIR"+'</span>'
+  +(canClaim
+    ?'<button class="btn-teal btn-small" onclick="mahjongClaim(\'pung\')">Pung</button>'
+     +'<button class="btn-teal btn-small" onclick="mahjongClaim(\'chow\')">Chow</button>'
+     +'<button class="btn-ghost btn-small" onclick="mahjongPass()">'+t("Pass","Pas")+'</button>'
+    :'<button class="btn-gold btn-small" '+(myTurn?"":"disabled")+' onclick="mahjongDeclare()">Mahjong!</button>'
+     +'<button class="btn-gold btn-small" '+(myTurn?"":"disabled")+' onclick="mahjongDiscard()">'+t("Discard","Ilabay")+'</button>')
+  +'</div><div class="hand">'+M.hands[0].map(function(tile,i){
+    return tileHTML(tile,i===M.sel?"sel":"","mahjongSelect("+i+")")}).join("")+'</div></div>';
+ f.innerHTML=html}
+function mahjongSelect(i){if(!M||M.over||M.claimWait)return;sfx("tap");M.sel=(M.sel===i?-1:i);mahjongRender()}
+function mahjongDeclare(){if(!M||M.over)return;
+ if(mahjongWin(M.hands[0],M.exposed[0].length))mahjongEnd(0,t("Mahjong! 4 sets + pair complete.","Mahjong! Kompleto ang 4 sets + pair."));
+ else notice(t("Not complete yet — you need 4 sets + 1 pair.","Dili pa kompleto — kinahanglan 4 sets + 1 pair."))}
+function mahjongDiscard(){if(!M||M.turn!==0||M.over||M.claimWait)return;
+ if(M.hands[0].length%3!==2){notice(t("Draw first, then discard.","Kuha una, dayon ilabay."));return}
+ if(M.sel<0){notice(t("Tap the tile you want to discard first.","Tap una ang tile nga ilabay."));return}
+ sfx("tile");M.discard=M.hands[0].splice(M.sel,1)[0];M.discardFrom=0;M.sel=-1;M.drew=false;
+ mahjongRender();later(function(){mahjongCpu(1)},750)}
+function mahjongClaim(kind){if(!M||!M.claimWait||!M.discard)return;
+ var d=M.discard,hand=M.hands[0],idx=[];
+ if(kind==="pung"){hand.forEach(function(tile,i){if(tile.k===d.k&&idx.length<2)idx.push(i)});
+  if(idx.length<2){notice(t("Pung needs a matching pair in your hand.","Ang Pung kinahanglan og pareha nga pair sa imong kamot."));return}}
+ else{ /* chow: sequence */
+  if("DBC".indexOf(d.k[0])<0){notice(t("Chow is only for number tiles.","Ang Chow para lang sa number tiles."));return}
+  var n=+d.k[1],found=null;
+  [[n-2,n-1],[n-1,n+1],[n+1,n+2]].forEach(function(pair){
+   if(found||pair[0]<1||pair[1]>9)return;
+   var i1=hand.findIndex(function(tile){return tile.k===d.k[0]+pair[0]});
+   var i2=hand.findIndex(function(tile){return tile.k===d.k[0]+pair[1]});
+   if(i1>=0&&i2>=0)found=[i1,i2]});
+  if(!found){notice(t("Chow needs two tiles that make a sequence with it.","Ang Chow kinahanglan og duha ka tile nga makahimo og sequence niini."));return}
+  idx=found}
+ var meld=idx.map(function(i){return hand[i]});meld.push(d);
+ idx.sort(function(a,b){return b-a}).forEach(function(i){hand.splice(i,1)});
+ sfx("tile");setTimeout(function(){sfx("chip")},90);M.exposed[0].push(meld);M.discard=null;M.claimWait=false;M.turn=0;M.sel=-1;
+ mahjongRender();
+ notice((kind==="pung"?"Pung! ":"Chow! ")+t("Now discard a tile.","Ilabay na og tile."))}
+function mahjongPass(){if(!M||!M.claimWait)return;M.claimWait=false;
+ var next=(M.discardFrom+1)%4;mahjongRender();
+ if(next===0)mahjongPlayerDraw(false);else later(function(){mahjongCpu(next)},600)}
+function mahjongCpu(p){if(!M||M.over||currentGame!=="mahjong")return;
+ if(!M.wall.length){mahjongWallEmpty();return}
+ M.turn=p;M.hands[p].push(M.wall.pop());sortTiles(M.hands[p]);mahjongRender();
+ if(mahjongWin(M.hands[p],M.exposed[p].length)){
+  mahjongEnd(p,"BOT "+p+t(" declares Mahjong! 4 sets + pair."," mi-declare og Mahjong! 4 sets + pair."));return}
+ later(function(){if(!M||M.over||currentGame!=="mahjong")return;
+  /* discard: prefer lone honor / highest number without pair or neighbor */
+  var hand=M.hands[p],bestI=0,bestScore=-1;
+  hand.forEach(function(tile,i){if(tile.k==="J")return;
+   var same=hand.filter(function(x){return x.k===tile.k}).length;
+   var neigh=0;
+   if("DBC".indexOf(tile.k[0])>=0){var n=+tile.k[1];
+    neigh=hand.filter(function(x){return x.k[0]===tile.k[0]&&Math.abs(+x.k[1]-n)<=2&&x!==tile}).length}
+   var score=(same===1?4:0)+(neigh===0?3:0)+(tile.k[0]==="W"||tile.k[0]==="G"?2:0)+Math.random();
+   if(score>bestScore){bestScore=score;bestI=i}});
+  sfx("tile");M.discard=hand.splice(bestI,1)[0];M.discardFrom=p;
+  /* can player claim? */
+  var d=M.discard,canPung=M.hands[0].filter(function(x){return x.k===d.k}).length>=2;
+  var canChow=false;
+  if("DBC".indexOf(d.k[0])>=0){var n=+d.k[1];
+   [[n-2,n-1],[n-1,n+1],[n+1,n+2]].forEach(function(pair){
+    if(pair[0]>=1&&pair[1]<=9
+     &&M.hands[0].some(function(x){return x.k===d.k[0]+pair[0]})
+     &&M.hands[0].some(function(x){return x.k===d.k[0]+pair[1]}))canChow=true})}
+  var canWin=mahjongWin(M.hands[0].concat([d]),M.exposed[0].length);
+  if(canWin){M.hands[0].push(d);sortTiles(M.hands[0]);M.discard=null;M.turn=0;mahjongRender();
+   notice(t("That discard completes your hand — tap Mahjong!","Kanang gilabay mokompleto sa imong kamot — tap Mahjong!"));return}
+  if(canPung||canChow){M.claimWait=true;mahjongRender();
+   notice("BOT "+p+" "+t("discarded. Pung, Chow, or Pass?","milabay. Pung, Chow, o Pas?"));return}
+  mahjongRender();
+  var next=(p+1)%4;
+  later(function(){if(next===0)mahjongPlayerDraw(false);else mahjongCpu(next)},650);
+ },550)}
+function mahjongWallEmpty(){if(M.over)return;M.over=true;mahjongRender();
+ document.getElementById("resultTitle").textContent=t("🤝 Draw round","🤝 Draw round");
+ document.getElementById("resultBody").textContent=t("The wall is empty. The pot of ","Hurot ang wall. Ang pot nga ")+fmt(carry.mahjong.pot)+t(" stays for the next round."," magpabilin para sa sunod round.");
+ later(function(){openModal("resultModal")},650)}
+function mahjongEnd(winner,detail){if(M.over)return;M.over=true;mahjongRender();
+ winnerTakesAll("mahjong",winner,detail)}
+/* ================= BILLIARDS ================= */
+var B=null,poolRAF=null;
+var POOL_W=900,POOL_H=500,BALL_R=14;
+var BALL_COLORS={1:"#f7c948",2:"#2456d6",3:"#d61f2c",4:"#7b2d8b",5:"#f07818",6:"#0a8a4a",7:"#8b2d2d",8:"#111",
+ 9:"#f7c948",10:"#2456d6",11:"#d61f2c",12:"#7b2d8b",13:"#f07818",14:"#0a8a4a",15:"#8b2d2d"};
+function billiardsStart(){stopTimers();coins-=stake;updateCoins();
+ carry.billiards.pot=stake*2;setPot(carry.billiards.pot);
+ var balls=[{n:0,x:225,y:250,vx:0,vy:0,pocketed:false}];
+ var order=[1,9,2,8,10,3,11,4,12,5,13,6,14,7,15],idx=0;
+ for(var row=0;row<5;row++)for(var i=0;i<=row;i++){
+  balls.push({n:order[idx++],x:640+row*(BALL_R*2+1),y:250+(i-row/2)*(BALL_R*2+1),vx:0,vy:0,pocketed:false})}
+ B={balls:balls,turn:0,groups:[null,null],aim:0,power:55,moving:false,over:false,
+    pocketedThisShot:[],cuePocketed:false,clearedBefore:false,firstHit:null};
+ document.getElementById("belowFelt").innerHTML=
+  '<div class="poolCtl"><span style="font-weight:800;font-size:13px">'+t("Power","Kusog")+'</span>'
+  +'<input type="range" id="powerRange" min="10" max="100" value="55" oninput="B.power=+this.value">'
+  +'<button class="btn-gold" id="shootBtn" onclick="billiardsShoot()">'+t("Shoot","Tira")+'</button>'
+  +'<span id="poolInfo" style="font-size:12.5px;color:var(--mut);font-weight:700"></span></div>';
+ billiardsRenderShell();
+ notice(t("Drag on the table to aim, set power, tap Shoot. Winner takes the pot!","I-drag sa lamesa aron motutok, i-set ang kusog, tap Shoot. Modaog mokuha sa pot!"));
+ poolLoop()}
+function billiardsRenderShell(){var f=document.getElementById("felt");
+ f.removeAttribute("style");f.className="felt pool";
+ var grp=function(p){return B&&B.groups[p]?(B.groups[p]==="solid"?t("Solids","Solids"):t("Stripes","Stripes")):t("Open","Open")};
+ var info=document.getElementById("poolInfo");
+ if(info&&B)info.textContent=t("You: ","Ikaw: ")+grp(0)+" • BOT: "+grp(1);
+ f.innerHTML='<canvas id="poolCanvas" width="'+POOL_W+'" height="'+POOL_H+'"></canvas>'
+  +'<div class="sideNotice" id="sideNotice"></div>'
+  +(B?cornerHTML("c-tr poolBot","BOT 1",true,fmt(stake*10),grp(1),B.turn===1&&!B.over,false)
+     +cornerHTML("c-bl poolYou",REF_USER,false,fmt(coins),grp(0),B.turn===0&&!B.over,false):"");
+ var cv=document.getElementById("poolCanvas");
+ function setAim(e){if(!B||B.turn!==0||B.moving||B.over)return;
+  var r=cv.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width*POOL_W,y=(e.clientY-r.top)/r.height*POOL_H;
+  var cue=B.balls[0];B.aim=Math.atan2(y-cue.y,x-cue.x)}
+ cv.addEventListener("pointerdown",setAim);
+ cv.addEventListener("pointermove",function(e){if(e.buttons)setAim(e)});
+ poolDraw()}
+function poolPockets(){return[[26,26],[POOL_W/2,18],[POOL_W-26,26],[26,POOL_H-26],[POOL_W/2,POOL_H-18],[POOL_W-26,POOL_H-26]]}
+function poolDraw(){var cv=document.getElementById("poolCanvas");if(!cv||!B)return;
+ var ctx=cv.getContext("2d");
+ var cloth=ctx.createRadialGradient(POOL_W/2,POOL_H/2,80,POOL_W/2,POOL_H/2,560);
+ cloth.addColorStop(0,"#14a58f");cloth.addColorStop(0.6,"#0b8577");cloth.addColorStop(1,"#05594d");
+ ctx.fillStyle=cloth;ctx.fillRect(0,0,POOL_W,POOL_H);
+ ctx.strokeStyle="#3d2210";ctx.lineWidth=26;ctx.strokeRect(13,13,POOL_W-26,POOL_H-26);
+ ctx.strokeStyle="rgba(255,201,60,.8)";ctx.lineWidth=2;ctx.strokeRect(27,27,POOL_W-54,POOL_H-54);
+ ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=2;
+ ctx.strokeRect(26,26,POOL_W-52,POOL_H-52);
+ ctx.beginPath();ctx.moveTo(POOL_W/4,26);ctx.lineTo(POOL_W/4,POOL_H-26);ctx.stroke();
+ poolPockets().forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],23,0,7);ctx.fillStyle="#06231f";ctx.fill();
+  ctx.strokeStyle="#c9a24d";ctx.lineWidth=3;ctx.stroke()});
+ var cue=B.balls[0];
+ if(B.turn===0&&!B.moving&&!B.over&&!cue.pocketed){
+  ctx.save();ctx.setLineDash([8,7]);ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(cue.x,cue.y);
+  ctx.lineTo(cue.x+Math.cos(B.aim)*210,cue.y+Math.sin(B.aim)*210);ctx.stroke();ctx.restore();
+  /* cue stick */
+  ctx.strokeStyle="#d9a45b";ctx.lineWidth=7;ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(cue.x-Math.cos(B.aim)*30,cue.y-Math.sin(B.aim)*30);
+  ctx.lineTo(cue.x-Math.cos(B.aim)*190,cue.y-Math.sin(B.aim)*190);ctx.stroke()}
+ B.balls.forEach(function(b){if(b.pocketed)return;
+  ctx.beginPath();ctx.arc(b.x+2,b.y+3,BALL_R,0,7);ctx.fillStyle="rgba(0,0,0,.3)";ctx.fill();
+  if(b.n===0){ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle="#fff";ctx.fill()}
+  else if(b.n>8){ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle="#fff";ctx.fill();
+   ctx.save();ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.clip();
+   ctx.fillStyle=BALL_COLORS[b.n];ctx.fillRect(b.x-BALL_R,b.y-7,BALL_R*2,14);ctx.restore();
+   ctx.beginPath();ctx.arc(b.x,b.y,8,0,7);ctx.fillStyle="#fff";ctx.fill();
+   ctx.fillStyle="#111";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(b.n,b.x,b.y)}
+  else{ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle=BALL_COLORS[b.n];ctx.fill();
+   ctx.beginPath();ctx.arc(b.x,b.y,8,0,7);ctx.fillStyle="#fff";ctx.fill();
+   ctx.fillStyle="#111";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(b.n,b.x,b.y)}
+  ctx.beginPath();ctx.arc(b.x-4,b.y-5,3.5,0,7);ctx.fillStyle="rgba(255,255,255,.75)";ctx.fill()})}
+function groupOf(n){return n===8?"eight":(n<8?"solid":"stripe")}
+function remaining(p){if(!B.groups[p])return 7;
+ return B.balls.filter(function(b){return !b.pocketed&&groupOf(b.n)===B.groups[p]}).length}
+function billiardsShoot(){if(!B||B.turn!==0||B.moving||B.over)return;
+ var sp=4+B.power/100*15,cue=B.balls[0];
+ sfx("cue");cue.vx=Math.cos(B.aim)*sp;cue.vy=Math.sin(B.aim)*sp;
+ beginShot()}
+function beginShot(){B.moving=true;B.pocketedThisShot=[];B.cuePocketed=false;B.firstHit=null;
+ B.clearedBefore=B.groups[B.turn]!==null&&remaining(B.turn)===0;
+ var btn=document.getElementById("shootBtn");if(btn)btn.disabled=true}
+function poolLoop(){if(poolRAF)cancelAnimationFrame(poolRAF);
+ function step(){if(!B||currentGame!=="billiards")return;
+  if(B.moving)poolPhysics();
+  poolDraw();poolRAF=requestAnimationFrame(step)}
+ step()}
+function poolPhysics(){var pockets=poolPockets(),anyMoving=false;
+ for(var sub=0;sub<3;sub++){
+  B.balls.forEach(function(b){if(b.pocketed)return;
+   b.x+=b.vx/3;b.y+=b.vy/3;
+   if(b.x<26+BALL_R){b.x=26+BALL_R;b.vx=Math.abs(b.vx)*0.92}
+   if(b.x>POOL_W-26-BALL_R){b.x=POOL_W-26-BALL_R;b.vx=-Math.abs(b.vx)*0.92}
+   if(b.y<26+BALL_R){b.y=26+BALL_R;b.vy=Math.abs(b.vy)*0.92}
+   if(b.y>POOL_H-26-BALL_R){b.y=POOL_H-26-BALL_R;b.vy=-Math.abs(b.vy)*0.92}
+   pockets.forEach(function(p){var dx=b.x-p[0],dy=b.y-p[1];
+    if(dx*dx+dy*dy<24*24&&!b.pocketed){b.pocketed=true;b.vx=b.vy=0;
+     sfx("pocket");if(b.n===0)B.cuePocketed=true;else B.pocketedThisShot.push(b.n)}})});
+  for(var i=0;i<B.balls.length;i++)for(var j=i+1;j<B.balls.length;j++){
+   var a=B.balls[i],c=B.balls[j];if(a.pocketed||c.pocketed)continue;
+   var dx=c.x-a.x,dy=c.y-a.y,d2=dx*dx+dy*dy,min=BALL_R*2;
+   if(d2>0&&d2<min*min){var d=Math.sqrt(d2),nx=dx/d,ny=dy/d,overlap=(min-d)/2;
+    a.x-=nx*overlap;a.y-=ny*overlap;c.x+=nx*overlap;c.y+=ny*overlap;
+    var p=(a.vx-c.vx)*nx+(a.vy-c.vy)*ny;
+    if(p>0){if(p>0.7)sfx("ball");a.vx-=p*nx;a.vy-=p*ny;c.vx+=p*nx;c.vy+=p*ny;
+     if(B.firstHit===null){if(a.n===0)B.firstHit=c.n;else if(c.n===0)B.firstHit=a.n}}}}
+ }
+ B.balls.forEach(function(b){if(b.pocketed)return;
+  b.vx*=0.985;b.vy*=0.985;
+  if(Math.abs(b.vx)<0.06)b.vx=0;if(Math.abs(b.vy)<0.06)b.vy=0;
+  if(b.vx||b.vy)anyMoving=true});
+ if(!anyMoving&&B.moving){B.moving=false;billiardsResolve()}}
+function billiardsResolve(){if(!B||B.over)return;
+ var shooter=B.turn,other=1-shooter,pocketed=B.pocketedThisShot.slice();
+ var eightPocketed=pocketed.indexOf(8)>=0;
+ if(eightPocketed){
+  var win=(B.clearedBefore&&!B.cuePocketed)?shooter:other;
+  billiardsEnd(win,B.clearedBefore&&!B.cuePocketed
+   ?t("8-ball down clean after clearing the group!","Limpyo nga 8-ball human mahurot ang grupo!")
+   :t("8-ball pocketed too early (or with a scratch).","Sayo napasulod ang 8-ball (o naay scratch)."));
+  return}
+ var msg="";
+ /* assign groups */
+ if(!B.groups[0]&&pocketed.length){
+  var g=groupOf(pocketed[0]);
+  B.groups[shooter]=g;B.groups[other]=g==="solid"?"stripe":"solid";
+  msg=(shooter===0?t("You are ","Ikaw ang "):t("BOT is ","BOT ang "))+(g==="solid"?t("Solids. ","Solids. "):t("Stripes. ","Stripes. "))}
+ var ownPocketed=pocketed.some(function(n){return groupOf(n)===B.groups[shooter]});
+ if(B.cuePocketed){var cue=B.balls[0];cue.pocketed=false;cue.x=225;cue.y=250;cue.vx=cue.vy=0;
+  /* nudge if occupied */
+  while(B.balls.some(function(b){return b.n!==0&&!b.pocketed&&Math.hypot(b.x-cue.x,b.y-cue.y)<BALL_R*2+2}))cue.y+=34;
+  msg+=t("Scratch! Cue ball back on the table. ","Scratch! Balik ang cue ball sa lamesa. ")}
+ var keepTurn=ownPocketed&&!B.cuePocketed;
+ if(pocketed.length)msg+=t("Pocketed: ","Napasaulod: ")+pocketed.join(", ")+". ";
+ if(!keepTurn)B.turn=other;
+ billiardsRenderShell();
+ var btn=document.getElementById("shootBtn");if(btn)btn.disabled=B.turn!==0;
+ notice(msg+(B.turn===0?t("Your shot — drag to aim.","Imong tira — i-drag aron motutok."):t("BOT is aiming…","Nagtutok ang BOT…")));
+ if(B.turn===1&&!B.over)later(billiardsCpuShoot,1100)}
+function billiardsCpuShoot(){if(!B||B.over||B.turn!==1||B.moving||currentGame!=="billiards")return;
+ var cue=B.balls[0];
+ var targets=B.balls.filter(function(b){return !b.pocketed&&b.n!==0&&
+   (B.groups[1]?groupOf(b.n)===B.groups[1]||(remaining(1)===0&&b.n===8):b.n!==8)});
+ if(!targets.length)targets=B.balls.filter(function(b){return !b.pocketed&&b.n===8});
+ /* pick target+pocket with best line */
+ var best=null;
+ targets.forEach(function(tb){poolPockets().forEach(function(p){
+  var dx=p[0]-tb.x,dy=p[1]-tb.y,dist=Math.hypot(dx,dy);dx/=dist;dy/=dist;
+  var gx=tb.x-dx*BALL_R*2,gy=tb.y-dy*BALL_R*2;
+  var cueDist=Math.hypot(gx-cue.x,gy-cue.y);
+  var score=cueDist+dist*0.7;
+  if(!best||score<best.score)best={score:score,gx:gx,gy:gy,dist:cueDist+dist}})});
+ var err=(Math.random()-0.5)*0.035;
+ B.aim=Math.atan2(best.gy-cue.y,best.gx-cue.x)+err;
+ var sp=Math.min(17,5+best.dist/95);
+ sfx("cue");cue.vx=Math.cos(B.aim)*sp;cue.vy=Math.sin(B.aim)*sp;
+ beginShot()}
+function billiardsEnd(winner,detail){B.over=true;sfx(winner===0?"win":"lose");poolDraw();
+ if(winner===0){coins+=carry.billiards.pot;updateCoins()}
+ document.getElementById("resultTitle").textContent=winner===0?t("🏆 You take the pot!","🏆 Imo ang pot!"):t("🏆 BOT takes the pot","🏆 BOT mokuha sa pot");
+ document.getElementById("resultBody").textContent=detail+" "+t("Winner takes all ","Modaog mokuha sa tanang ")+fmt(carry.billiards.pot)+t(" Virtual Points."," ka Virtual Points.");
+ carry.billiards.pot=0;setPot(0);
+ later(function(){openModal("resultModal")},700)}
+/* ================= init + watchdog ================= */
+buildGrid();updateCoins();
+/* 1-Tap Invite Link landing: ?game=billiards&room=1234&ref=USER */
+(function(){try{var q=new URLSearchParams(location.search);
+ var g=q.get("game"),room=q.get("room"),ref=q.get("ref");
+ if(g&&GAMES[g]&&room&&/^\d{3,6}$/.test(room))
+  openTableLobby(g,room,ref?ref.replace(/[^\w.-]/g,"").slice(0,24):"");
+ }catch(e){}})();
+window.addEventListener("error",function(){document.getElementById("watchdog").style.display="flex"});
+setTimeout(function(){var lobby=document.getElementById("lobby"),game=document.getElementById("gameScreen"),tl=document.getElementById("tableLobby");
+ if(lobby.offsetParent===null&&game.offsetParent===null&&tl.offsetParent===null)
+  document.getElementById("watchdog").style.display="flex"},2500);
+</script>
+<script src="../wcb-config.js"></script><script src="../wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../wcb-supabase.js"></script></body>
+</html>
