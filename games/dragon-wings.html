@@ -317,7 +317,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
     <button class="btn ghost" id="pauseHowBtn">? How to Play</button>
     <button class="btn ghost" id="restartBtn">↻ Restart Level</button>
     <button class="btn purple" id="quitBtn">🗺 Back to Stage Map</button>
-    <a class="btn ghost" href="../index.html" style="text-align:center;text-decoration:none">‹ Back to Preview Hub</a>
+    <a class="btn ghost" href="../index.html" style="text-align:center;text-decoration:none">‹ Games</a>
   </div>
 </div></div>
 
@@ -601,7 +601,7 @@ var HOW=[
  ["❤️ Hearts & Stars","Enemy shots and crashes cost 1 heart. Stars: finish the level, pet kills, and keep your hearts. Rewards: Test Coins + gems."],
  ["🗺 Stage Map & Gear","Follow the winding path. Boss stages every 10 levels, star gates between worlds. Upgrade your dragon, wings, armor and power-ups with Test Coins. League, Dungeons and Golden Tomb unlock later."],
  ["📱 Portrait Play","This game plays upright, like your reference — no need to turn your phone sideways. Pause with ❚❚."],
- ["📢 Ads & Prizes (disabled in this preview)","Ads only in proper places, passive and capped: (1) Dashboard/check-in, (2) Games menu / level start, (3) Result / between levels, (4) Community / Leaderboards, (5) Wallet / Bonus. Never during a fight, and no points for ad clicks or views. At live integration the 5 Monetag placements fund the Community Prize Pool for players."]
+ ["📢 Ads & Prizes","Ads only in proper places, passive and capped: (1) Dashboard/check-in, (2) Games menu / level start, (3) Result / between levels, (4) Community / Leaderboards, (5) Wallet / Bonus. Never during a fight, and no points for ad clicks or views. At live integration the 5 Monetag placements fund the Community Prize Pool for players."]
 ];
 function renderHow(){
  $("howBody").innerHTML=HOW.map(function(h){return "<div class='howCard'><h3>"+h[0]+"</h3><p>"+h[1]+"</p></div>"}).join("");
@@ -1581,7 +1581,7 @@ function initUI(){
  $("bonusBtn").addEventListener("click",function(){
   audio();sfx("click");
   showModal("🎁 Bonus Offers",
-   "Visual v2: ads, auth and payout are disabled in this preview — nothing here earns or pays real money. Preview bonus: +150 Test Coins and +10 Energy (game-only).",
+   "Ads only in proper places, passive and capped. Bonus: +150 Test Coins and +10 Energy (game-only).",
    [{label:"Claim Test Bonus 🪙 +150",cls:"orange",fn:function(){
       S.coins+=150;S.energy=Math.min(30,S.energy+10);refreshTop();sfx("win");toast("🎁 +150 Test Coins • ⚡ +10")}},
     {label:"Not Now",cls:"ghost"}]);

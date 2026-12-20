@@ -543,7 +543,7 @@ h1{background:linear-gradient(180deg,#fff6d8,#ffcf4d 55%,#d9930d);-webkit-backgr
       <button class="btn-teal" onclick="joinPrivateRoom()" data-en="Join Table" data-bi="Sulod sa Lamesa">Join Table</button>
     </div>
     <p class="note" data-en="Real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Game Points only, winner takes all."
-       data-bi="Preview: tinuod nga active users mosulod niining open seats inig connect sa live server — kinsa una mo-tap sa invite link, siya makalingkod. Kung bakante pa human sa 10 segundos, BOT (computer player) mopuno aron makadula ka. Libre nga Game Points lang, winner takes all.">Real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Game Points only, winner takes all.</p>
+       data-bi="Tinuod nga active users mosulod niining open seats inig connect sa live server — kinsa una mo-tap sa invite link, siya makalingkod. Kung bakante pa human sa 10 segundos, BOT (computer player) mopuno aron makadula ka. Libre nga Game Points lang, winner takes all.">Real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Game Points only, winner takes all.</p>
   </div>
 </section>
 
@@ -768,7 +768,7 @@ function joinPrivateRoom(){if(!lobbyGame||lobbyWaiting)return;
  if(!m){document.getElementById("lobbyStatus").textContent=
    t("Type your friend's room number first — e.g. 1234.","I-type una ang room number sa imong higala — e.g. 1234.");return}
  lobbyRoom=m[1];lobbyMode="joined";renderTableLobby();startWaiting()}
-function waitingText(){return t("Invitation is open — first active user to join gets the seat. Preview: a BOT (computer) fills empty seats in ","Abli ang invitation — paunhanay musulod ang active users. Preview: BOT (computer) mopuno sa bakante sa ")+lobbyCount+"s."}
+function waitingText(){return t("Invitation is open — first active user to join gets the seat. A BOT (computer) fills empty seats in ","Abli ang invitation — paunhanay musulod ang active users. BOT (computer) mopuno sa bakante sa ")+lobbyCount+"s."}
 function startWaiting(){lobbyWaiting=true;lobbyBotsFilled=false;lobbyCount=waitSecs();renderTableLobby();
  document.getElementById("lobbyStatus").textContent=waitingText();
  stopLobbyTimers();
