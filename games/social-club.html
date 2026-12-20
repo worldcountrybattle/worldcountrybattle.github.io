@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Social Card Tile Club</title>
+<title>Social Club — Tongits · Poker · Mahjong · Billiards · Bingo Plus</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--teal:#0b8577;--gold:#ffc93c;--ink:#fff;--mut:#d8ccff;--vw:100vw;--vh:100dvh;--stageW:var(--vw);--stageH:var(--vh)}
@@ -230,15 +230,248 @@ h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
 .sheet .row button{flex:1}
 .bigWin{font-size:28px;text-align:center;margin:4px 0}
 #watchdog{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:99;background:#7a1f1f;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;align-items:center;gap:10px}
+
+/* ===== Visual v2 — navy/gold glossy, teal felt, clean Tongits Go style ===== */
+:root{--gold:#ffcf4d;--mut:#c9d4ff}
+html,body{background:
+ radial-gradient(60% 40% at 50% -6%,rgba(255,207,77,.30),transparent 60%),
+ radial-gradient(80% 55% at 50% 112%,rgba(20,184,162,.28),transparent 62%),
+ radial-gradient(120% 95% at 50% 0%,#16265e 0%,#0b173f 52%,#050b26 100%)}
+.previewTag{position:fixed;top:14px;left:58px;z-index:60;background:linear-gradient(180deg,#ffe27a,#f5a623);
+ color:#4a2c00;font-weight:900;font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:999px;
+ border:1.5px solid #fff3c4;box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 #fff;pointer-events:none;white-space:nowrap}
+body:not(.inGame) .previewTag{left:auto;right:12px;top:10px}
+.backLink{display:inline-grid;place-items:center;text-decoration:none;min-height:34px;padding:5px 14px;border-radius:999px;font-weight:800;font-size:13px}
+h1{background:linear-gradient(180deg,#fff6d8,#ffcf4d 55%,#d9930d);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));letter-spacing:.3px}
+.btn-gold{background:linear-gradient(180deg,#ffe27a,#ffc93c 45%,#f09a12);box-shadow:0 3px 0 #a96e06,0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 #fff8dc}
+.btn-teal{background:linear-gradient(180deg,#1fd3b8,#0b9a86 55%,#06685c);box-shadow:0 3px 0 #04473f,0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07));border:1px solid rgba(255,207,77,.45)}
+.coinbar{background:linear-gradient(180deg,rgba(10,18,54,.85),rgba(5,10,34,.85));border-color:rgba(255,207,77,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.coin-ic{background:radial-gradient(circle at 35% 28%,#fff3b0,#ffc93c 55%,#d9930d);box-shadow:inset 0 0 0 2px rgba(122,77,0,.45),0 2px 6px rgba(0,0,0,.4)}
+.seg{background:rgba(5,10,34,.7);border:1px solid rgba(255,255,255,.18)}
+.gcard{background:linear-gradient(165deg,#1b2f6e,#0d1c4a 60%,#081336);border:2px solid rgba(255,207,77,.55);
+ box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -18px 30px rgba(11,133,119,.35)}
+.gcard h2{color:#ffe9a8}.gcard p{color:#bcd0ff}
+.mini-cards span{background:linear-gradient(160deg,#fff,#e9eef7);border:1px solid #c8d2e4;box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+.mini-cards span:nth-child(1){transform:rotate(-7deg)}.mini-cards span:nth-child(3){transform:rotate(7deg)}
+.mini-tile{background:linear-gradient(160deg,#fffdf4,#f3ead2);border:1px solid #d8c9a0;border-bottom:7px solid #0a8a4a;
+ box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 #fff,inset -3px 0 6px rgba(160,130,60,.25)}
+.ball8{background:radial-gradient(circle at 34% 28%,#8a8a8a,#222 45%,#000 72%);box-shadow:0 8px 18px rgba(0,0,0,.6),inset -6px -8px 14px rgba(0,0,0,.7)}
+.lobbyCard,.sheet{background:linear-gradient(165deg,#1b2f6e,#0d1c4a 60%,#081336);border:2px solid rgba(255,207,77,.5);
+ box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.lobbyMeta,.sheet p,.sheet li{color:#dbe6ff}
+.tierBtn{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border-color:rgba(255,207,77,.4)}
+.tierBtn.on{background:linear-gradient(180deg,#ffe27a,#f5a623);box-shadow:0 4px 14px rgba(245,166,35,.45),inset 0 1px 0 #fff8dc}
+.seatRowItem{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(255,255,255,.22)}
+.inviteBox{background:rgba(5,10,34,.65)}
+.potbadge{background:linear-gradient(180deg,#16265e,#081336);border-color:var(--gold);color:#ffe27a;
+ box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.iconBtn{background:linear-gradient(180deg,rgba(22,38,94,.9),rgba(8,19,54,.9));border-color:rgba(255,207,77,.55);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+/* premium felt + polished wood rim */
+.felt{border:clamp(9px,2.7cqh,15px) solid transparent;border-radius:clamp(28px,8.5cqh,58px);
+ background:
+  radial-gradient(72% 82% at 50% 36%,rgba(255,255,255,.20),transparent 55%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px),
+  radial-gradient(90% 98% at 50% 40%,#19c9ae,#0b8577 52%,#05594d 88%,#033f36) padding-box,
+  linear-gradient(180deg,rgba(255,230,170,.55),transparent 30%,rgba(0,0,0,.35)) border-box,
+  repeating-linear-gradient(93deg,#7d4a20 0 16px,#8f5726 16px 32px,#5f3512 32px 48px,#6f3f18 48px 64px) border-box;
+ box-shadow:inset 0 0 0 3px rgba(255,207,77,.8),inset 0 0 100px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.55)}
+.felt::before{content:"★";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
+ width:52cqh;height:52cqh;max-width:70%;border-radius:50%;border:3px solid rgba(255,207,77,.20);
+ box-shadow:inset 0 0 0 10px rgba(255,207,77,.05),0 0 0 10px rgba(255,207,77,.04);
+ display:grid;place-items:center;font-size:15cqh;color:rgba(255,207,77,.13);pointer-events:none;z-index:0}
+.felt.pool::before{display:none}
+/* glossy realistic cards */
+.pcard{background:linear-gradient(155deg,#ffffff 0%,#fdfdff 45%,#e6ebf5 100%);border:1px solid #c3cddd;border-radius:8px;
+ box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(120,140,180,.18)}
+.pcard::before{content:"";position:absolute;inset:3px;border:1px solid rgba(90,110,150,.28);border-radius:5px;pointer-events:none}
+.pcard .r{font-weight:900;text-shadow:0 1px 0 #fff}
+.pcard .big{text-shadow:0 2px 3px rgba(0,0,0,.22)}
+.pcard .br{position:absolute;bottom:3px;right:5px;font-size:12px;line-height:1;transform:rotate(180deg);font-weight:900}
+.pcard.face{background:linear-gradient(155deg,#fff8e2,#ffe9b8 55%,#f3d488)}
+.pcard.face::before{border-color:rgba(185,122,14,.65);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.pcard.face .big{font-family:Georgia,'Times New Roman',serif;font-weight:900;color:#8a5a00;text-shadow:0 1px 0 #fff6d8,0 3px 5px rgba(122,77,0,.35)}
+.pcard.face.red .big{color:#b3122a}
+.pcard.ace .big{font-size:34px}
+.pcard.back{background:
+ radial-gradient(circle at 50% 50%,rgba(255,207,77,.9) 0 18%,transparent 19%),
+ repeating-linear-gradient(45deg,#1d4f9e 0 6px,#123a78 6px 12px);
+ border:2.5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,207,77,.55)}
+.pcard.back::before{border-color:rgba(255,207,77,.7)}
+.deckPile{background:
+ radial-gradient(circle at 50% 42%,rgba(255,207,77,.95) 0 20%,transparent 21%),
+ repeating-linear-gradient(45deg,#c0392b 0 6px,#8e2418 6px 12px);
+ border:2.5px solid #fff;border-radius:8px;
+ box-shadow:3px 3px 0 rgba(255,255,255,.55),6px 6px 0 rgba(255,255,255,.28),0 10px 20px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,207,77,.5)}
+.melds .pcard .br{display:none}
+.hand .pcard{box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+/* chip stacks */
+.chipStack{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:6px}
+.chip{width:34px;height:34px;border-radius:50%;border:4px dashed #fff;margin-top:-24px;
+ box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.22),inset 0 2px 3px rgba(255,255,255,.6)}
+.chip:first-child{margin-top:0}
+.chip.r{background:radial-gradient(circle at 38% 32%,#ff8a8a,#d61f2c 65%)}
+.chip.b{background:radial-gradient(circle at 38% 32%,#8ab6ff,#2456d6 65%)}
+.chip.g{background:radial-gradient(circle at 38% 32%,#ffe98a,#f5a623 65%)}
+.chipLbl{font-size:10px;text-align:center;color:#dff7f2;font-weight:700;margin-top:3px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+/* living avatars: blink, bob, turn bounce */
+.corner .av.face{position:relative;overflow:hidden;background:radial-gradient(circle at 38% 30%,#fff0dd,var(--skin,#f2c79b) 62%,#d99a63);
+ border:2.5px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,.5),inset 0 -6px 10px rgba(140,80,30,.25);
+ animation:avBob 2.6s ease-in-out infinite}
+.corner .av.face i{position:absolute;display:block}
+.corner .av .hair{left:-8%;right:-8%;top:-14%;height:42%;background:var(--hair,#3a2415);border-radius:0 0 50% 50%}
+.corner .av .eye{top:44%;width:11%;height:13%;background:#241a12;border-radius:50%;transform-origin:center;
+ animation:avBlink 4.2s infinite}
+.corner .av .e1{left:29%}.corner .av .e2{right:29%}
+.corner .av .cheek{top:58%;width:17%;height:11%;background:rgba(255,120,130,.55);border-radius:50%}
+.corner .av .c1{left:13%}.corner .av .c2{right:13%}
+.corner .av .mouth{left:36%;right:36%;top:60%;height:16%;border-bottom:3px solid #8a4b2a;border-radius:0 0 999px 999px}
+.corner .av .shirt{left:-10%;right:-10%;bottom:-16%;height:34%;background:linear-gradient(180deg,var(--shirt,#2456d6),rgba(0,0,0,.28));border-radius:50% 50% 0 0}
+.corner.turn .av.face{outline:3px solid var(--gold);outline-offset:2px;animation:avTurn .7s ease-in-out infinite}
+.corner.turn .av .mouth{top:57%;height:22%}
+@keyframes avBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes avTurn{0%,100%{transform:translateY(0) scale(1.04)}50%{transform:translateY(-6px) scale(1.08)}}
+@keyframes avBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.corner .nm{background:rgba(5,10,34,.55);border-radius:999px;padding:1px 9px}
+.corner .cn{background:linear-gradient(180deg,rgba(22,38,94,.9),rgba(8,19,54,.9));border:1px solid rgba(255,207,77,.5)}
+/* ivory glossy mahjong tiles + rack + dice */
+.tile{background:linear-gradient(160deg,#fffef8 0%,#fdf6e0 50%,#eadfc0 100%);border:1px solid #d3c096;
+ border-bottom:6px solid #0a8a4a;border-radius:7px;
+ box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 #fff,inset -4px 0 7px rgba(160,130,60,.28),inset 0 -6px 8px rgba(10,138,74,.18)}
+.tile .n,.tile .u{text-shadow:0 1px 0 #fff,0 2px 2px rgba(120,90,30,.35)}
+.hand .tile{box-shadow:0 8px 15px rgba(0,0,0,.5),inset 0 1px 0 #fff,inset -4px 0 7px rgba(160,130,60,.28)}
+.mjZone .hand{position:relative}
+.mjZone .hand::before{content:"";position:absolute;left:2%;right:2%;bottom:-2px;height:20px;z-index:0;border-radius:8px;
+ background:linear-gradient(180deg,#9a6228,#6f3f18 55%,#4a2708);
+ box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,230,170,.7)}
+.mjZone .hand .tile{position:relative;z-index:1}
+.diceRow{display:flex;gap:6px;justify-content:center}
+.die{width:30px;height:30px;display:grid;place-items:center;font-size:27px;line-height:1;color:#16265e;border-radius:7px;
+ background:linear-gradient(155deg,#fffef8,#eadfc0);border:1px solid #d3c096;
+ box-shadow:0 5px 10px rgba(0,0,0,.45),inset 0 1px 0 #fff;transform:rotate(-7deg)}
+.die+.die{transform:rotate(8deg);color:#b3122a}
+.wallInfo{background:linear-gradient(180deg,rgba(22,38,94,.9),rgba(8,19,54,.9));border:1px solid rgba(255,207,77,.5)}
+/* dealing / flip-in (round start only) */
+@keyframes dealIn{0%{transform:translateY(-46px) rotate(-6deg) scale(.8);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes flipIn{0%{transform:rotateY(88deg) scale(.9);opacity:.3}100%{transform:none;opacity:1}}
+.felt.dealing .hand .pcard,.felt.dealing .hand .tile{animation:dealIn .45s ease-out both}
+.felt.dealing .boardRow .pcard,.felt.dealing .centerZone .pcard{animation:flipIn .5s ease-out both}
+.felt.dealing .hand .pcard:nth-child(2),.felt.dealing .hand .tile:nth-child(2){animation-delay:.04s}
+.felt.dealing .hand .pcard:nth-child(3),.felt.dealing .hand .tile:nth-child(3){animation-delay:.08s}
+.felt.dealing .hand .pcard:nth-child(4),.felt.dealing .hand .tile:nth-child(4){animation-delay:.12s}
+.felt.dealing .hand .pcard:nth-child(5),.felt.dealing .hand .tile:nth-child(5){animation-delay:.16s}
+.felt.dealing .hand .pcard:nth-child(6),.felt.dealing .hand .tile:nth-child(6){animation-delay:.20s}
+.felt.dealing .hand .pcard:nth-child(7),.felt.dealing .hand .tile:nth-child(7){animation-delay:.24s}
+.felt.dealing .hand .pcard:nth-child(8),.felt.dealing .hand .tile:nth-child(8){animation-delay:.28s}
+.felt.dealing .hand .pcard:nth-child(9),.felt.dealing .hand .tile:nth-child(9){animation-delay:.32s}
+.felt.dealing .hand .pcard:nth-child(10),.felt.dealing .hand .tile:nth-child(10){animation-delay:.36s}
+.felt.dealing .hand .pcard:nth-child(11),.felt.dealing .hand .tile:nth-child(11){animation-delay:.40s}
+.felt.dealing .hand .pcard:nth-child(12),.felt.dealing .hand .tile:nth-child(12){animation-delay:.44s}
+.felt.dealing .hand .pcard:nth-child(13),.felt.dealing .hand .tile:nth-child(13){animation-delay:.48s}
+.felt.dealing .hand .pcard:nth-child(14),.felt.dealing .hand .tile:nth-child(14){animation-delay:.52s}
+.sideNotice{background:linear-gradient(180deg,rgba(22,38,94,.92),rgba(8,19,54,.92));border-color:rgba(255,207,77,.55);color:#ffeec2}
+.ptsBadge{background:linear-gradient(180deg,rgba(22,38,94,.92),rgba(8,19,54,.92))}
+.poolCtl{background:linear-gradient(180deg,rgba(22,38,94,.92),rgba(8,19,54,.92));border-color:rgba(255,207,77,.6);
+ box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+@media(prefers-reduced-motion:reduce){.corner .av.face,.corner.turn .av.face,.corner .av .eye,
+ .felt.dealing .hand .pcard,.felt.dealing .hand .tile,.felt.dealing .boardRow .pcard{animation:none}}
+
+/* v1 polish pass from screenshot review */
+.corner{width:118px}.c-tl,.c-bl{left:4px}.c-tr,.c-br{right:4px}
+.corner .cn{font-size:10px;padding:1px 7px}
+.chipStack{flex-direction:row;padding-top:14px}
+.chip{width:32px;height:32px;margin:0 0 0 -11px}
+.chip:first-child{margin-left:0}
+.chip:nth-child(2){transform:translateY(-7px)}
+.boardRow .pcard:empty::after{content:"♠";position:absolute;inset:0;display:grid;place-items:center;
+ font-size:26px;color:rgba(255,255,255,.35)}
+.discardTiles{top:47%}
+.discardTiles .tile{width:clamp(32px,11.5cqh,46px)}
+.die{width:25px;height:25px;font-size:22px}
+.c-tc{top:50px}
+.mjZone{padding-bottom:14px}
+.hand .tile{width:clamp(30px,11.2cqh,47px)}
+.felt.pool{top:calc(50% - 19px);width:min(100%,calc((100cqh - 34px)*1.8))}
+.corner.poolBot{left:16px;right:auto;top:40px}
+.corner.poolYou{right:16px;left:auto;bottom:40px}
+.felt.pool .sideNotice{bottom:16px}
+.discardTiles{top:50%}.corner{width:132px}.c-tl,.c-bl{left:2px}.c-tr,.c-br{right:2px}
+.corner{z-index:7}.discardTiles{top:48.5%}
+
+/* ===== Bingo Plus v2 ===== */
+.mini-bingo{display:flex;justify-content:center;gap:3px}
+.mini-bingo span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.5),inset -5px -7px 10px rgba(0,0,0,.35),inset 4px 5px 7px rgba(255,255,255,.45)}
+.mini-bingo span i{font-style:normal;background:#fff;color:#16265e;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+.bingoCardGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bingoCardBtn{background:rgba(5,10,34,.55);border:1.5px solid rgba(255,207,77,.45);color:#fff;border-radius:14px;min-height:58px;line-height:1.2}
+.bingoCardBtn b{display:block;font-size:20px}.bingoCardBtn span{font-size:11px;color:#ffe9a8;font-weight:800}
+.bingoCardBtn.on{background:linear-gradient(180deg,#ffe27a,#f5a623);color:#4a2c00}.bingoCardBtn.on span{color:#6b4400}
+.felt.bingoFelt{padding:clamp(50px,14cqh,64px) clamp(14px,3cqh,26px) clamp(10px,2.5cqh,18px)}
+.felt.bingoFelt::before{display:none}
+.bingoWrap{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(178px,24%) 1fr;gap:clamp(10px,2.6cqh,22px);align-items:center}
+.bingoSide{background:linear-gradient(165deg,rgba(22,38,94,.92),rgba(5,10,34,.92));border:1.5px solid rgba(255,207,77,.55);border-radius:18px;padding:clamp(8px,2cqh,14px);box-shadow:0 12px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);max-height:100%;overflow:hidden}
+.bingoMode{text-align:center;font-weight:900;letter-spacing:.6px;color:#ffe27a;font-size:clamp(11px,2.8cqh,14px)}
+.bingoBall{width:clamp(72px,21cqh,112px);height:clamp(72px,21cqh,112px);margin:6px auto;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid #fff;box-shadow:0 14px 28px rgba(0,0,0,.55),inset -14px -18px 26px rgba(0,0,0,.38),inset 10px 12px 18px rgba(255,255,255,.5);animation:ballPop .45s ease-out}
+.bingoBall i{font-style:normal;background:radial-gradient(circle at 38% 30%,#fff,#e8ecf5);color:#16265e;border-radius:50%;width:70%;height:70%;display:grid;place-items:center;font-weight:900;white-space:nowrap;font-size:clamp(15px,4.6cqh,27px);box-shadow:inset 0 -4px 8px rgba(90,110,150,.35)}
+@keyframes ballPop{0%{transform:scale(.55) rotate(-14deg)}65%{transform:scale(1.1) rotate(4deg)}100%{transform:scale(1)}}
+.bingoDrawLbl{text-align:center;font-weight:800;font-size:clamp(11px,2.8cqh,13px);color:#dbe6ff}
+.bingoHist{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:6px 0;max-height:clamp(38px,11cqh,58px);overflow:hidden}
+.bingoHist span{min-width:25px;height:25px;padding:0 4px;border-radius:999px;display:grid;place-items:center;font-size:10.5px;font-weight:900;color:#fff;border:1.5px solid rgba(255,255,255,.85);box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 2px 3px 4px rgba(255,255,255,.45)}
+.bingoPlayers{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
+.bingoPlayer{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:4px 7px;min-width:0}
+.bingoPlayer.near{border-color:#35e065;box-shadow:0 0 12px rgba(53,224,101,.65)}
+.bingoPlayer .av{width:clamp(26px,7.5cqh,36px);height:clamp(26px,7.5cqh,36px);flex:0 0 auto}
+.bingoPlayer .pn{font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bingoPlayer .pp{font-size:10px;color:#ffe9a8;font-weight:800;white-space:nowrap}
+.bingoCtl{display:flex;gap:6px;align-items:stretch}
+.bingoCtl .btn-small{flex:1;min-height:clamp(36px,9.5cqh,46px);font-size:clamp(11px,3cqh,13px);padding:4px 6px}
+#bingoClaimBtn{flex:1.25;font-size:clamp(16px,4.6cqh,22px);letter-spacing:.5px}
+#bingoClaimBtn.ready{background:linear-gradient(180deg,#3ee06f,#12a150);color:#fff;box-shadow:0 3px 0 #0a6e37,0 0 22px rgba(46,230,107,.95);animation:autoPulse .7s ease-in-out infinite}
+.bingoCards{display:grid;gap:clamp(8px,2.2cqh,16px);justify-content:center;align-content:center;height:100%}
+.bingoCards.n1{grid-template-columns:auto}.bingoCards.n2{grid-template-columns:auto auto}.bingoCards.n4{grid-template-columns:auto auto}
+.bingoCard{background:linear-gradient(160deg,#ffffff,#eef2fb 60%,#dbe4f5);border:2px solid rgba(255,207,77,.9);border-radius:16px;padding:clamp(5px,1.5cqh,9px);box-shadow:0 16px 34px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+.bingoCard.near{outline:3px solid #35e065;box-shadow:0 0 24px rgba(53,224,101,.85),0 16px 34px rgba(0,0,0,.5)}
+.bingoCard.win{outline:4px solid var(--gold);box-shadow:0 0 32px rgba(255,207,77,1),0 16px 34px rgba(0,0,0,.5)}
+.bingoHead{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:3px}
+.bingoHead span{text-align:center;font-weight:900;color:#fff;border-radius:8px;padding:2px 0;font-size:clamp(12px,3.6cqh,18px);text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -5px 8px rgba(0,0,0,.25)}
+.bingoGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.bingoCell{aspect-ratio:1;border-radius:22%;border:1px solid #c3cddd;background:linear-gradient(155deg,#fff,#e8eef9);color:#16265e;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 #fff,inset 0 -5px 8px rgba(120,140,180,.22);padding:0;min-height:0}
+.bingoCards.n1 .bingoCell{width:clamp(44px,12.5cqh,76px);font-size:clamp(17px,5cqh,28px)}
+.bingoCards.n2 .bingoCell{width:clamp(38px,10.5cqh,64px);font-size:clamp(15px,4.4cqh,24px)}
+.bingoCards.n4 .bingoCell{width:clamp(22px,5.05cqh,38px);font-size:clamp(11px,2.9cqh,17px)}
+.bingoCards.n4 .bingoHead span{font-size:11px;padding:1px 0}.bingoCards.n4 .bingoCardLbl{display:none}.bingoCards.n4 .bingoCard{padding:5px}
+.bingoCell.called{border-color:#f5a623;box-shadow:0 0 0 2px rgba(245,166,35,.55),inset 0 1px 0 #fff}
+.bingoCell.marked{background:radial-gradient(circle at 36% 28%,#ffe98a,#f5a623 58%,#c96a00);color:#4a2c00;border-color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.4),inset -4px -6px 9px rgba(122,77,0,.4),inset 3px 4px 6px rgba(255,255,255,.55)}
+.bingoCell.free{background:radial-gradient(circle at 36% 28%,#8affc1,#12a150 62%,#06683a);color:#fff;font-size:.42em;letter-spacing:0}
+.bingoCell.nearCell{outline:2.5px solid #35e065}
+.bingoCell.winCell{background:radial-gradient(circle at 36% 28%,#b6ffce,#35e065 58%,#0a8a4a);color:#053d22}
+.bingoCardLbl{text-align:center;color:#40507a;font-size:10px;font-weight:900;letter-spacing:.8px;margin-top:3px}
+@media(max-width:760px){.bingoWrap{grid-template-columns:minmax(150px,27%) 1fr;gap:8px}.bingoHist{display:none}}
+.bingoPlayer .av.face{position:relative;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff0dd,var(--skin,#f2c79b) 62%,#d99a63);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.45);animation:avBob 2.6s ease-in-out infinite}
+.bingoPlayer .av.face i{position:absolute;display:block}
+.bingoPlayer .av .hair{left:-8%;right:-8%;top:-14%;height:42%;background:var(--hair,#3a2415);border-radius:0 0 50% 50%}
+.bingoPlayer .av .eye{top:44%;width:11%;height:13%;background:#241a12;border-radius:50%;animation:avBlink 4.2s infinite}
+.bingoPlayer .av .e1{left:29%}.bingoPlayer .av .e2{right:29%}
+.bingoPlayer .av .cheek{top:58%;width:17%;height:11%;background:rgba(255,120,130,.55);border-radius:50%}
+.bingoPlayer .av .c1{left:13%}.bingoPlayer .av .c2{right:13%}
+.bingoPlayer .av .mouth{left:36%;right:36%;top:60%;height:16%;border-bottom:3px solid #8a4b2a;border-radius:0 0 999px 999px}
+.bingoPlayer .av .shirt{left:-10%;right:-10%;bottom:-16%;height:34%;background:linear-gradient(180deg,var(--shirt,#2456d6),rgba(0,0,0,.28));border-radius:50% 50% 0 0}
+@media(max-height:500px){.bingoBall{width:clamp(54px,14cqh,80px);height:clamp(54px,14cqh,80px);margin:3px auto}.bingoCtl .btn-small{min-height:36px}.bingoHist{display:none}.bingoSide{padding:8px}.bingoPlayers{gap:4px;margin:4px 0}.bingoPlayer{padding:3px 5px;gap:4px}.bingoPlayer .pp{font-size:9.5px}.bingoDrawLbl{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bingoBall,#bingoClaimBtn.ready{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
+
 <!-- ================= LOBBY ================= -->
 <section id="lobby">
   <div class="toprow">
-    <div class="coinbar"><span class="coin-ic">¢</span><span id="coinBal">5,000</span>&nbsp;<span data-en="Virtual Points" data-bi="Virtual Points">Virtual Points</span></div>
+    <a class="btn-ghost btn-small backLink" href="../index.html">← Games</a>
+    <div class="coinbar"><span class="coin-ic">¢</span><span id="coinBal">5,000</span>&nbsp;<span data-en="Game Points" data-bi="Game Points">Game Points</span></div>
     <div class="seg" role="group" aria-label="Track">
       <button id="trackNonPi" class="on" onclick="setTrack('nonpi')">Non-Pi</button>
       <button id="trackPi" onclick="setTrack('pi')">Pi</button>
@@ -251,20 +484,18 @@ h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
   </div>
 
   <h1>Social Card &amp; Tile Club</h1>
-  <p class="sub" data-en="Tongits • Poker • Mahjong • Billiards — one clean table, invite friends, winner takes all. Games open in landscape automatically."
-     data-bi="Tongits • Poker • Mahjong • Billiards — usa ka limpyo nga lamesa, invite higala, winner takes all. Automatic landscape inig sulod sa dula.">Tongits • Poker • Mahjong • Billiards — one clean table, invite friends, winner takes all. Games open in landscape automatically.</p>
+  <p class="sub" data-en="Tongits • Poker • Mahjong • Billiards • Bingo Plus — one clean table, invite friends, winner takes all. Games open in landscape automatically."
+     data-bi="Tongits • Poker • Mahjong • Billiards • Bingo Plus — usa ka limpyo nga lamesa, invite higala, winner takes all. Automatic landscape inig sulod sa dula.">Tongits • Poker • Mahjong • Billiards — one clean table, invite friends, winner takes all. Games open in landscape automatically.</p>
 
   <div class="grid" id="gameGrid"></div>
 
-  <div class="adslot"><b>AD</b><br><span data-en="Menu placement preview — passive &amp; capped, never during a game." data-bi="Menu placement preview — passive ug capped, dili gyud tunga sa dula.">Menu placement preview — passive &amp; capped, never during a game.</span></div>
-
+  <div class="adslot"><b>AD</b> • Preview placeholder — live: Monetag outside Pi Browser / Pi Ads inside Pi Browser. Lobby/result only, never mid-game. No reward for ad clicks.</div>
   <div class="footrow">
-    <button class="btn-ghost btn-small" onclick="openModal('adsModal')" data-en="Where the 5 ads go" data-bi="Asa ibutang ang 5 ads">Where the 5 ads go</button>
     <button class="btn-ghost btn-small" onclick="openModal('clubModal')" data-en="Club rules" data-bi="Mga lagda sa club">Club rules</button>
   </div>
-  <p class="note" data-en="BOT = computer player. When the live server connects, real active users take open seats first-come, first-seated — a BOT fills a seat only if it is still empty after 10 seconds. No fake online users."
+  <p class="note" data-en="BOT = computer player. When the live server connects, real active users take open seats first-come, first-seated — a BOT fills a seat only if it is still empty after 10 seconds (Bingo Plus: 60-second countdown). No fake online users."
      data-bi="BOT = computer player. Inig connect sa live server, tinuod nga active users mokuha sa open seats paunhanay — BOT ra mopuno kung bakante pa human sa 10 segundos. Walay fake online users.">BOT = computer player. When the live server connects, real active users take open seats first-come, first-seated — a BOT fills a seat only if it is still empty after 10 seconds. No fake online users.</p>
-  <p class="ver">Social Card Tile Club v3.2 AUTO-FILE • World Country Battle</p>
+  <p class="ver">Visual v2 • Social Club • Game Points only — never money/Pi/payout • World Country Battle</p>
 </section>
 
 <!-- ================= SHARED TABLE LOBBY (all 4 games) ================= -->
@@ -279,11 +510,16 @@ h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
     <h2 id="lobbyTitle">Tongits</h2>
     <p class="lobbyMeta" id="lobbyMeta"></p>
 
-    <p class="lobbyLbl" data-en="1 • VIRTUAL POINTS POT TIER (entry per player)" data-bi="1 • VIRTUAL POINTS POT TIER (entry matag player)">1 • VIRTUAL POINTS POT TIER (entry per player)</p>
+    <p class="lobbyLbl" id="tierLbl" data-en="1 • VIRTUAL POINTS POT TIER (entry per player)" data-bi="1 • VIRTUAL POINTS POT TIER (entry matag player)">1 • VIRTUAL POINTS POT TIER (entry per player)</p>
     <div class="tierGrid" id="tierGrid"></div>
     <p class="note" id="tierNote" style="margin-top:8px"></p>
 
-    <p class="lobbyLbl" data-en="2 • OPEN SEATS — first come, first seated" data-bi="2 • OPEN SEATS — paunhanay musulod">2 • OPEN SEATS — first come, first seated</p>
+    <div id="bingoCardBox" style="display:none">
+    <p class="lobbyLbl">2 • BINGO CARDS — choose 1, 2 or 4 cards (max 4)</p>
+    <div class="bingoCardGrid" id="bingoCardGrid"></div>
+    <p class="note" id="bingoStakeNote" style="margin-top:8px"></p>
+    </div>
+    <p class="lobbyLbl" id="seatsLbl" data-en="2 • OPEN SEATS — first come, first seated" data-bi="2 • OPEN SEATS — paunhanay musulod">2 • OPEN SEATS — first come, first seated</p>
     <div class="seatList" id="seatRow"></div>
     <div class="countBar" id="countBar" style="display:none"><i id="countFill" style="width:100%"></i></div>
     <p class="lobbyStatus" id="lobbyStatus"></p>
@@ -306,8 +542,8 @@ h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
              placeholder="Room no. — e.g. 1234" aria-label="Room number">
       <button class="btn-teal" onclick="joinPrivateRoom()" data-en="Join Table" data-bi="Sulod sa Lamesa">Join Table</button>
     </div>
-    <p class="note" data-en="Preview: real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Virtual Points only, winner takes all."
-       data-bi="Preview: tinuod nga active users mosulod niining open seats inig connect sa live server — kinsa una mo-tap sa invite link, siya makalingkod. Kung bakante pa human sa 10 segundos, BOT (computer player) mopuno aron makadula ka. Libre nga Virtual Points lang, winner takes all.">Preview: real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Virtual Points only, winner takes all.</p>
+    <p class="note" data-en="Real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Game Points only, winner takes all."
+       data-bi="Preview: tinuod nga active users mosulod niining open seats inig connect sa live server — kinsa una mo-tap sa invite link, siya makalingkod. Kung bakante pa human sa 10 segundos, BOT (computer player) mopuno aron makadula ka. Libre nga Game Points lang, winner takes all.">Real active users join these open seats when the live server connects — first to tap your invite link gets the seat. If a seat is still empty after 10 seconds, a BOT (computer player) fills it so you can play. Free Game Points only, winner takes all.</p>
   </div>
 </section>
 
@@ -330,27 +566,13 @@ h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
   <div class="row"><button class="btn-gold" onclick="closeModal('howModal')" data-en="Got it" data-bi="Nasabtan">Got it</button></div>
 </div></div>
 
-<div class="overlay" id="adsModal"><div class="sheet">
-  <h2 data-en="The 5 ad placements" data-bi="Ang 5 ka ad placements">The 5 ad placements</h2>
-  <p data-en="Monetag ads live at app level, in the right places only — passive, frequency-capped, never mid-game, never forced, and no points for ad views or clicks:"
-     data-bi="Ang Monetag ads naa sa app level, sa tamang lugar lang — passive, frequency-capped, dili tunga sa dula, dili pinugos, ug walay points sa ad views o clicks:">Monetag ads live at app level, in the right places only — passive, frequency-capped, never mid-game, never forced, and no points for ad views or clicks:</p>
-  <ul>
-    <li><b>1.</b> <span data-en="Dashboard / daily check-in" data-bi="Dashboard / daily check-in">Dashboard / daily check-in</span></li>
-    <li><b>2.</b> <span data-en="Games menu / level start (this club lobby)" data-bi="Games menu / level start (kini nga club lobby)">Games menu / level start (this club lobby)</span></li>
-    <li><b>3.</b> <span data-en="Result screen / between games" data-bi="Result screen / taliwala sa mga dula">Result screen / between games</span></li>
-    <li><b>4.</b> <span data-en="Community / Leaderboards" data-bi="Community / Leaderboards">Community / Leaderboards</span></li>
-    <li><b>5.</b> <span data-en="Wallet / Bonus" data-bi="Wallet / Bonus">Wallet / Bonus</span></li>
-  </ul>
-  <div class="row"><button class="btn-gold" onclick="closeModal('adsModal')" data-en="Got it" data-bi="Nasabtan">Got it</button></div>
-</div></div>
-
 <div class="overlay" id="clubModal"><div class="sheet">
   <h2 data-en="Club rules" data-bi="Mga lagda sa club">Club rules</h2>
   <ul>
-    <li data-en="Stakes are free Virtual Points only — never payout points, never real money, never Pi." data-bi="Ang taya libre nga Virtual Points lang — dili payout points, dili tinuod nga kwarta, dili Pi.">Stakes are free Virtual Points only — never payout points, never real money, never Pi.</li>
-    <li data-en="All 4 games use the same lobby: pick a Virtual Points pot tier, Quick Match or Create Private Table + 1-Tap Invite Link, and the winner takes all points in the pot." data-bi="Parehas nga lobby ang 4 ka dula: pili og Virtual Points pot tier, Quick Match o Create Private Table + 1-Tap Invite Link, ug winner takes all points sa pot.">All 4 games use the same lobby: pick a Virtual Points pot tier, Quick Match or Create Private Table + 1-Tap Invite Link, and the winner takes all points in the pot.</li>
-    <li data-en="BOT means computer player. When the live server connects, real active users take open seats first-come, first-seated; a BOT fills a seat only if nobody joined within 10 seconds. No fake online users." data-bi="Kung walay kontra mosulod sulod sa 10 segundos, BOT kay computer player. Inig connect sa live server, paunhanay musulod ang tinuod active users; BOT ra mopuno kung walay nisulod sulod sa 10 segundos. Walay fake online users.">BOT means computer player. When the live server connects, real active users take open seats first-come, first-seated; a BOT fills a seat only if nobody joined within 10 seconds. No fake online users.</li>
-    <li data-en="Pi and Non-Pi players have separate tracks and leaderboards. On the Pi track there is no real-money or Pi gambling — free Virtual Points only." data-bi="Lahi ang track ug leaderboard sa Pi ug Non-Pi. Sa Pi track walay real-money o Pi gambling — libre nga Virtual Points lang.">Pi and Non-Pi players have separate tracks and leaderboards. On the Pi track there is no real-money or Pi gambling — free Virtual Points only.</li>
+    <li data-en="Stakes are free Game Points only — never payout points, never real money, never Pi." data-bi="Ang taya libre nga Game Points lang — dili payout points, dili tinuod nga kwarta, dili Pi.">Stakes are free Game Points only — never payout points, never real money, never Pi.</li>
+    <li data-en="All 5 games use the same lobby: pick a Game Points pot tier, Quick Match or Create Private Table + 1-Tap Invite Link, and the winner takes all points in the pot." data-bi="Parehas nga lobby ang 5 ka dula: pili og Game Points pot tier, Quick Match o Create Private Table + 1-Tap Invite Link, ug winner takes all points sa pot.">All 4 games use the same lobby: pick a Game Points pot tier, Quick Match or Create Private Table + 1-Tap Invite Link, and the winner takes all points in the pot.</li>
+    <li data-en="BOT means computer player. When the live server connects, real active users take open seats first-come, first-seated; a BOT fills a seat only if nobody joined within 10 seconds (Bingo Plus waits 60 seconds). No fake online users." data-bi="Kung walay kontra mosulod sulod sa 10 segundos, BOT kay computer player. Inig connect sa live server, paunhanay musulod ang tinuod active users; BOT ra mopuno kung walay nisulod sulod sa 10 segundos. Walay fake online users.">BOT means computer player. When the live server connects, real active users take open seats first-come, first-seated; a BOT fills a seat only if nobody joined within 10 seconds. No fake online users.</li>
+    <li data-en="Pi and Non-Pi players have separate tracks and leaderboards. On the Pi track there is no real-money or Pi gambling — free Game Points only." data-bi="Lahi ang track ug leaderboard sa Pi ug Non-Pi. Sa Pi track walay real-money o Pi gambling — libre nga Game Points lang.">Pi and Non-Pi players have separate tracks and leaderboards. On the Pi track there is no real-money or Pi gambling — free Game Points only.</li>
   </ul>
   <div class="row"><button class="btn-gold" onclick="closeModal('clubModal')" data-en="Got it" data-bi="Nasabtan">Got it</button></div>
 </div></div>
@@ -358,10 +580,10 @@ h1{font-size:clamp(24px,5vw,36px);margin:16px 0 4px;text-align:center}
 <div class="overlay" id="resultModal"><div class="sheet" style="text-align:center">
   <div class="bigWin" id="resultTitle">🏆</div>
   <p id="resultBody"></p>
-  <div class="adslot" style="margin:12px 0"><b>AD</b><br><span data-en="Result / between-games placement preview — capped." data-bi="Result / between-games placement preview — capped.">Result / between-games placement preview — capped.</span></div>
+  <div class="adslot" style="margin-top:10px"><b>AD</b> • Ads in lobby/result only, never mid-draw. No reward for ad clicks.</div>
   <div class="row">
     <button class="btn-ghost" onclick="closeModal('resultModal');backToLobby()" data-en="Lobby" data-bi="Lobby">Lobby</button>
-    <button class="btn-gold" onclick="closeModal('resultModal');nextRound()" data-en="Next round" data-bi="Sunod round">Next round</button>
+    <button class="btn-gold" id="resultNextBtn" onclick="closeModal('resultModal');nextRound()" data-en="Next round" data-bi="Sunod round">Next round</button>
   </div>
 </div></div>
 
@@ -419,35 +641,44 @@ function toggleSound(){soundOn=!soundOn;
  if(b)b.classList.toggle("muted",!soundOn);
  if(pill)pill.classList.toggle("muted",!soundOn);
  if(soundOn)sfx("turn")}
-var coins=5000, stake=100, lang="en", track="nonpi", currentGame=null;
+var coins=(function(){try{var v=parseInt(localStorage.getItem("wcbPreviewCoins"),10);return isNaN(v)?5000:v}catch(e){return 5000}})(), stake=100, lang="en", track="nonpi", currentGame=null;
 var REF_USER="cheroy13";
 var TIERS=[{name:"BRONZE",entry:50},{name:"SILVER",entry:100},{name:"GOLD",entry:250},{name:"DIAMOND",entry:500}];
+var BINGO_TIERS=[{name:"BRONZE",entry:10},{name:"SILVER",entry:25},{name:"GOLD",entry:50},{name:"DIAMOND",entry:100}];
+var bingoCardsCount=1,bingoAuto=true;
+function tiersFor(k){return k==="bingo"?BINGO_TIERS:TIERS}
+function waitSecs(){return lobbyGame==="bingo"?60:10}
+function stakeTotal(){return lobbyGame==="bingo"||currentGame==="bingo"?stake*bingoCardsCount:stake}
 var lobbyGame=null,lobbyRoom=null,lobbyMode=null,lobbyWaiting=false,lobbyBotsFilled=false,lobbyCount=10,lobbyInterval=null,lobbyLaunchTimer=null;
 var GAMES={
  tongits:{name:"Tongits",players:3,icon:'<div class="mini-cards"><span style="color:#d61f2c">A♥</span><span style="color:#222">K♠</span><span style="color:#d61f2c">Q♦</span></div>',
   desc:{en:"3 players • ★ AUTO-FILE buo, Chow &amp; Fight",bi:"3 ka player • ★ AUTO-FILE buo, Chow ug Fight"},
-  how:{en:["Everyone stakes free Virtual Points into the pot at the top.","Buo cards glow green. One tap on the big ★ AUTO-FILE button on the right side of your cards files every buo set one after another (plus Sapaw) for you — just like Tongits Go.","When the discard can be eaten it glows and the CHOW ✓ button lights up — tap it to eat. Sapaw cards glow blue.","After you draw, the best card to dump is highlighted and already selected — just tap Dump, or tap another card.","Fight when your remaining points are low — lowest points wins. Empty your hand in melds for a Tongits win.","Winner takes all: whoever wins the round takes the whole Virtual Points pot."],
-       bi:["Tanan motaya og libre nga Virtual Points sa pot sa ibabaw.","Mo-glow og berde ang buo nga cards. Usa ka tap sa dako nga ★ AUTO-FILE button sa tuo nga kilid sa imong cards mo-file sa tanang buo nga set sunod-sunod (apil Sapaw) para nimo — parehas sa Tongits Go.","Kung makaon ang gilabay, mo-glow kini ug mosiga ang CHOW ✓ button — tap aron mokaon. Mo-glow og asul ang Sapaw cards.","Human ka mokuha, ang pinakamaayong ilabay naka-highlight ug napili na — tap lang Dump, o tap og laing card.","Fight kung ubos na imong nahibilin nga points — pinakaubos modaog. Hutda imong kamot sa melds para Tongits win.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Virtual Points pot."]}},
+  how:{en:["Everyone stakes free Game Points into the pot at the top.","Buo cards glow green. One tap on the big ★ AUTO-FILE button on the right side of your cards files every buo set one after another (plus Sapaw) for you — just like Tongits Go.","When the discard can be eaten it glows and the CHOW ✓ button lights up — tap it to eat. Sapaw cards glow blue.","After you draw, the best card to dump is highlighted and already selected — just tap Dump, or tap another card.","Fight when your remaining points are low — lowest points wins. Empty your hand in melds for a Tongits win.","Winner takes all: whoever wins the round takes the whole Game Points pot."],
+       bi:["Tanan motaya og libre nga Game Points sa pot sa ibabaw.","Mo-glow og berde ang buo nga cards. Usa ka tap sa dako nga ★ AUTO-FILE button sa tuo nga kilid sa imong cards mo-file sa tanang buo nga set sunod-sunod (apil Sapaw) para nimo — parehas sa Tongits Go.","Kung makaon ang gilabay, mo-glow kini ug mosiga ang CHOW ✓ button — tap aron mokaon. Mo-glow og asul ang Sapaw cards.","Human ka mokuha, ang pinakamaayong ilabay naka-highlight ug napili na — tap lang Dump, o tap og laing card.","Fight kung ubos na imong nahibilin nga points — pinakaubos modaog. Hutda imong kamot sa melds para Tongits win.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Game Points pot."]}},
  poker:{name:"Texas Hold'em Poker",players:3,icon:'<div class="mini-cards"><span style="color:#222">A♠</span><span style="color:#d61f2c">A♥</span></div>',
   desc:{en:"3 players • best 5-card hand wins",bi:"3 ka player • pinakamaayong 5-card hand modaog"},
-  how:{en:["Everyone antes free Virtual Points into the pot at the top.","You get 2 cards. Five community cards come out: flop, turn, river.","Check, Call, Raise or Fold each round. Best 5-card hand at showdown wins the round.","Winner takes all: whoever wins the round takes the whole Virtual Points pot."],
-       bi:["Tanan mo-ante og libre nga Virtual Points sa pot sa ibabaw.","Makakuha ka og 2 ka card. Lima ka community cards mogawas: flop, turn, river.","Check, Call, Raise o Fold matag round. Pinakamaayong 5-card hand sa showdown modaog sa round.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Virtual Points pot."]}},
+  how:{en:["Everyone antes free Game Points into the pot at the top.","You get 2 cards. Five community cards come out: flop, turn, river.","Check, Call, Raise or Fold each round. Best 5-card hand at showdown wins the round.","Winner takes all: whoever wins the round takes the whole Game Points pot."],
+       bi:["Tanan mo-ante og libre nga Game Points sa pot sa ibabaw.","Makakuha ka og 2 ka card. Lima ka community cards mogawas: flop, turn, river.","Check, Call, Raise o Fold matag round. Pinakamaayong 5-card hand sa showdown modaog sa round.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Game Points pot."]}},
  mahjong:{name:"Mahjong",players:4,icon:'<div class="mini-tile">中</div>',
   desc:{en:"4 players • 13 tiles, Pung &amp; Chow",bi:"4 ka player • 13 ka tiles, Pung ug Chow"},
-  how:{en:["Everyone stakes free Virtual Points into the pot at the top.","You hold 13 tiles. Draw one, then tap a tile and Discard.","Pung claims a discard that matches your pair. Chow claims a discard that completes your sequence. Jokers are wild.","Win with 4 sets + 1 pair — tap Mahjong! when your hand is complete.","Winner takes all: whoever wins the round takes the whole Virtual Points pot."],
-       bi:["Tanan motaya og libre nga Virtual Points sa pot sa ibabaw.","Nagkupot ka og 13 ka tiles. Kuha og usa, dayon tap og tile ug Discard.","Ang Pung mokuha sa gilabay nga pareha sa imong pair. Ang Chow mokuha sa gilabay nga mokompleto sa imong sequence. Wild ang jokers.","Daog uban sa 4 ka sets + 1 ka pair — tap Mahjong! kung kompleto na imong kamot.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Virtual Points pot."]}},
+  how:{en:["Everyone stakes free Game Points into the pot at the top.","You hold 13 tiles. Draw one, then tap a tile and Discard.","Pung claims a discard that matches your pair. Chow claims a discard that completes your sequence. Jokers are wild.","Win with 4 sets + 1 pair — tap Mahjong! when your hand is complete.","Winner takes all: whoever wins the round takes the whole Game Points pot."],
+       bi:["Tanan motaya og libre nga Game Points sa pot sa ibabaw.","Nagkupot ka og 13 ka tiles. Kuha og usa, dayon tap og tile ug Discard.","Ang Pung mokuha sa gilabay nga pareha sa imong pair. Ang Chow mokuha sa gilabay nga mokompleto sa imong sequence. Wild ang jokers.","Daog uban sa 4 ka sets + 1 ka pair — tap Mahjong! kung kompleto na imong kamot.","Winner takes all: kinsa modaog sa round, siya mokuha sa tibuok Game Points pot."]}},
  billiards:{name:"Billiards 8-Ball",players:2,icon:'<div class="ball8"><i>8</i></div>',
   desc:{en:"You vs BOT • aim, power, winner takes pot",bi:"Ikaw kontra BOT • tutok, kusog, modaog mokuha sa pot"},
-  how:{en:["Both players stake free Virtual Points — winner takes the whole pot.","Drag on the table to aim, set the power, tap Shoot.","First ball you pocket sets your group: solids or stripes. Pocket your group, then the 8-ball to win.","Pocket the 8-ball too early, or scratch on it, and you lose."],
-       bi:["Duha motaya og libre nga Virtual Points — ang modaog mokuha sa tibuok pot.","I-drag sa lamesa aron motutok, i-set ang kusog, tap Shoot.","Ang unang bola nga imong mapasulod maoy imong grupo: solids o stripes. Pasulda imong grupo, dayon ang 8-ball aron modaog.","Kung sayo nimo mapasulod ang 8-ball, o ma-scratch ka niini, pildi ka."]}}
+  how:{en:["Both players stake free Game Points — winner takes the whole pot.","Drag on the table to aim, set the power, tap Shoot.","First ball you pocket sets your group: solids or stripes. Pocket your group, then the 8-ball to win.","Pocket the 8-ball too early, or scratch on it, and you lose."],
+       bi:["Duha motaya og libre nga Game Points — ang modaog mokuha sa tibuok pot.","I-drag sa lamesa aron motutok, i-set ang kusog, tap Shoot.","Ang unang bola nga imong mapasulod maoy imong grupo: solids o stripes. Pasulda imong grupo, dayon ang 8-ball aron modaog.","Kung sayo nimo mapasulod ang 8-ball, o ma-scratch ka niini, pildi ka."]}},
+ bingo:{name:"Bingo Plus",players:4,icon:'<div class="mini-bingo"><span style="background:radial-gradient(circle at 35% 28%,#ff8a8a,#d61f2c 65%)"><i>B</i></span><span style="background:radial-gradient(circle at 35% 28%,#8ab6ff,#2456d6 65%)"><i>I</i></span><span style="background:radial-gradient(circle at 35% 28%,#ffe98a,#f5a623 65%)"><i>N</i></span><span style="background:radial-gradient(circle at 35% 28%,#8affc1,#12a150 65%)"><i>G</i></span><span style="background:radial-gradient(circle at 35% 28%,#d8a6ff,#7b2fd4 65%)"><i>O</i></span></div>',
+  desc:{en:"4 players • 1/2/4 cards • 60s invite countdown",bi:"4 ka player • 1/2/4 cards • 60s invite countdown"},
+  how:{en:["Pick a room tier (stake per card) and 1, 2 or 4 cards. Total stake and pot are shown before you start. Game Points only — never money, Pi or payout points.","Create a Private Room and send the invite link, join by room code, or Quick Play. The lobby counts down 60 seconds for active invited users (first come, first seated in the live server); empty seats then fill with labeled CPU players. You can also Start Now vs CPU.","Pi Rooms and Non-Pi Rooms are separate, with separate pots and leaderboards. No Pi is ever staked.","Balls draw every 2 seconds. Tap called numbers on your card to mark them, or turn Auto-Mark ON.","Complete one full line — row, column or diagonal — then tap the big BINGO! button. A wrong claim locks the button for 5 seconds.","Winner takes the whole pot. If players tie on the same ball, the pot is split between them."],
+       bi:["Pili og room tier (taya matag card) ug 1, 2 o 4 ka cards. Makita ang total stake ug pot una magsugod. Game Points lang — dili kwarta, Pi o payout points.","Paghimo og Private Room ug ipadala ang invite link, sulod gamit room code, o Quick Play. 60 segundos countdown para active invited users; bakante nga seats pun-on og labeled CPU. Pwede pud Start Now vs CPU.","Lahi ang Pi Rooms ug Non-Pi Rooms, lahi pud pot ug leaderboard. Walay Pi nga itaya.","Matag 2 segundos naay bola. Tap ang called numbers sa imong card aron ma-mark, o i-ON ang Auto-Mark.","Kompletoha ang usa ka full line — row, column o diagonal — dayon tap ang dako nga BINGO! button. Sayop nga claim mo-lock sa button 5 segundos.","Winner takes the whole pot. Kung tie sa parehas bola, bahinon ang pot."]}}
 };
-var carry={tongits:{pot:0,champ:-1},poker:{pot:0,champ:-1},mahjong:{pot:0,champ:-1},billiards:{pot:0,champ:-1}};
+var carry={tongits:{pot:0,champ:-1},poker:{pot:0,champ:-1},mahjong:{pot:0,champ:-1},billiards:{pot:0,champ:-1},bingo:{pot:0,champ:-1}};
 function t(en,bi){return lang==="bi"?bi:en}
 function fmt(n){return n.toLocaleString("en-US")}
-function updateCoins(){["coinBal","coinBal2","coinBal3"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=fmt(coins)})}
+function updateCoins(){["coinBal","coinBal2","coinBal3"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=fmt(coins)});try{localStorage.setItem("wcbPreviewCoins",String(coins))}catch(e){}}
 function setPot(n){document.getElementById("potBadge").textContent="POT "+fmt(n)}
 function setTrack(tr){track=tr;document.getElementById("trackPi").classList.toggle("on",tr==="pi");document.getElementById("trackNonPi").classList.toggle("on",tr==="nonpi");
- noticeLobby(tr==="pi"?t("Pi track: free Virtual Points only, separate leaderboard.","Pi track: libre nga Virtual Points lang, lahi nga leaderboard."):t("Non-Pi track selected.","Non-Pi track napili."))}
+ noticeLobby(tr==="pi"?t("Pi Room: free Game Points only, separate pot & leaderboard.","Pi Room: libre nga Game Points lang, lahi nga pot ug leaderboard."):t("Non-Pi Room selected — separate pot & leaderboard.","Non-Pi Room napili — lahi nga pot ug leaderboard."));if(lobbyGame)renderTableLobby()}
 function noticeLobby(msg){var el=document.getElementById("lobbyMsg");if(el)el.textContent=msg}
 function setLang(l){lang=l;document.getElementById("langEn").classList.toggle("on",l==="en");document.getElementById("langBi").classList.toggle("on",l==="bi");
  var els=document.querySelectorAll("[data-en]");for(var i=0;i<els.length;i++){els[i].innerHTML=l==="bi"?els[i].dataset.bi:els[i].dataset.en}
@@ -464,10 +695,10 @@ function closeModal(id){document.getElementById(id).classList.remove("open")}
 function showHow(k){if(!k)return;document.getElementById("howTitle").textContent=GAMES[k].name+" — "+t("How to Play","Unsaon Pagdula");
  document.getElementById("howBody").innerHTML="<ul>"+GAMES[k].how[lang].map(function(s){return "<li>"+s+"</li>"}).join("")+"</ul>";openModal("howModal")}
 /* ---- shared Tongits Go-style table lobby: same flow for all 4 games ---- */
-function inviteLinkText(){return "?game="+lobbyGame+"&room="+lobbyRoom+"&ref="+REF_USER}
+function inviteLinkText(){return "?game="+lobbyGame+"&room="+lobbyRoom+"&ref="+REF_USER+(lobbyGame==="bingo"?"&mode="+track+"&cards="+bingoCardsCount:"")}
 function openTableLobby(k,joinedRoom,invitedBy){
  stopLobbyTimers();document.body.classList.remove("inGame");lobbyGame=k;lobbyRoom=joinedRoom||null;
- lobbyMode=joinedRoom?"joined":null;lobbyWaiting=false;lobbyBotsFilled=false;lobbyCount=10;
+ lobbyMode=joinedRoom?"joined":null;lobbyWaiting=false;lobbyBotsFilled=false;lobbyCount=(k==="bingo"?60:10);
  document.getElementById("lobby").style.display="none";
  document.getElementById("gameScreen").style.display="none";
  document.getElementById("tableLobby").style.display="block";
@@ -478,21 +709,32 @@ function openTableLobby(k,joinedRoom,invitedBy){
  if(joinedRoom)document.getElementById("lobbyStatus").textContent=
   t("You joined Private Room ","Nisulod ka sa Private Room ")+joinedRoom+(invitedBy?t(" — invited by "," — gi-invite ni ")+invitedBy:"")
   +t(". Pick your pot tier, then Quick Match.",". Pili og pot tier, dayon Quick Match.")}
-function renderTableLobby(){if(!lobbyGame)return;var gm=GAMES[lobbyGame],seats=gm.players,pot=stake*seats;
+function renderTableLobby(){if(!lobbyGame)return;var gm=GAMES[lobbyGame],seats=gm.players;
+ var tiers=tiersFor(lobbyGame);if(!tiers.some(function(x){return x.entry===stake}))stake=tiers[0].entry;
+ var perPlayer=lobbyGame==="bingo"?stake*bingoCardsCount:stake,pot=perPlayer*seats;
  document.getElementById("lobbyIcon").innerHTML=gm.icon;
  document.getElementById("lobbyTitle").textContent=gm.name;
- document.getElementById("lobbyMeta").textContent=seats+" "+t("players","ka player")+" • "+(track==="pi"?"Pi":"Non-Pi")+" • "+t("Winner Takes All","Winner Takes All");
+ document.getElementById("lobbyMeta").textContent=seats+" "+t("players","ka player")+" • "+(track==="pi"?"π Pi Room":"Non-Pi Room")+" • "+t("Winner Takes All","Winner Takes All")+(lobbyGame==="bingo"?" • 75-Ball • 1 Line":"");
  document.getElementById("lobbyPotBadge").textContent="POT "+fmt(pot);
- document.getElementById("tierGrid").innerHTML=TIERS.map(function(tr){
+ document.getElementById("tierLbl").textContent=lobbyGame==="bingo"?"1 • BINGO ROOM TIER (stake per card)":"1 • VIRTUAL POINTS POT TIER (entry per player)";
+ document.getElementById("tierGrid").innerHTML=tiers.map(function(tr){
   return '<button class="tierBtn'+(stake===tr.entry?" on":"")+'" '+(lobbyWaiting?"disabled":"")
    +' onclick="setTier('+tr.entry+')"><span class="tn">'+tr.name+'</span><span class="te">¢ '+fmt(tr.entry)+'</span>'
-   +'<span class="tp">'+t("Winner takes ","Modaog mokuha ")+fmt(tr.entry*seats)+'</span></button>'}).join("");
- document.getElementById("tierNote").textContent=
-  t("Entry ","Entry ")+fmt(stake)+t(" Virtual Points × "," Virtual Points × ")+seats+t(" players = "," ka player = ")+fmt(pot)
-  +t(" pot. Winner takes all."," pot. Winner takes all.");
+   +'<span class="tp">'+t("Winner takes ","Modaog mokuha ")+fmt(tr.entry*(lobbyGame==="bingo"?bingoCardsCount:1)*seats)+'</span></button>'}).join("");
+ document.getElementById("tierNote").textContent=lobbyGame==="bingo"
+  ?("Stake "+fmt(stake)+" Game Points per card × "+bingoCardsCount+" card"+(bingoCardsCount>1?"s":"")+" = "+fmt(perPlayer)+" your total stake • 4 players = "+fmt(pot)+" pot. Winner takes all, ties split. Game Points only — never money/Pi/payout.")
+  :(t("Entry ","Entry ")+fmt(stake)+t(" Game Points × "," Game Points × ")+seats+t(" players = "," ka player = ")+fmt(pot)
+  +t(" pot. Winner takes all."," pot. Winner takes all."));
+ var bcBox=document.getElementById("bingoCardBox");bcBox.style.display=lobbyGame==="bingo"?"":"none";
+ document.getElementById("seatsLbl").textContent=(lobbyGame==="bingo"?"3":"2")+" • OPEN SEATS — first come, first seated"+(lobbyGame==="bingo"?" • 60-second countdown":"");
+ if(lobbyGame==="bingo"){
+  document.getElementById("bingoCardGrid").innerHTML=[1,2,4].map(function(n){
+   return '<button class="bingoCardBtn'+(bingoCardsCount===n?" on":"")+'" '+(lobbyWaiting?"disabled":"")+' onclick="setBingoCards('+n+')"><b>'+n+' CARD'+(n>1?"S":"")+'</b><span>Total stake ¢ '+fmt(stake*n)+' • Pot ¢ '+fmt(stake*n*seats)+'</span></button>'}).join("");
+  document.getElementById("bingoStakeNote").textContent="Your balance: ¢ "+fmt(coins)+" Game Points. All 4 players play "+bingoCardsCount+" card"+(bingoCardsCount>1?"s":"")+" in this room.";
+ }
  var sh='<div class="seatRowItem you"><div class="av">YOU</div><div class="sn">'+REF_USER+'</div><div class="ss">'+t("Seated ✓","Nakalingkod ✓")+'</div></div>';
  for(var i=1;i<seats;i++){
-  if(lobbyBotsFilled)sh+='<div class="seatRowItem bot"><div class="av">BOT</div><div class="sn">BOT '+i+' <span style="font-weight:600;font-size:11px;opacity:.85">('+t("computer","computer")+')</span></div><div class="ss">'+t("Filled after 10s ✓","Napuno human 10s ✓")+'</div></div>';
+  if(lobbyBotsFilled)sh+='<div class="seatRowItem bot"><div class="av">BOT</div><div class="sn">BOT '+i+' <span style="font-weight:600;font-size:11px;opacity:.85">('+t("computer","computer")+')</span></div><div class="ss">'+t("Filled after ","Napuno human ")+waitSecs()+"s ✓"+'</div></div>';
   else sh+='<div class="seatRowItem open"><div class="av">?</div><div class="sn">'+t("Open seat ","Open seat ")+i+'</div><div class="ss">'
    +(lobbyWaiting?t("First user to join gets it • BOT in ","Paunhanay musulod • BOT sa ")+lobbyCount+"s":t("First come, first seated","Paunhanay musulod"))+'</div></div>'}
  document.getElementById("seatRow").innerHTML=sh;
@@ -507,9 +749,11 @@ function renderTableLobby(){if(!lobbyGame)return;var gm=GAMES[lobbyGame],seats=g
  document.getElementById("startNowBtn").style.display=lobbyWaiting&&!lobbyBotsFilled?"":"none";
  document.getElementById("cancelWaitBtn").style.display=lobbyWaiting&&!lobbyBotsFilled?"":"none";
  document.getElementById("countBar").style.display=lobbyWaiting?"":"none";
- document.getElementById("countFill").style.width=(lobbyCount*10)+"%";
+ document.getElementById("countFill").style.width=(lobbyCount/waitSecs()*100)+"%";
+ document.getElementById("startNowBtn").textContent=lobbyGame==="bingo"?"▶ Start Now vs CPU":t("Start now with BOT (computer)","Sugdi dayon uban BOT (computer)");
  updateCoins()}
 function setTier(entry){if(lobbyWaiting)return;stake=entry;sfx("chip");renderTableLobby()}
+function setBingoCards(n){if(lobbyWaiting)return;bingoCardsCount=n;sfx("chip");renderTableLobby()}
 function quickMatch(){if(!lobbyGame||lobbyWaiting)return;sfx("tap");
  if(!lobbyRoom)lobbyMode="quick";startWaiting()}
 function createPrivateTable(){if(!lobbyGame||lobbyWaiting)return;sfx("tap");
@@ -525,7 +769,7 @@ function joinPrivateRoom(){if(!lobbyGame||lobbyWaiting)return;
    t("Type your friend's room number first — e.g. 1234.","I-type una ang room number sa imong higala — e.g. 1234.");return}
  lobbyRoom=m[1];lobbyMode="joined";renderTableLobby();startWaiting()}
 function waitingText(){return t("Invitation is open — first active user to join gets the seat. Preview: a BOT (computer) fills empty seats in ","Abli ang invitation — paunhanay musulod ang active users. Preview: BOT (computer) mopuno sa bakante sa ")+lobbyCount+"s."}
-function startWaiting(){lobbyWaiting=true;lobbyBotsFilled=false;lobbyCount=10;renderTableLobby();
+function startWaiting(){lobbyWaiting=true;lobbyBotsFilled=false;lobbyCount=waitSecs();renderTableLobby();
  document.getElementById("lobbyStatus").textContent=waitingText();
  stopLobbyTimers();
  lobbyInterval=setInterval(function(){lobbyCount--;
@@ -538,7 +782,7 @@ function fillBotsAndStart(){if(!lobbyGame||lobbyBotsFilled)return;
   +GAMES[lobbyGame].name+"…";
  lobbyLaunchTimer=setTimeout(function(){var k=lobbyGame,room=lobbyRoom;
   lobbyWaiting=false;startGame(k,room?"Room "+room:"")},1100)}
-function cancelWaiting(){stopLobbyTimers();lobbyWaiting=false;lobbyBotsFilled=false;lobbyCount=10;
+function cancelWaiting(){stopLobbyTimers();lobbyWaiting=false;lobbyBotsFilled=false;lobbyCount=waitSecs();
  renderTableLobby();
  document.getElementById("lobbyStatus").textContent=t("Waiting cancelled. Pick a tier or create a private table.","Gikansela ang paghulat. Pili og tier o paghimo og private table.")}
 function stopLobbyTimers(){if(lobbyInterval)clearInterval(lobbyInterval);lobbyInterval=null;
@@ -552,7 +796,7 @@ function copyInviteLink(){if(!lobbyRoom)return;sfx("chip");var txt=inviteLinkTex
  if(navigator.clipboard&&navigator.clipboard.writeText)
   navigator.clipboard.writeText(txt).then(done,function(){document.getElementById("lobbyStatus").textContent=txt});
  else document.getElementById("lobbyStatus").textContent=txt}
-function ensureCoins(){if(coins<stake){coins+=1000;updateCoins();return true}return false}
+function ensureCoins(){var need=stakeTotal();if(coins<need){coins+=1000;updateCoins();return true}return false}
 function startGame(k,code){stopLobbyTimers();lobbyWaiting=false;currentGame=k;document.body.classList.add("inGame");
  document.getElementById("lobby").style.display="none";
  document.getElementById("tableLobby").style.display="none";
@@ -565,17 +809,29 @@ function backToLobby(){stopTimers();currentGame=null;lobbyGame=null;lobbyRoom=nu
 function nextRound(){if(!currentGame)return;ensureCoins();
  var feltEl=document.getElementById("felt");feltEl.removeAttribute("style");feltEl.className="felt";
  if(currentGame==="tongits")tongitsStart();else if(currentGame==="poker")pokerStart();
- else if(currentGame==="mahjong")mahjongStart();else billiardsStart()}
+ else if(currentGame==="mahjong")mahjongStart();else if(currentGame==="bingo")bingoStart();else billiardsStart();
+ if(currentGame!=="billiards"&&currentGame!=="bingo"){feltEl.classList.add("dealing");
+  setTimeout(function(){feltEl.classList.remove("dealing")},1300)}}
 function renderCurrent(){if(currentGame==="tongits")tongitsRender();else if(currentGame==="poker")pokerRender();
- else if(currentGame==="mahjong")mahjongRender();else if(currentGame==="billiards")billiardsRenderShell()}
+ else if(currentGame==="mahjong")mahjongRender();else if(currentGame==="bingo")bingoRender();else if(currentGame==="billiards")billiardsRenderShell()}
 var timers=[];function later(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id}
-function stopTimers(){timers.forEach(clearTimeout);timers=[];stopLobbyTimers();if(poolRAF)cancelAnimationFrame(poolRAF);poolRAF=null}
+function stopTimers(){timers.forEach(clearTimeout);timers=[];stopLobbyTimers();if(poolRAF)cancelAnimationFrame(poolRAF);poolRAF=null;if(typeof BG!=="undefined"&&BG&&BG.timer){clearInterval(BG.timer);BG.timer=null}}
 function notice(msg){var el=document.getElementById("sideNotice");if(!el)return;el.textContent=msg;el.classList.add("show");
  clearTimeout(el._h);el._h=setTimeout(function(){el.classList.remove("show")},2600)}
+var AV_LOOKS=[{skin:"#f2c79b",hair:"#3a2415",shirt:"#f5a623"},{skin:"#c98a5a",hair:"#14100c",shirt:"#2456d6"},
+ {skin:"#f7d7b5",hair:"#7a4a1e",shirt:"#d61f2c"},{skin:"#a96b3f",hair:"#241a12",shirt:"#0a8a4a"}];
 function cornerHTML(pos,name,isCpu,coinsTxt,countTxt,isTurn,champ){
- return '<div class="corner '+pos+(isTurn?" turn":"")+'"><div class="av'+(isCpu?" cpu":"")+'">'+(isCpu?"BOT":"YOU")+'</div>'
- +'<div class="nm">'+name+'</div>'+(champ?'<div class="champTag">★ CHAMPION</div>':"")
+ var h=0;for(var i=0;i<name.length;i++)h+=name.charCodeAt(i);
+ var lk=isCpu?AV_LOOKS[1+(h%3)]:AV_LOOKS[0];
+ var face='<div class="av face" style="--skin:'+lk.skin+';--hair:'+lk.hair+';--shirt:'+lk.shirt+'" aria-hidden="true">'
+  +'<i class="hair"></i><i class="eye e1"></i><i class="eye e2"></i><i class="cheek c1"></i><i class="cheek c2"></i>'
+  +'<i class="mouth"></i><i class="shirt"></i></div>';
+ return '<div class="corner '+pos+(isTurn?" turn":"")+'">'+face
+ +'<div class="nm">'+name+'</div>'
+ +(champ?'<div class="champTag">★ CHAMPION</div>':"")
  +'<div class="cn">¢ '+coinsTxt+(countTxt?" • "+countTxt:"")+'</div></div>'}
+function chipStackHTML(){return '<div><div class="chipStack"><span class="chip g"></span><span class="chip b"></span><span class="chip r"></span></div>'
+ +'<div class="chipLbl">'+t("Pot chips","Pot chips")+'</div></div>'}
 function winnerTakesAll(game,winnerIdx,detail){
  sfx(winnerIdx===0?"win":"lose");
  var c=carry[game],pot=c.pot;
@@ -585,15 +841,20 @@ function winnerTakesAll(game,winnerIdx,detail){
   ?t("🏆 You take the pot!","🏆 Imo ang pot!")
   :t("🏆 BOT "+winnerIdx+" takes the pot","🏆 BOT "+winnerIdx+" mokuha sa pot");
  document.getElementById("resultBody").textContent=detail+" "
-  +t("Winner takes all ","Winner takes all — kuhaon sa modaog ang tanang ")+fmt(pot)+t(" Virtual Points."," ka Virtual Points.");
+  +t("Winner takes all ","Winner takes all — kuhaon sa modaog ang tanang ")+fmt(pot)+t(" Game Points."," ka Game Points.");
+ document.getElementById("resultNextBtn").textContent=t("Next round","Sunod round");
  later(function(){openModal("resultModal")},650);
 }
 /* cards */
 var SUITS=["♠","♥","♦","♣"],RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 function newDeck(){var d=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++)d.push({r:r,s:s});
  for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=d[i];d[i]=d[j];d[j]=tmp}return d}
-function cardHTML(c,cls,onclick,badge){var red=(c.s===1||c.s===2);
- return '<div class="pcard'+(red?" red":"")+(cls?" "+cls:"")+'"'+(badge?' data-badge="'+badge+'"':"")+(onclick?' onclick="'+onclick+'"':"")+'><span class="r">'+RANKS[c.r-1]+'</span><span class="s">'+SUITS[c.s]+'</span><span class="big">'+SUITS[c.s]+'</span></div>'}
+function cardHTML(c,cls,onclick,badge){var red=(c.s===1||c.s===2),face=c.r>10,ace=c.r===1;
+ var big=face?RANKS[c.r-1]:SUITS[c.s];
+ return '<div class="pcard'+(red?" red":"")+(face?" face":"")+(ace?" ace":"")+(cls?" "+cls:"")+'"'
+ +(badge?' data-badge="'+badge+'"':"")+(onclick?' onclick="'+onclick+'"':"")
+ +'><span class="r">'+RANKS[c.r-1]+'</span><span class="s">'+SUITS[c.s]+'</span><span class="big">'+big+'</span>'
+ +'<span class="br">'+RANKS[c.r-1]+SUITS[c.s]+'</span></div>'}
 function sortHand(h){h.sort(function(a,b){return a.s-b.s||a.r-b.r})}
 /* ================= TONGITS ================= */
 var T=null;
@@ -733,7 +994,7 @@ function tongitsRender(){if(!T)return;var f=document.getElementById("felt");
  /* center deck + discard */
  html+='<div class="centerZone"><div><div class="deckPile" onclick="tongitsDraw()">'+T.deck.length+'<small>'+t("DRAW","KUHA")+'</small></div><div class="discardLbl">'+t("Deck","Deck")+'</div></div>'
   +'<div>'+(top?cardHTML(top,chowIdx?"eatGlow":"",chowIdx?"tongitsChow()":"",chowIdx?t("EAT ✓","KAON ✓"):""):'<div class="pcard"></div>')
-  +'<div class="discardLbl">'+(chowIdx?t("EAT IT! Tap CHOW ✓","KAON! Tap CHOW ✓"):t("Discard","Gilabay"))+'</div></div></div>';
+  +'<div class="discardLbl">'+(chowIdx?t("EAT IT! Tap CHOW ✓","KAON! Tap CHOW ✓"):t("Discard","Gilabay"))+'</div></div>'+chipStackHTML()+'</div>';
  /* player zone */
  var autoSub=T.filing?t("Filing…","Gina-file…")
   :(myTurn&&buoGroups.length?buoGroups.length+" buo — "+t("tap to file!","tap aron i-file!")
@@ -964,7 +1225,7 @@ function pokerRender(){if(!P)return;var f=document.getElementById("felt");
  /* board center */
  var boardHtml="";
  for(var i=0;i<5;i++)boardHtml+=P.board[i]?cardHTML(P.board[i]):'<div class="pcard" style="background:rgba(255,255,255,.18);box-shadow:none;border:2px dashed rgba(255,255,255,.5)"></div>';
- html+='<div class="centerZone"><div class="boardRow">'+boardHtml+'</div></div>';
+ html+='<div class="centerZone"><div class="boardRow">'+boardHtml+'</div>'+chipStackHTML()+'</div>';
  var myTurn=!P.over&&!P.folded[0];
  html+='<div class="handZone"><div class="actionRow"><span class="ptsBadge">'+pokerStageName().toUpperCase()+(P.toCall>0?" • CALL "+P.toCall:"")+'</span>'
   +(P.toCall>0
@@ -1105,12 +1366,12 @@ function mahjongRender(){if(!M)return;var f=document.getElementById("felt");
  if(M.exposed[0].length)html+='<div class="melds m-player">'+M.exposed[0].map(function(m){
    return '<div class="meld">'+m.map(function(tile){return tileHTML(tile)}).join("")+'</div>'}).join("")+'</div>';
  /* center: wall count + last discard */
- html+='<div class="discardTiles"><span class="wallInfo">'+t("Wall","Wall")+': '+M.wall.length+'</span>'
+ html+='<div class="discardTiles"><div class="diceRow"><span class="die">⚄</span><span class="die">⚂</span></div><span class="wallInfo">'+t("Wall","Wall")+': '+M.wall.length+'</span>'
   +(M.discard?tileHTML(M.discard):'<div class="tile" style="opacity:.35"><span class="n">?</span></div>')
   +'<span class="discardLbl">'+(M.discard?(M.discardFrom===0?t("your discard","imong gilabay"):"BOT"+M.discardFrom+" "+t("discard","gilabay")):t("discard","gilabay"))+'</span></div>';
  var myTurn=M.turn===0&&!M.over&&!M.claimWait;
  var canClaim=M.claimWait&&!M.over;
- html+='<div class="handZone"><div class="actionRow"><span class="ptsBadge">'+"4 SETS + PAIR"+'</span>'
+ html+='<div class="handZone mjZone"><div class="actionRow"><span class="ptsBadge">'+"4 SETS + PAIR"+'</span>'
   +(canClaim
     ?'<button class="btn-teal btn-small" onclick="mahjongClaim(\'pung\')">Pung</button>'
      +'<button class="btn-teal btn-small" onclick="mahjongClaim(\'chow\')">Chow</button>'
@@ -1229,40 +1490,90 @@ function billiardsRenderShell(){var f=document.getElementById("felt");
  cv.addEventListener("pointermove",function(e){if(e.buttons)setAim(e)});
  poolDraw()}
 function poolPockets(){return[[26,26],[POOL_W/2,18],[POOL_W-26,26],[26,POOL_H-26],[POOL_W/2,POOL_H-18],[POOL_W-26,POOL_H-26]]}
+function shade(hex,amt){var n=parseInt(hex.slice(1),16),
+ r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));
+ return "rgb("+r+","+g+","+b+")"}
 function poolDraw(){var cv=document.getElementById("poolCanvas");if(!cv||!B)return;
  var ctx=cv.getContext("2d");
- var cloth=ctx.createRadialGradient(POOL_W/2,POOL_H/2,80,POOL_W/2,POOL_H/2,560);
- cloth.addColorStop(0,"#14a58f");cloth.addColorStop(0.6,"#0b8577");cloth.addColorStop(1,"#05594d");
+ /* green cloth under a warm overhead light */
+ var cloth=ctx.createRadialGradient(POOL_W/2,POOL_H*0.42,60,POOL_W/2,POOL_H/2,580);
+ cloth.addColorStop(0,"#17a35e");cloth.addColorStop(0.55,"#0b7a44");cloth.addColorStop(1,"#054d2a");
  ctx.fillStyle=cloth;ctx.fillRect(0,0,POOL_W,POOL_H);
- ctx.strokeStyle="#3d2210";ctx.lineWidth=26;ctx.strokeRect(13,13,POOL_W-26,POOL_H-26);
- ctx.strokeStyle="rgba(255,201,60,.8)";ctx.lineWidth=2;ctx.strokeRect(27,27,POOL_W-54,POOL_H-54);
- ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=2;
- ctx.strokeRect(26,26,POOL_W-52,POOL_H-52);
- ctx.beginPath();ctx.moveTo(POOL_W/4,26);ctx.lineTo(POOL_W/4,POOL_H-26);ctx.stroke();
- poolPockets().forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],23,0,7);ctx.fillStyle="#06231f";ctx.fill();
-  ctx.strokeStyle="#c9a24d";ctx.lineWidth=3;ctx.stroke()});
+ ctx.fillStyle="rgba(255,255,255,.025)";
+ for(var fx=0;fx<POOL_W;fx+=9)ctx.fillRect(fx,0,1,POOL_H);
+ /* polished wood rails */
+ var rail=ctx.createLinearGradient(0,0,0,POOL_H);
+ rail.addColorStop(0,"#8f5726");rail.addColorStop(0.5,"#6f3f18");rail.addColorStop(1,"#4a2708");
+ ctx.strokeStyle=rail;ctx.lineWidth=30;ctx.strokeRect(15,15,POOL_W-30,POOL_H-30);
+ ctx.strokeStyle="rgba(255,230,170,.5)";ctx.lineWidth=2;ctx.strokeRect(2,2,POOL_W-4,POOL_H-4);
+ ctx.strokeStyle="#063d22";ctx.lineWidth=10;ctx.strokeRect(31,31,POOL_W-62,POOL_H-62);
+ ctx.strokeStyle="rgba(255,207,77,.75)";ctx.lineWidth=2;ctx.strokeRect(37,37,POOL_W-74,POOL_H-74);
+ /* ivory diamond sights */
+ ctx.fillStyle="#f7ead0";
+ function sight(x,y){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+  ctx.fillRect(-4,-4,8,8);ctx.restore()}
+ [0.25,0.5,0.75].forEach(function(f){sight(POOL_W*f,15);sight(POOL_W*f,POOL_H-15)});
+ [0.25,0.5,0.75].forEach(function(f){sight(15,POOL_H*f);sight(POOL_W-15,POOL_H*f)});
+ /* head string + spots */
+ ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(POOL_W/4,38);ctx.lineTo(POOL_W/4,POOL_H-38);ctx.stroke();
+ ctx.beginPath();ctx.arc(POOL_W*0.75,POOL_H/2,3.5,0,7);ctx.fillStyle="rgba(255,255,255,.55)";ctx.fill();
+ /* pockets: brass rim, deep shadow */
+ poolPockets().forEach(function(p){
+  var pg=ctx.createRadialGradient(p[0]-6,p[1]-7,3,p[0],p[1],24);
+  pg.addColorStop(0,"#2c2c2c");pg.addColorStop(0.7,"#050505");pg.addColorStop(1,"#000");
+  ctx.beginPath();ctx.arc(p[0],p[1],23,0,7);ctx.fillStyle=pg;ctx.fill();
+  ctx.strokeStyle="#c9a24d";ctx.lineWidth=3.5;ctx.stroke();
+  ctx.beginPath();ctx.arc(p[0],p[1],19,Math.PI*1.05,Math.PI*1.55);
+  ctx.strokeStyle="rgba(255,240,200,.65)";ctx.lineWidth=2;ctx.stroke()});
  var cue=B.balls[0];
  if(B.turn===0&&!B.moving&&!B.over&&!cue.pocketed){
-  ctx.save();ctx.setLineDash([8,7]);ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2.5;
-  ctx.beginPath();ctx.moveTo(cue.x,cue.y);
-  ctx.lineTo(cue.x+Math.cos(B.aim)*210,cue.y+Math.sin(B.aim)*210);ctx.stroke();ctx.restore();
-  /* cue stick */
-  ctx.strokeStyle="#d9a45b";ctx.lineWidth=7;ctx.lineCap="round";
+  var dx=Math.cos(B.aim),dy=Math.sin(B.aim),bestT=300,ghost=null;
+  B.balls.forEach(function(b){if(b.n===0||b.pocketed)return;
+   var rx=b.x-cue.x,ry=b.y-cue.y,t=rx*dx+ry*dy;if(t<=0)return;
+   var perp=Math.abs(rx*dy-ry*dx);if(perp<BALL_R*2){
+    var hit=t-Math.sqrt(BALL_R*BALL_R*4-perp*perp);
+    if(hit<bestT){bestT=hit;ghost={x:cue.x+dx*hit,y:cue.y+dy*hit}}}});
+  ctx.save();ctx.setLineDash([9,7]);ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(cue.x+dx*(BALL_R+3),cue.y+dy*(BALL_R+3));
+  ctx.lineTo(cue.x+dx*bestT,cue.y+dy*bestT);ctx.stroke();ctx.restore();
+  if(ghost){ctx.beginPath();ctx.arc(ghost.x,ghost.y,BALL_R,0,7);
+   ctx.strokeStyle="rgba(255,207,77,.95)";ctx.lineWidth=2;ctx.stroke();
+   ctx.beginPath();ctx.arc(ghost.x,ghost.y,2.5,0,7);ctx.fillStyle="#ffcf4d";ctx.fill()}
+  /* tapered cue: blue tip, maple shaft, dark wrap */
+  var px=-dy,py=dx,tipX=cue.x-dx*34,tipY=cue.y-dy*34,buttX=cue.x-dx*235,buttY=cue.y-dy*235;
+  var cg=ctx.createLinearGradient(tipX,tipY,buttX,buttY);
+  cg.addColorStop(0,"#f2d5a0");cg.addColorStop(0.55,"#d9a45b");cg.addColorStop(0.72,"#3a2415");cg.addColorStop(1,"#1c1108");
   ctx.beginPath();
-  ctx.moveTo(cue.x-Math.cos(B.aim)*30,cue.y-Math.sin(B.aim)*30);
-  ctx.lineTo(cue.x-Math.cos(B.aim)*190,cue.y-Math.sin(B.aim)*190);ctx.stroke()}
+  ctx.moveTo(tipX+px*2.2,tipY+py*2.2);ctx.lineTo(buttX+px*5.5,buttY+py*5.5);
+  ctx.lineTo(buttX-px*5.5,buttY-py*5.5);ctx.lineTo(tipX-px*2.2,tipY-py*2.2);ctx.closePath();
+  ctx.fillStyle=cg;ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=7;ctx.shadowOffsetY=4;ctx.fill();
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.beginPath();ctx.arc(tipX,tipY,3,0,7);ctx.fillStyle="#2456d6";ctx.fill()}
+ /* glossy numbered balls */
  B.balls.forEach(function(b){if(b.pocketed)return;
-  ctx.beginPath();ctx.arc(b.x+2,b.y+3,BALL_R,0,7);ctx.fillStyle="rgba(0,0,0,.3)";ctx.fill();
-  if(b.n===0){ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle="#fff";ctx.fill()}
-  else if(b.n>8){ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle="#fff";ctx.fill();
-   ctx.save();ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.clip();
-   ctx.fillStyle=BALL_COLORS[b.n];ctx.fillRect(b.x-BALL_R,b.y-7,BALL_R*2,14);ctx.restore();
-   ctx.beginPath();ctx.arc(b.x,b.y,8,0,7);ctx.fillStyle="#fff";ctx.fill();
-   ctx.fillStyle="#111";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(b.n,b.x,b.y)}
-  else{ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle=BALL_COLORS[b.n];ctx.fill();
-   ctx.beginPath();ctx.arc(b.x,b.y,8,0,7);ctx.fillStyle="#fff";ctx.fill();
-   ctx.fillStyle="#111";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(b.n,b.x,b.y)}
-  ctx.beginPath();ctx.arc(b.x-4,b.y-5,3.5,0,7);ctx.fillStyle="rgba(255,255,255,.75)";ctx.fill()})}
+  ctx.beginPath();ctx.ellipse(b.x+3,b.y+BALL_R-1,BALL_R*0.95,BALL_R*0.42,0,0,7);
+  ctx.fillStyle="rgba(0,0,0,.38)";ctx.fill();
+  var base=b.n===0?"#f4f1e8":(b.n>8?"#f7f4ec":BALL_COLORS[b.n]);
+  var sg=ctx.createRadialGradient(b.x-BALL_R*0.38,b.y-BALL_R*0.42,2,b.x,b.y,BALL_R*1.12);
+  sg.addColorStop(0,shade(base==="#f4f1e8"||base==="#f7f4ec"?"#ffffff":base,72));
+  sg.addColorStop(0.45,base);sg.addColorStop(1,shade(base==="#f4f1e8"||base==="#f7f4ec"?"#cfc9b8":base,-58));
+  ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.fillStyle=sg;ctx.fill();
+  if(b.n>8){ctx.save();ctx.beginPath();ctx.arc(b.x,b.y,BALL_R,0,7);ctx.clip();
+   var bg=ctx.createLinearGradient(b.x,b.y-8,b.x,b.y+8),bc=BALL_COLORS[b.n];
+   bg.addColorStop(0,shade(bc,55));bg.addColorStop(0.5,bc);bg.addColorStop(1,shade(bc,-45));
+   ctx.fillStyle=bg;ctx.beginPath();ctx.ellipse(b.x,b.y,BALL_R+1,7.5,0,0,7);ctx.fill();ctx.restore()}
+  if(b.n>0){ctx.beginPath();ctx.arc(b.x,b.y,8.2,0,7);
+   var ng=ctx.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,8.2);
+   ng.addColorStop(0,"#ffffff");ng.addColorStop(1,"#ddd6c2");ctx.fillStyle=ng;ctx.fill();
+   ctx.fillStyle="#141414";ctx.font="900 10.5px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(b.n,b.x,b.y+0.5)}
+  if(b.n===0){ctx.beginPath();ctx.arc(b.x+5,b.y+4,2,0,7);ctx.fillStyle="rgba(214,31,44,.75)";ctx.fill()}
+  ctx.beginPath();ctx.ellipse(b.x-4.5,b.y-6,4.2,2.8,-0.6,0,7);
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.fill();
+  ctx.beginPath();ctx.arc(b.x,b.y,BALL_R-0.7,Math.PI*0.15,Math.PI*0.55);
+  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.6;ctx.stroke()})}
+
 function groupOf(n){return n===8?"eight":(n<8?"solid":"stripe")}
 function remaining(p){if(!B.groups[p])return 7;
  return B.balls.filter(function(b){return !b.pocketed&&groupOf(b.n)===B.groups[p]}).length}
@@ -1351,21 +1662,212 @@ function billiardsCpuShoot(){if(!B||B.over||B.turn!==1||B.moving||currentGame!==
 function billiardsEnd(winner,detail){B.over=true;sfx(winner===0?"win":"lose");poolDraw();
  if(winner===0){coins+=carry.billiards.pot;updateCoins()}
  document.getElementById("resultTitle").textContent=winner===0?t("🏆 You take the pot!","🏆 Imo ang pot!"):t("🏆 BOT takes the pot","🏆 BOT mokuha sa pot");
- document.getElementById("resultBody").textContent=detail+" "+t("Winner takes all ","Modaog mokuha sa tanang ")+fmt(carry.billiards.pot)+t(" Virtual Points."," ka Virtual Points.");
+ document.getElementById("resultBody").textContent=detail+" "+t("Winner takes all ","Modaog mokuha sa tanang ")+fmt(carry.billiards.pot)+t(" Game Points."," ka Game Points.");
  carry.billiards.pot=0;setPot(0);
  later(function(){openModal("resultModal")},700)}
+
+/* ================= Bingo Plus (75-ball, 1 line) ================= */
+var BG=null;
+var BINGO_LETTERS=["B","I","N","G","O"];
+var BINGO_COLORS=["#d61f2c","#2456d6","#f5a623","#12a150","#7b2fd4"];
+function bingoLetter(n){return BINGO_LETTERS[Math.floor((n-1)/15)]}
+function bingoColor(n){return BINGO_COLORS[Math.floor((n-1)/15)]}
+function bingoNewCard(seen){
+ var grid, sig, tries=0;
+ do{
+  var cols=[];
+  for(var c=0;c<5;c++){
+   var pool=[];for(var n=c*15+1;n<=c*15+15;n++)pool.push(n);
+   for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=pool[i];pool[i]=pool[j];pool[j]=tmp}
+   cols.push(pool.slice(0,5));
+  }
+  grid=[];for(var r=0;r<5;r++){grid.push([]);for(var c2=0;c2<5;c2++)grid[r].push(cols[c2][r])}
+  grid[2][2]=0; /* FREE */
+  sig=grid.flat().join("-");tries++;
+ }while(seen[sig]&&tries<200);
+ seen[sig]=1;
+ return {grid:grid,marked:grid.map(function(row){return row.map(function(v){return v===0})})};
+}
+var BINGO_LINES=(function(){var L=[],r,c;
+ for(r=0;r<5;r++)L.push([[r,0],[r,1],[r,2],[r,3],[r,4]]);
+ for(c=0;c<5;c++)L.push([[0,c],[1,c],[2,c],[3,c],[4,c]]);
+ L.push([[0,0],[1,1],[2,2],[3,3],[4,4]]);L.push([[0,4],[1,3],[2,2],[3,1],[4,0]]);
+ return L})();
+function bingoCardBest(card){
+ var best=0,winLine=null,nearCells={};
+ BINGO_LINES.forEach(function(line){
+  var m=line.filter(function(p){return card.marked[p[0]][p[1]]}).length;
+  if(m>best)best=m;
+  if(m===5)winLine=line;
+  if(m===4)line.forEach(function(p){nearCells[p[0]+"-"+p[1]]=1});
+ });
+ return {best:best,winLine:winLine,nearCells:nearCells};
+}
+function bingoPlayerBest(p){
+ var best=0,win=false;
+ p.cards.forEach(function(card){var b=bingoCardBest(card);if(b.best>best)best=b.best;if(b.winLine)win=true});
+ return {best:best,win:win};
+}
+function bingoStart(){
+ stopTimers();
+ var total=stake*bingoCardsCount;
+ coins-=total;updateCoins();
+ carry.bingo.pot=total*4;setPot(carry.bingo.pot);
+ var seen={},names=[REF_USER,"CPU 1","CPU 2","CPU 3"];
+ var players=names.map(function(name,i){
+  var cards=[];for(var k=0;k<bingoCardsCount;k++)cards.push(bingoNewCard(seen));
+  return {name:name,cpu:i>0,cards:cards};
+ });
+ var pile=[];for(var n=1;n<=75;n++)pile.push(n);
+ for(var i=pile.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=pile[i];pile[i]=pile[j];pile[j]=tmp}
+ BG={players:players,pile:pile,called:[],current:null,over:false,lockUntil:0,timer:null,winners:null,room:lobbyRoom};
+ bingoRender();
+ notice((track==="pi"?"π Pi Room":"Non-Pi Room")+" • "+bingoCardsCount+" card"+(bingoCardsCount>1?"s":"")+" • Pot "+fmt(carry.bingo.pot)+" Game Points. First full line wins!");
+ later(function(){bingoDraw();if(BG&&!BG.over)BG.timer=setInterval(bingoDraw,2000)},900);
+}
+function bingoMarkCalled(){
+ if(!BG)return;
+ BG.players.forEach(function(p,pi){
+  if(pi>0||bingoAuto){
+   p.cards.forEach(function(card){
+    for(var r=0;r<5;r++)for(var c=0;c<5;c++)
+     if(card.grid[r][c]!==0&&BG.called.indexOf(card.grid[r][c])>=0)card.marked[r][c]=true;
+   });
+  }
+ });
+}
+function bingoDraw(){
+ if(!BG||BG.over||currentGame!=="bingo")return;
+ if(!BG.pile.length){bingoEnd(BG.players.map(function(_,i){return i}),"All 75 balls called.");return}
+ BG.current=BG.pile.pop();BG.called.push(BG.current);
+ sfx("ball");bingoMarkCalled();bingoRender();
+ var winners=[];
+ BG.players.forEach(function(p,i){if(bingoPlayerBest(p).win)winners.push(i)});
+ var cpuWin=winners.some(function(i){return i>0});
+ if(cpuWin){bingoEnd(winners,"CPU completed a full line on "+bingoLetter(BG.current)+"-"+BG.current+".")}
+ else if(winners.indexOf(0)>=0){notice("You have a full line — tap BINGO! 🎉");sfx("turn")}
+}
+function bingoToggleAuto(){
+ bingoAuto=!bingoAuto;sfx("tap");
+ if(bingoAuto)bingoMarkCalled();
+ bingoRender();
+ notice(bingoAuto?"Auto-Mark ON — called numbers mark themselves.":"Auto-Mark OFF — tap called numbers to mark.");
+}
+function bingoTapCell(ci,r,c){
+ if(!BG||BG.over)return;
+ var card=BG.players[0].cards[ci],v=card.grid[r][c];
+ if(v===0)return;
+ if(BG.called.indexOf(v)<0){notice(v+" is not called yet.");sfx("lose");return}
+ card.marked[r][c]=!card.marked[r][c];sfx("tap");bingoRender();
+}
+function bingoClaim(){
+ if(!BG||BG.over)return;
+ var now=Date.now();
+ if(now<BG.lockUntil){notice("Claim locked — wait "+Math.ceil((BG.lockUntil-now)/1000)+"s.");return}
+ if(bingoPlayerBest(BG.players[0]).win){
+  var winners=[];
+  BG.players.forEach(function(p,i){if(bingoPlayerBest(p).win)winners.push(i)});
+  bingoEnd(winners,"You claimed BINGO with a full line!");
+ }else{
+  BG.lockUntil=now+5000;sfx("lose");bingoRender();
+  notice("Not yet — no full line. BINGO button locked 5 seconds.");
+  later(function(){if(BG&&!BG.over)bingoRender()},5100);
+ }
+}
+function bingoEnd(winners,detail){
+ if(!BG||BG.over)return;
+ BG.over=true;BG.winners=winners.slice();
+ if(BG.timer){clearInterval(BG.timer);BG.timer=null}
+ var pot=carry.bingo.pot;
+ var base=Math.floor(pot/winners.length),rem=pot-base*winners.length;
+ var shares={};winners.forEach(function(w,i){shares[w]=base+(i<rem?1:0)});
+ var myShare=shares[0]||0;
+ if(myShare){coins+=myShare;updateCoins()}
+ sfx(myShare?"win":"lose");
+ carry.bingo.pot=0;setPot(0);bingoRender();
+ var names=winners.map(function(w){return w===0?"YOU ("+REF_USER+")":BG.players[w].name}).join(" + ");
+ document.getElementById("resultTitle").textContent=myShare?"🎉 BINGO!":"🏆 "+names;
+ document.getElementById("resultBody").textContent=detail+" Winner"+(winners.length>1?"s (tie — pot split)":"")+": "+names
+  +". Pot "+fmt(pot)+" Game Points"+(winners.length>1?" split "+fmt(base)+" each"+(rem?" (+1 to first "+rem+")":""):"")
+  +(myShare?". You receive "+fmt(myShare)+" Game Points.":".")
+  +" Balance: ¢ "+fmt(coins)+" Game Points. ("+(track==="pi"?"π Pi Room":"Non-Pi Room")+" — Game Points only, never money/Pi/payout.)";
+ document.getElementById("resultNextBtn").textContent="Play Again";
+ later(function(){openModal("resultModal")},750);
+}
+function bingoAvatarHTML(idx){
+ var lk=AV_LOOKS[idx%AV_LOOKS.length];
+ return '<div class="av face" style="--skin:'+lk.skin+';--hair:'+lk.hair+';--shirt:'+lk.shirt+'" aria-hidden="true">'
+  +'<i class="hair"></i><i class="eye e1"></i><i class="eye e2"></i><i class="cheek c1"></i><i class="cheek c2"></i>'
+  +'<i class="mouth"></i><i class="shirt"></i></div>';
+}
+function bingoRender(){
+ if(!BG)return;
+ var f=document.getElementById("felt");f.className="felt bingoFelt";
+ var cur=BG.current;
+ var ballHtml=cur
+  ?'<div class="bingoBall" style="background:radial-gradient(circle at 35% 28%,#ffffff88,'+bingoColor(cur)+' 55%)"><i>'+bingoLetter(cur)+'-'+cur+'</i></div>'
+  :'<div class="bingoBall" style="background:radial-gradient(circle at 35% 28%,#ffffff88,#16265e 55%)"><i>★</i></div>';
+ var hist=BG.called.slice(-15).map(function(n){
+  return '<span style="background:'+bingoColor(n)+'">'+bingoLetter(n)+n+'</span>'}).join("");
+ var playersHtml=BG.players.map(function(p,i){
+  var b=bingoPlayerBest(p);
+  return '<div class="bingoPlayer'+(b.best===4?" near":"")+'">'+bingoAvatarHTML(i)
+   +'<div><div class="pn">'+(i===0?REF_USER:p.name+" 🤖")+'</div>'
+   +'<div class="pp">'+p.cards.length+'c • Line '+b.best+'/5'+(b.best===4?" 🔥":"")+(b.win?" BINGO!":"")+'</div></div></div>';
+ }).join("");
+ var locked=Date.now()<BG.lockUntil;
+ var iWin=bingoPlayerBest(BG.players[0]).win;
+ var cardsHtml=BG.players[0].cards.map(function(card,ci){
+  var info=bingoCardBest(card);
+  var head=BINGO_LETTERS.map(function(L,i){return '<span style="background:'+BINGO_COLORS[i]+'">'+L+'</span>'}).join("");
+  var cells="";
+  for(var r=0;r<5;r++)for(var c=0;c<5;c++){
+   var v=card.grid[r][c],cls="bingoCell";
+   if(v===0)cls+=" free marked";
+   else{
+    if(BG.called.indexOf(v)>=0)cls+=" called";
+    if(card.marked[r][c])cls+=" marked";
+   }
+   if(info.nearCells[r+"-"+c]&&!info.winLine)cls+=" nearCell";
+   if(info.winLine&&info.winLine.some(function(p){return p[0]===r&&p[1]===c}))cls+=" winCell";
+   cells+='<button class="'+cls+'" onclick="bingoTapCell('+ci+','+r+','+c+')" aria-label="Card '+(ci+1)+' '+(v===0?"FREE":bingoLetter(v)+" "+v)+'">'+(v===0?"FREE":v)+'</button>';
+  }
+  return '<div class="bingoCard'+(info.best===4?" near":"")+(info.winLine?" win":"")+'"><div class="bingoHead">'+head+'</div><div class="bingoGrid">'+cells+'</div><div class="bingoCardLbl">CARD '+(ci+1)+' • BEST LINE '+info.best+'/5</div></div>';
+ }).join("");
+ f.innerHTML='<div class="bingoWrap"><div class="bingoSide">'
+  +'<div class="bingoMode">'+(track==="pi"?"π PI ROOM":"NON-PI ROOM")+' • BINGO PLUS'+(BG.room?" • ROOM "+BG.room:"")+'</div>'
+  +ballHtml
+  +'<div class="bingoDrawLbl">'+(cur?("Called: <b>"+bingoLetter(cur)+"-"+cur+"</b> • "):"First ball coming… • ")+BG.called.length+'/75 balls • Pattern: 1 full line</div>'
+  +'<div class="bingoHist">'+hist+'</div>'
+  +'<div class="bingoPlayers">'+playersHtml+'</div>'
+  +'<div class="bingoCtl"><button class="btn-teal btn-small" onclick="bingoToggleAuto()">Auto-Mark '+(bingoAuto?"ON ✓":"OFF")+'</button>'
+  +'<button id="bingoClaimBtn" class="btn-gold'+(iWin&&!BG.over?" ready":"")+'" '+(BG.over?"disabled":"")+' onclick="bingoClaim()">'+(locked?"LOCKED…":"BINGO!")+'</button></div>'
+  +'</div><div class="bingoCards n'+BG.players[0].cards.length+'">'+cardsHtml+'</div></div>'
+  +'<div class="sideNotice" id="sideNotice"></div>';
+}
+
 /* ================= init + watchdog ================= */
 buildGrid();updateCoins();
 /* 1-Tap Invite Link landing: ?game=billiards&room=1234&ref=USER */
 (function(){try{var q=new URLSearchParams(location.search);
- var g=q.get("game"),room=q.get("room"),ref=q.get("ref");
+ var g=q.get("game"),room=q.get("room"),ref=q.get("ref"),mode=q.get("mode"),cards=parseInt(q.get("cards"),10);
+ if(mode==="pi"||mode==="nonpi")setTrack(mode);
+ if([1,2,4].indexOf(cards)>=0)bingoCardsCount=cards;
  if(g&&GAMES[g]&&room&&/^\d{3,6}$/.test(room))
   openTableLobby(g,room,ref?ref.replace(/[^\w.-]/g,"").slice(0,24):"");
+ else if(g==="bingo")openTableLobby(g);
+ else if(g&&GAMES[g])startGame(g,""); /* Visual v2 */
  }catch(e){}})();
 window.addEventListener("error",function(){document.getElementById("watchdog").style.display="flex"});
 setTimeout(function(){var lobby=document.getElementById("lobby"),game=document.getElementById("gameScreen"),tl=document.getElementById("tableLobby");
  if(lobby.offsetParent===null&&game.offsetParent===null&&tl.offsetParent===null)
   document.getElementById("watchdog").style.display="flex"},2500);
 </script>
-<script src="../wcb-config.js"></script><script src="../wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../wcb-supabase.js"></script></body>
+<script src="../wcb-config.js"></script><script src="../wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../wcb-supabase.js"></script><script>/* Live Pi/non-Pi separation + result ad placement (capped in wcb-ads; Pi Ads inside Pi Browser, Monetag outside; never mid-draw). */
+(function(){try{var pi=/PiBrowser/i.test(navigator.userAgent||"")||/(^|\.)sandbox\.minepi\.com$/i.test(location.hostname||"")||!!window.__WCB_PI_BROWSER;
+if(typeof setTrack==="function")setTrack(pi?"pi":"nonpi");
+var off=document.getElementById(pi?"trackNonPi":"trackPi");if(off){off.disabled=true;off.title=pi?"Pi Browser: Pi Room only":"Outside Pi Browser: Non-Pi Room";}
+var rm=document.getElementById("resultModal");
+if(rm&&window.MutationObserver){var was=false;new MutationObserver(function(){var vis=rm.classList.contains("open")||rm.style.display==="flex";if(vis&&!was&&window.WCB_ADS)WCB_ADS.maybeShow("result");was=vis;}).observe(rm,{attributes:true,attributeFilter:["class","style"]});}
+}catch(e){}})();</script></body>
 </html>

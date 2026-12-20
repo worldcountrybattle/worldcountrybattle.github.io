@@ -90,7 +90,7 @@ input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #e4dcff
 .game .lvl{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.22);padding:5px 9px;border-radius:999px;font-size:.7rem;font-weight:900}
 .g1{background:linear-gradient(135deg,#6d28d9,#db2777)}.g2{background:linear-gradient(135deg,#b45309,#dc2626)}.g3{background:linear-gradient(135deg,#15803d,#65a30d)}.g4{background:linear-gradient(135deg,#0369a1,#06b6d4)}.g5{background:linear-gradient(135deg,#c2410c,#eab308)}.g6{background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
 .g7{background:linear-gradient(135deg,#059669,#0d9488)}.g8{background:linear-gradient(135deg,#be185d,#f59e0b)}.g9{background:linear-gradient(135deg,#0f766e,#84cc16)}.g10{background:linear-gradient(135deg,#db2777,#f472b6)}.g11{background:linear-gradient(135deg,#65a30d,#16a34a)}.g12{background:linear-gradient(135deg,#334155,#0ea5e9)}.g13{background:linear-gradient(135deg,#166534,#365314)}.g14{background:linear-gradient(135deg,#3f6212,#713f12)}.g15{background:linear-gradient(135deg,#0f766e,#134e4a)}.g16{background:linear-gradient(135deg,#7f1d1d,#991b1b)}.g17{background:linear-gradient(135deg,#065f46,#047857)}
-/* 17 games sign + categories + status */
+/* 18 games sign + categories + status */
 .games-count{border:3px solid #ffd970;border-radius:22px;background:linear-gradient(120deg,#4b2fb3,#7c5cff 55%,#0b6b3c);color:#fff;text-align:center;padding:18px 14px 15px;margin-bottom:16px;box-shadow:0 12px 26px rgba(75,47,179,.32)}
 .games-count .big17{font-family:"Baloo 2",Nunito,sans-serif;font-size:2.5rem;font-weight:800;line-height:1;letter-spacing:.02em}
 .games-count p{font-weight:900;font-size:.92rem;line-height:1.55;margin-top:7px}
@@ -677,11 +677,11 @@ html.wcb-pi-browser [data-nonpi-only]{display:none!important}
 
   <div class="card" id="secureSystem" style="border:2px solid #a9e8c6;background:linear-gradient(150deg,#f3fdf7,#eef7ff)">
     <div class="row"><div><h3 style="color:#0b6b3c;font-size:1.3rem">🛡️ Secure System Rules — final check</h3>
-    <p class="small" style="margin-top:4px;line-height:1.55">One clear rule set for <b>all 17 games</b>, invites, leaderboards, binary placement and ads — so real players are protected and dummy accounts cannot take prizes.</p></div><span class="pill green auto">Server-checked</span></div>
+    <p class="small" style="margin-top:4px;line-height:1.55">One clear rule set for <b>all 18 games</b>, invites, leaderboards, binary placement and ads — so real players are protected and dummy accounts cannot take prizes.</p></div><span class="pill green auto">Server-checked</span></div>
     <div class="rules">
       <div class="rule"><i>🎮</i><span><b>Points per game are server-capped.</b> Level clear <b>+20</b>, 3-star <b>+10</b>, boss <b>+50</b>, daily tasks <b>+10 to +50</b>, verified playtime <b>+10 per 10 minutes, capped +60/day</b>. The server validates score, level and time and caps repeat farming in every game; edited or impossible scores earn nothing.</span></div>
       <div class="rule"><i>👥</i><span><b>Qualified invite only:</b> <b>30 successive check-ins + KYC Verified ✅ + 1 user, 1 name, 1 device</b> + fraud review. Only then: <b>+500 Invite Points</b> and <b>+500 Binary Points</b> on the placed leg.</span></div>
-      <div class="rule"><i>🏆</i><span><b>Milestone leaderboards:</b> every season has <b>Top 10 in each of the 17 games</b>, with <b>Pi and Non-Pi boards separate</b>, plus Top 10 Overall Points, Binary Points and Qualified Invites. Dummy, unqualified and test accounts are removed before prizes.</span></div>
+      <div class="rule"><i>🏆</i><span><b>Milestone leaderboards:</b> every season has <b>Top 10 in each of the 18 games</b>, with <b>Pi and Non-Pi boards separate</b>, plus Top 10 Overall Points, Binary Points and Qualified Invites. Dummy, unqualified and test accounts are removed before prizes.</span></div>
       <div class="rule"><i>🗺️</i><span><b>Active Non-Pi seasons:</b> S1 <b>20,000</b> · S2 <b>40,000</b> · S3 <b>60,000</b> · S4 <b>80,000</b> · S5 <b>100,000</b> · <b>Season 6+ Mega Promo road to 1,000,000</b>. At the <b>500,000 Grand milestone</b>, overall-points withdrawal unlocks — only in <b>published funded windows</b> with caps, queue and KYC. Public pages highlight the <b>Community Prize Pool</b> amount, rules, dates and winners.</span></div>
       <div class="rule"><i>🌳</i><span><b>Automatic binary placement:</b> <b>cheroy13 is head</b> and default sponsor with no inviter. The system automatically assigns <b>Left or Right</b> under the sponsor; if both are full, the new user <b>spills over</b> to the next open slot below. Nobody can buy or edit a position.</span></div>
       <div class="rule"><i>📺</i><span><b>5 ad placements, not annoying:</b> ① Dashboard / check-in ② Games menu ③ Level start ④ Result / between levels ⑤ Community · Leaderboards · Wallet / Bonus. All are <b>frequency-capped</b>, outside active gameplay — <b>never mid-game</b>, never forced, and no Points for viewing or clicking ads.</span></div>
@@ -820,14 +820,14 @@ html.wcb-pi-browser [data-nonpi-only]{display:none!important}
 <!-- ============ GAMES ============ -->
 <section class="view" id="view-games">
   <div class="sectionhead"><div><h2 data-t="games">Games</h2><p>All games inside the app — tap any card</p></div><span class="pill">🌐 EN</span></div>
-  <div class="games-count" role="status" aria-label="17 games in total">
-    <div class="big17">🎮 17 GAMES</div>
-    <p>Tanan nahuman og build, naa na sulod sa app — ihapa: <b>#1 hangtod #17</b> 👇</p>
-    <div class="countchips"><span>✅ 8 Passed</span><span>🧪 9 Ready — please test</span><span>🃏 Social Club = 4 games in 1 hub</span></div>
+  <div class="games-count" role="status" aria-label="18 games in total">
+    <div class="big17">🎮 18 GAMES</div>
+    <p>Tanan nahuman og build, naa na sulod sa app — ihapa: <b>#1 hangtod #18</b> 👇</p>
+    <div class="countchips"><span>✅ 8 Passed</span><span>🧪 10 Ready — please test</span><span>🃏 Social Club = 5 games in 1 hub</span></div>
   </div>
   <div id="gameGrid"></div>
-  <div class="notice" style="margin-top:16px">📺 <b>5 ad placements in all 17 games — proper places only:</b> ① Dashboard / check-in ② Games menu ③ Level start ④ Result / between levels ⑤ Community · Leaderboards · Wallet / Bonus. <b>Frequency-capped, never mid-game, never annoying</b>, and no Points for viewing or clicking ads. Game Points are <b>server-capped</b>; test accounts are not counted in prize rankings.</div>
-  <div class="notice" style="margin-top:10px;background:#e5f8ee;border-color:#a9e8c6">🔐 <b>Final step before live publish:</b> secure <b>Supabase</b> connection — real accounts, server Points ledger, saved progress, automatic binary placement, active-user counting, fair Top 10 in all 17 games (Pi and Non-Pi separate), and KYC for prizes/withdrawals. Ad links are wired into the 5 placements at live integration. Nothing here is connected to real money yet.</div>
+  <div class="notice" style="margin-top:16px">📺 <b>5 ad placements in all 18 games — proper places only:</b> ① Dashboard / check-in ② Games menu ③ Level start ④ Result / between levels ⑤ Community · Leaderboards · Wallet / Bonus. <b>Frequency-capped, never mid-game, never annoying</b>, and no Points for viewing or clicking ads. Game Points are <b>server-capped</b>; test accounts are not counted in prize rankings.</div>
+  <div class="notice" style="margin-top:10px;background:#e5f8ee;border-color:#a9e8c6">🔐 <b>Final step before live publish:</b> secure <b>Supabase</b> connection — real accounts, server Points ledger, saved progress, automatic binary placement, active-user counting, fair Top 10 in all 18 games (Pi and Non-Pi separate), and KYC for prizes/withdrawals. Ad links are wired into the 5 placements at live integration. Nothing here is connected to real money yet.</div>
 </section>
 
 <!-- ============ COMMUNITY ============ -->
@@ -954,7 +954,7 @@ html.wcb-pi-browser [data-nonpi-only]{display:none!important}
 
 <!-- ============ LEADERBOARD ============ -->
 <section class="view" id="view-leaderboard">
-  <div class="sectionhead"><div><h2 data-t="leaderboard">Leaderboards</h2><p>By season · Top 10 Overall Points · Top 10 Binary Points · Top 10 in each of the 17 games (Pi &amp; Non-Pi separate) · Top 10 qualified invites</p></div></div>
+  <div class="sectionhead"><div><h2 data-t="leaderboard">Leaderboards</h2><p>By season · Top 10 Overall Points · Top 10 Binary Points · Top 10 in each of the 18 games (Pi &amp; Non-Pi separate) · Top 10 qualified invites</p></div></div>
   <div class="chips" id="seasonChips">
     <button class="chip on" data-season="1">Season 1 · 20,000</button><button class="chip" data-season="2">Season 2 · 40,000</button>
     <button class="chip" data-season="3">Season 3 · 60,000</button><button class="chip" data-season="4">Season 4 · 80,000</button>
@@ -963,19 +963,19 @@ html.wcb-pi-browser [data-nonpi-only]{display:none!important}
   </div>
   <div class="chips" style="margin-top:10px" id="boardModeChips" aria-label="Leaderboard user type — Pi and Non-Pi separate">
     <button class="chip on" data-boardmode="Non-Pi">🌍 Non-Pi Top 10</button><button class="chip" data-boardmode="Pi">π Pi Top 10</button>
-    <span class="pill" style="align-self:center">All 17 games · Pi &amp; Non-Pi separate</span>
+    <span class="pill" style="align-self:center">All 18 games · Pi &amp; Non-Pi separate</span>
   </div>
   <div class="chips" style="margin-top:10px" id="boardChips">
     <button class="chip on" data-board="⭐ Overall Points">⭐ Top 10 Overall Points</button><button class="chip" data-board="🌳 Binary Points">🌳 Top 10 Binary Points</button><button class="chip" data-board="🥊 Arena Brawl">🥊 Arena Brawl</button><button class="chip" data-board="🐉 Dragon Wings">🐉 Dragon Wings</button>
     <button class="chip" data-board="🧱 Block Craft">🧱 Block Craft</button><button class="chip" data-board="🫧 Bubble Epic">🫧 Bubble Epic</button><button class="chip" data-board="🚌 Jam Bus">🚌 Jam Bus</button>
-    <button class="chip" data-board="➗ Math &amp; Algebra">➗ Math &amp; Algebra</button><button class="chip" data-board="🍬 Candy Kingdom">🍬 Candy Kingdom</button><button class="chip" data-board="🏰 Country Legends MOBA">🏰 Country Legends MOBA</button><button class="chip" data-board="🦸 Hero Rescue">🦸 Hero Rescue</button><button class="chip" data-board="🐍 Snake Arena">🐍 Snake Arena</button><button class="chip" data-board="🃏 Tongits">🃏 Tongits</button><button class="chip" data-board="♠️ Poker">♠️ Poker</button><button class="chip" data-board="🀄 Mahjong">🀄 Mahjong</button><button class="chip" data-board="🎱 Billiards">🎱 Billiards</button><button class="chip" data-board="🧟 Zombie Dash">🧟 Zombie Dash</button><button class="chip" data-board="🏚️ Zombie Survival">🏚️ Zombie Survival</button><button class="chip" data-board="🍄 Jump Hero">🍄 Jump Hero</button><button class="chip" data-board="👥 Qualified Invites">👥 Qualified Invites</button>
+    <button class="chip" data-board="➗ Math &amp; Algebra">➗ Math &amp; Algebra</button><button class="chip" data-board="🍬 Candy Kingdom">🍬 Candy Kingdom</button><button class="chip" data-board="🏰 Country Legends MOBA">🏰 Country Legends MOBA</button><button class="chip" data-board="🦸 Hero Rescue">🦸 Hero Rescue</button><button class="chip" data-board="🐍 Snake Arena">🐍 Snake Arena</button><button class="chip" data-board="🃏 Tongits">🃏 Tongits</button><button class="chip" data-board="♠️ Poker">♠️ Poker</button><button class="chip" data-board="🀄 Mahjong">🀄 Mahjong</button><button class="chip" data-board="🎱 Billiards">🎱 Billiards</button><button class="chip" data-board="🎱 Bingo Plus">🎱 Bingo Plus</button><button class="chip" data-board="🧟 Zombie Dash">🧟 Zombie Dash</button><button class="chip" data-board="🏚️ Zombie Survival">🏚️ Zombie Survival</button><button class="chip" data-board="🍄 Jump Hero">🍄 Jump Hero</button><button class="chip" data-board="👥 Qualified Invites">👥 Qualified Invites</button>
   </div>
   <div class="card" style="margin-top:14px">
     <div class="row"><div><h3 style="color:var(--deep)" id="milestoneTitle">Season 1 milestone: 20,000 Active Non-Pi Users</h3>
     <p class="small">🏆 Community Prize Pool · Active Non-Pi Users so far: —</p></div><span class="pill auto" id="milestonePill">S1 · 20,000</span></div>
     <div class="progress"><span id="milestoneBar"></span></div>
     <p class="tiny">S1 20,000 · S2 40,000 · S3 60,000 · S4 80,000 · S5 100,000 🔓 Invite Points conversion · S6+ 🎉 Mega Promo road to 1,000,000 · Grand 500,000 👑 overall-points withdrawal unlock — Active Non-Pi Users</p>
-    <div class="notice" style="margin-top:13px">⚖️ <b>Fair, no bias:</b> when a season reaches its milestone (20,000 / 40,000 / 60,000 / 80,000 / 100,000 Active Non-Pi Users, on the Season 6+ Mega Promo road to 1,000,000, or at the 500,000 Grand milestone), the <b>server</b> takes a snapshot of <b>server-verified active users</b>, removes dummy, duplicate, unqualified and test accounts, and ranks real scores and qualified invites by the published rules — <b>Top 10 in each of the 17 games, Pi and Non-Pi separate</b>. Winners are read by the system — nobody picks them by hand. The <b>Community Prize Pool amount is published before the snapshot</b> (Wallet) — users see the Community Prize Pool, rules and winners. Test accounts are not counted in prize rankings.</div>
+    <div class="notice" style="margin-top:13px">⚖️ <b>Fair, no bias:</b> when a season reaches its milestone (20,000 / 40,000 / 60,000 / 80,000 / 100,000 Active Non-Pi Users, on the Season 6+ Mega Promo road to 1,000,000, or at the 500,000 Grand milestone), the <b>server</b> takes a snapshot of <b>server-verified active users</b>, removes dummy, duplicate, unqualified and test accounts, and ranks real scores and qualified invites by the published rules — <b>Top 10 in each of the 18 games, Pi and Non-Pi separate</b>. Winners are read by the system — nobody picks them by hand. The <b>Community Prize Pool amount is published before the snapshot</b> (Wallet) — users see the Community Prize Pool, rules and winners. Test accounts are not counted in prize rankings.</div>
   </div>
   <div class="card">
     <h3 style="color:var(--deep)">⭐ Most Points wins a place here</h3>
@@ -1754,13 +1754,13 @@ $("#copyCodeBtn").onclick=function(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("cheroy13").then(done,function(){done()})}
   else done();
 };
-/* games — all 17 built games, numbered #1-#17 so the count is clear.
-   Social Club is 1 hub holding 4 of the 17: Tongits, Poker, Mahjong, Billiards. */
+/* games — all 18 built games, numbered #1-#18 so the count is clear.
+   Social Club is 1 hub holding 5 of the 18: Tongits, Poker, Mahjong, Billiards, Bingo Plus. */
 var gameCats=[
  {icon:"⚔️",name:"Battle & Adventure",sub:"Fight, fly and rescue — landscape, big buttons"},
  {icon:"🧩",name:"Puzzle & Brain",sub:"Match, build, untangle and solve"},
  {icon:"🐍",name:"Arcade & Survival",sub:"Grow long, run and survive the zombies"},
- {icon:"🃏",name:"Social Club Hub",sub:"4 games in 1 hub — invite active users, points pot, winner takes all"}
+ {icon:"🃏",name:"Social Club Hub",sub:"5 games in 1 hub — invite active users, points pot, winner takes all"}
 ];
 var LV="🎯 <b>3,000 levels</b> · Levels 1–5 open, the rest unlock as you win. Heroes, skins, armor &amp; power-ups unlock with Game Coins. Ads only at level start / results — never mid-game.";
 var POT="🏆 <b>Social Club pot table:</b> your Points are the taya (stake) — win <b>two successive games</b> to take the pot coins. Create a private table + 1-tap invite link; real active users take the seats first-come, and a BOT fills in only after 10 seconds if no user joins. Stake is non-withdrawable Game Points/Coins only — never payout points, never Pi or real money.";
@@ -1781,7 +1781,8 @@ var games=[
  {cat:3,e:"🃏",n:"Tongits — Social Club",c:"g15",meta:"3 players · pot table · invite",st:"🧪 Ready — please test",test:1,b:"▶ Open table · Invite",m:POT,d:"Inside Social Club Hub: 3-player Tongits, clean teal table, AUTO-FILE button on the right side of your cards.",h:"How to Play: draw, buo your sets, tap AUTO-FILE to file them one by one, CHOW/KAON when you can eat, then Dump or Fight. Two successive wins take the pot."},
  {cat:3,e:"♠️",n:"Poker — Social Club",c:"g16",meta:"5 players · Hold'em · pot",st:"🧪 Ready — please test",test:1,b:"▶ Open table · Invite",m:POT,d:"Inside Social Club Hub: 5-player Texas Hold'em, same clean table and invite system.",h:"How to Play: bet your points, make the best 5-card hand. Two successive wins take the pot coins."},
  {cat:3,e:"🀄",n:"Mahjong — Social Club",c:"g17",meta:"4 players · Pinoy · pot",st:"🧪 Ready — please test",test:1,b:"▶ Open table · Invite",m:POT,d:"Inside Social Club Hub: 4-player Pinoy Mahjong, clean screen, nothing blocking your tiles. Jokers are wild.",h:"How to Play: dealer rolls dice and draws first, 8 + 8 = 16 tiles. Build your hand; only Flower/Season tiles are bonus-exposed and replaced."},
- {cat:3,e:"🎱",n:"8-Ball Billiards — Social Club",c:"g12",meta:"1v1 · pot table · invite",st:"🧪 Ready — please test",test:1,b:"▶ Open table · Invite",m:POT,d:"Inside Social Club Hub: 1v1 8-ball with aim guideline, power slider and pocket physics.",h:"How to Play: aim with the guideline, set power, shoot. Pocket your group, then the 8-ball to win the pot."}
+ {cat:3,e:"🎱",n:"8-Ball Billiards — Social Club",c:"g12",meta:"1v1 · pot table · invite",st:"🧪 Ready — please test",test:1,b:"▶ Open table · Invite",m:POT,d:"Inside Social Club Hub: 1v1 8-ball with aim guideline, power slider and pocket physics.",h:"How to Play: aim with the guideline, set power, shoot. Pocket your group, then the 8-ball to win the pot."},
+ {cat:3,e:"🎱",n:"Bingo Plus — Social Club",c:"g18",meta:"4 players · 1/2/4 cards · pot",st:"🧪 Ready — please test",test:1,b:"▶ Open room · Invite",m:"🏆 <b>Bingo Plus pot:</b> stake Game Points per card (Bronze 10 · Silver 25 · Gold 50 · Diamond 100), choose 1, 2 or 4 cards, winner takes the pot. Create a private room + invite link; 60-second countdown for active users, then CPU fills empty seats. Pi and Non-Pi rooms separate — Game Points only, never money/Pi.",d:"Inside Social Club Hub: 75-ball Bingo Plus, glossy balls, 1/2/4 cards, invite room with 60-second countdown.",h:"How to Play: choose room and 1, 2 or 4 cards. Balls draw every 2 seconds — tap called numbers or use Auto-Mark. Complete one full line, then tap BINGO! Wrong claim locks 5 seconds."}
 ];
 window.__ensureGames=function(){
   if(built.games)return;built.games=true;
@@ -1790,11 +1791,11 @@ window.__ensureGames=function(){
     var inCat=games.map(function(g,i){return {g:g,i:i}}).filter(function(x){return x.g.cat===ci});
     html+='<div class="cathead"><span class="cicon" aria-hidden="true">'+cat.icon+'</span><div><h3>'+cat.name+'</h3><p>'+cat.sub+'</p></div><span class="catcount">'+inCat.length+' games</span></div>';
     if(ci===3){
-      html+='<div class="social-hub"><h3>🏠 SOCIAL CLUB HUB — 4 games in 1</h3><p>One clean teal-table lobby, auto-landscape for big space, nice sounds. Create a private table + 1-tap invite link — <b>real active users enter first-come</b>; a BOT joins only after 10 seconds if no user comes.</p><div class="hub4"><span>🃏 1. Tongits · 3P</span><span>♠️ 2. Poker · 5P</span><span>🀄 3. Mahjong · 4P</span><span>🎱 4. Billiards · 1v1</span></div></div>';
+      html+='<div class="social-hub"><h3>🏠 SOCIAL CLUB HUB — 5 games in 1</h3><p>One clean teal-table lobby, auto-landscape for big space, nice sounds. Create a private table + 1-tap invite link — <b>real active users enter first-come</b>; a BOT joins only after 10 seconds if no user comes (Bingo Plus: 60-second countdown).</p><div class="hub4"><span>🃏 1. Tongits · 3P</span><span>♠️ 2. Poker · 5P</span><span>🀄 3. Mahjong · 4P</span><span>🎱 4. Billiards · 1v1</span><span>🎱 5. Bingo Plus · 1/2/4 cards</span></div></div>';
     }
     html+='<div class="games">'+inCat.map(function(x){
       var g=x.g;
-      return '<article class="game '+g.c+'" data-game="'+x.i+'" tabindex="0" role="button" aria-label="'+g.n+' — '+g.st+'"><span class="gnum">#'+(x.i+1)+' of 17</span><span class="lvl">'+g.meta+'</span><div class="emoji">'+g.e+'</div><h3>'+g.n+'</h3><p>'+g.d+'</p><span class="status'+(g.test?" test":"")+'">'+g.st+'</span><button type="button" class="play" data-game="'+x.i+'">'+g.b+'</button></article>';
+      return '<article class="game '+g.c+'" data-game="'+x.i+'" tabindex="0" role="button" aria-label="'+g.n+' — '+g.st+'"><span class="gnum">#'+(x.i+1)+' of 18</span><span class="lvl">'+g.meta+'</span><div class="emoji">'+g.e+'</div><h3>'+g.n+'</h3><p>'+g.d+'</p><span class="status'+(g.test?" test":"")+'">'+g.st+'</span><button type="button" class="play" data-game="'+x.i+'">'+g.b+'</button></article>';
     }).join("")+'</div>';
   });
   $("#gameGrid").innerHTML=html;
@@ -1818,7 +1819,7 @@ document.addEventListener("click",function(e){
 });
 $("#gameClose").onclick=closeGame;
 $("#gameModal").addEventListener("click",function(e){if(e.target===this)closeGame()});
-var gameLinks=["games/arena-brawl.html", "games/dragon-wings.html", "games/country-legends-moba.html", "games/hero-rescue.html", "games/jump-hero.html", "games/block-craft.html", "games/bubble-epic.html", "games/jam-bus-sandfall.html", "games/math-algebra.html", "games/candy-kingdom.html", "games/snake-arena.html", "games/zombie-dash.html", "games/zombie-survival.html", "games/social-club.html", "games/social-club.html", "games/social-club.html", "games/social-club.html"];
+var gameLinks=["games/arena-brawl.html", "games/dragon-wings.html", "games/country-legends-moba.html", "games/hero-rescue.html", "games/jump-hero.html", "games/block-craft.html", "games/bubble-epic.html", "games/jam-bus-sandfall.html", "games/math-algebra.html", "games/candy-kingdom.html", "games/snake-arena.html", "games/zombie-dash.html", "games/zombie-survival.html", "games/social-club.html", "games/social-club.html", "games/social-club.html", "games/social-club.html", "games/social-club.html?game=bingo"];
 $("#playLevelBtn").onclick=function(){var u=gameLinks[openGameIndex];if(u){location.href=u;}else{toast("Opening the game…");}};
 /* community filter/search */
 function filterUsers(){
@@ -1850,7 +1851,7 @@ function renderBoard(){
     ?"No ranked players yet. Overall Points come from daily check-in (+100 for all users), level clears (+20, 3-star +10, boss +50), daily tasks (+10 to +50), capped verified playtime and qualified invites (+500). No Points for viewing or clicking ads, and no forced 10x ad watching. Dummy, unqualified and test accounts are not counted in prize rankings."
     :curBoard.indexOf("Binary Points")>-1
     ?"No ranked players yet. Binary Points come from UPS-style left/right pairing: +500 volume per qualified invite on its leg, 500 Left + 500 Right = 1 pair = 1,000 Paired Binary Points, capped at 10 pairs per day, Invite bonuses follow the published rules. No Binary Points before an invite qualifies. Dummy, unqualified and test accounts are not counted in prize rankings."
-    :"No ranked "+curBoardMode+" players yet in this game. All 17 games have separate Pi and Non-Pi Top 10 boards. Rankings come only from real registered users and server-validated, server-capped gameplay scores. Dummy, unqualified and test accounts are not counted in prize rankings.";
+    :"No ranked "+curBoardMode+" players yet in this game. All 18 games have separate Pi and Non-Pi Top 10 boards. Rankings come only from real registered users and server-validated, server-capped gameplay scores. Dummy, unqualified and test accounts are not counted in prize rankings.";
   var rows="";for(var i=1;i<=10;i++){rows+="<tr><td><b>"+i+"</b></td><td>—</td><td>—</td><td>—</td></tr>"}
   $("#boardRows").innerHTML=rows;
   $("#milestoneTitle").textContent=curSeason==="6"?"Season 6+ Mega Promo road: 100,000+ → 1,000,000 Active Non-Pi Users":seasonLabels[curSeason]+" milestone: "+seasonGoals[curSeason]+" Active Non-Pi Users";
@@ -1914,7 +1915,7 @@ $("#zoomOut").onclick=function(){userZoomed=true;setZoom(zoom-.12)};
 /* drawer menu */
 var menu=[
  ["🏠","Dashboard","Daily Tasks · check-in · season progress","home"],
- ["🎮","Games","17 GAMES · tap to see all","games"],
+ ["🎮","Games","18 GAMES · tap to see all","games"],
  ["👥","Community","Users, flags, follow, chat","community"],
  ["🌳","Binary Tree","In Community · Left/Right pairing","binary"],
  ["🏆","Leaderboards","Top 10 per game & qualified invites","leaderboard"],
