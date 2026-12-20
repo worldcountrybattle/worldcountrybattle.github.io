@@ -1,0 +1,17 @@
+
+(function(){
+function injectSocial(){
+  const comm=document.getElementById("sec-comm"),prof=document.getElementById("sec-prof");
+  if(!comm||!prof)return;
+  let fol=JSON.parse(localStorage.getItem("wcb_fol")||'["@warrior_ph","@ninja_jp","@knight_us","@dragon_kr"]');
+  const list=["@warrior_ph","@ninja_jp","@knight_us","@dragon_kr","@queen_br","@king_sa"];
+  const box=document.createElement("div");box.id="wcbFolBox";
+  const renderFol=()=>{box.innerHTML=`<h3 style="color:#a855f7;margin:14px 0 8px">🤝 FOLLOW-TO-FOLLOW (${fol.length} Following)</h3>`+list.map(w=>{let isF=fol.includes(w);return`<div class="tCard"><div><b>${w}</b><br><span style="font-size:11px;color:#94a3b8">${isF?'✅ Following':'Active Warrior'}</span></div><button onclick="window._togFol('${w}')" style="background:${isF?'#334155':'#7c3aed'};color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:800;font-size:11px">${isF?'FOLLOWING':'+ FOLLOW'}</button></div>`;}).join("");};
+  window._togFol=w=>{if(fol.includes(w)){fol=fol.filter(x=>x!==w);}else{fol.push(w);let u=JSON.parse(localStorage.getItem("wcb_user")||"{}");u.points=(u.points||0)+50;localStorage.setItem("wcb_user",JSON.stringify(u));}localStorage.setItem("wcb_fol",JSON.stringify(fol));renderFol();};
+  renderFol();comm.appendChild(box);
+  const pExtra=document.createElement("div");
+  pExtra.innerHTML=`<div style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;margin-top:10px;font-size:12px"><b style="color:#fbbf24">💸 SEASON PAYOUT (GCASH / PAYPAL)</b><p style="color:#94a3b8;margin:4px 0 8px">Eligible for Top 10 Ranked Warriors at Season End.</p><input id="payAcc" placeholder="Enter GCash Number or PayPal Email" style="width:100%;padding:9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:8px"><button onclick="localStorage.setItem('wcb_pay',document.getElementById('payAcc').value);alert('Payout Account Saved!')" style="width:100%;padding:10px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-weight:900">💾 SAVE PAYOUT METHOD</button><button onclick="localStorage.removeItem('wcb_user');location.reload()" style="width:100%;padding:10px;margin-top:8px;border:none;border-radius:10px;background:#ef4444;color:#fff;font-weight:900">🚪 LOGOUT</button></div>`;
+  prof.appendChild(pExtra);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",injectSocial);else injectSocial();
+})();

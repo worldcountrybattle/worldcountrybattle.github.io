@@ -1,0 +1,2431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Snake Arena.io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overscroll-behavior:none}
+body{font-family:Nunito,system-ui,sans-serif;background:#0b3d2e;color:#12352a;min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:0;min-height:40px}
+button:active{transform:scale(.97)}
+/* ---------- MENU ---------- */
+#menu{min-height:100dvh;background:radial-gradient(900px 500px at 85% -10%,#b8f1cc 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#a5e3ff 0,transparent 55%),linear-gradient(180deg,#d9fbe7,#a8ecc4 55%,#7fdcab);padding:14px 14px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+.wrap{max-width:880px;margin:0 auto}
+.toprow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.badge{background:#0b3d2e;color:#c9ffe0;font-weight:900;font-size:12.5px;padding:8px 12px;border-radius:999px}
+.badge b{color:#ffd94d}
+.pillbtn{background:#fff;color:#0b3d2e;font-weight:900;border-radius:999px;padding:8px 14px;box-shadow:0 3px 0 rgba(11,61,46,.25);font-size:13.5px}
+h1{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(38px,9vw,64px);line-height:.95;margin:10px 0 2px;color:#0b3d2e;text-align:center}
+h1 .io{color:#ff5d8f}
+.tag{text-align:center;font-weight:800;color:#1d6b4f;margin:0 0 6px;font-size:15px}
+.hero{display:flex;justify-content:center;margin:2px 0 4px}
+.hero svg{width:min(520px,94vw);height:auto;filter:drop-shadow(0 10px 14px rgba(11,61,46,.25))}
+.card{background:rgba(255,255,255,.92);border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 8px 24px rgba(11,61,46,.16)}
+.card h2{font-family:"Baloo 2";margin:0 0 10px;font-size:20px;color:#0b3d2e}
+.coins{font-weight:900;background:#fff3c4;border:2px solid #ffd94d;color:#7a5200;border-radius:999px;padding:7px 12px;font-size:13.5px}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.skin{background:#f2fff7;border:3px solid #d7f3e2;border-radius:18px;padding:10px 6px 8px;text-align:center;font-weight:900;font-size:13px;color:#0b3d2e;min-height:96px}
+.skin.sel{border-color:#ff5d8f;background:#fff0f5}
+.skin .dot{display:block;width:52px;height:52px;border-radius:50%;margin:0 auto 6px;position:relative;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),0 4px 10px rgba(11,61,46,.25)}
+.skin .dot::before,.skin .dot::after{content:"";position:absolute;top:13px;width:11px;height:13px;background:#fff;border-radius:50%}
+.skin .dot::before{left:10px}.skin .dot::after{right:10px}
+.skin .cost{display:block;font-size:11.5px;color:#7a5200;margin-top:2px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:92px;border-radius:16px;background:#e7f8ee;font-weight:900;font-size:15px;color:#1d6b4f;padding:12px 8px;border:3px solid transparent}
+.seg button.sel{background:#0b3d2e;color:#c9ffe0;border-color:#ffd94d}
+.play{width:100%;background:linear-gradient(180deg,#ff7aa5,#ff4d84);color:#fff;font-family:"Baloo 2";font-size:27px;font-weight:800;border-radius:22px;padding:16px;box-shadow:0 7px 0 #c22a5c,0 14px 26px rgba(255,77,132,.35);margin:6px 0 4px}
+.play2{width:100%;background:#0b3d2e;color:#c9ffe0;font-family:"Baloo 2";font-size:19px;font-weight:800;border-radius:18px;padding:13px;box-shadow:0 5px 0 #052418}
+.lvlhead{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lvlhead input{width:116px;padding:10px;border-radius:12px;border:2px solid #bfe9d2;font:inherit;font-weight:900;text-align:center}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:10px}
+.lv{background:#e7f8ee;border-radius:14px;font-weight:900;color:#0b3d2e;padding:10px 2px;font-size:15px;border:3px solid transparent;min-height:52px}
+.lv small{display:block;font-size:9.5px;color:#1d6b4f;font-weight:800}
+.lv.sel{border-color:#ff5d8f;background:#fff0f5}
+.lv.locked{background:#eef1ef;color:#9db3a8}
+.goal{font-weight:800;color:#1d6b4f;font-size:14px;margin-top:10px;background:#f2fff7;border-radius:14px;padding:10px 12px}
+.adslot{border:2px dashed #b9c9bf;background:#f7faf8;border-radius:16px;padding:12px;text-align:center;color:#5c7267;font-weight:800;font-size:13px;margin:12px 0}
+.adslot b{display:inline-block;background:#ffd94d;color:#5c4300;border-radius:6px;padding:2px 8px;margin-right:6px;font-size:12px;letter-spacing:.06em}
+.adslot{position:relative;padding-right:52px}
+.adclose{position:absolute;top:6px;right:6px;width:38px;height:38px;min-height:38px;border-radius:50%;background:#e7f8ee;color:#0b3d2e;font-weight:900;font-size:16px}
+.ver{text-align:center;color:#1d6b4f;font-weight:800;font-size:12px;margin-top:8px}
+/* ---------- WATCH & UNLOCK ---------- */
+.rewards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.rcard{border-radius:20px;padding:14px 10px 12px;text-align:center;color:#fff;box-shadow:0 6px 0 rgba(11,61,46,.28);display:flex;flex-direction:column;gap:4px}
+.rcard .ricon{font-size:46px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.rcard b{font-family:"Baloo 2";font-size:18px;line-height:1.1}
+.rcard span{font-size:12.5px;font-weight:800;opacity:.95;line-height:1.3}
+.rpink{background:linear-gradient(160deg,#ff7aa5,#d6336c)} .rgold{background:linear-gradient(160deg,#ffb340,#e07b00)}
+.rpurple{background:linear-gradient(160deg,#9b6bff,#5b2ee5)} .rblue{background:linear-gradient(160deg,#38b6ff,#1565d8)}
+.rgreen{background:linear-gradient(160deg,#1fd189,#0a7a52)}
+.watchbtn{margin-top:auto;background:#fff;color:#0b3d2e;font-family:"Baloo 2";font-weight:800;font-size:16px;border-radius:14px;padding:11px 6px;box-shadow:0 4px 0 rgba(0,0,0,.3);width:100%}
+.watchbtn:disabled{opacity:.75}
+.pbar{height:12px;background:rgba(0,0,0,.28);border-radius:999px;overflow:hidden;margin:4px 2px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd94d,#fff3b0);border-radius:999px;transition:width .3s}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:420px){.rrow{grid-template-columns:1fr}}
+.rewardhero{font-size:74px;line-height:1.1;filter:drop-shadow(0 8px 12px rgba(11,61,46,.3))}
+.countwrap{background:#0b3d2e;border-radius:18px;padding:16px 12px;color:#c9ffe0;margin:12px 0}
+.countnum{font-family:"Baloo 2";font-size:44px;color:#ffd94d;line-height:1}
+.countbar{height:14px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin-top:10px}
+.countbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fd189,#ffd94d)}
+#toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#0b3d2e;color:#fff;font-weight:900;border-radius:16px;padding:13px 18px;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .3s;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pbar i,#toast{transition:none}}
+/* ---------- GAME ---------- */
+#game{display:none;position:fixed;inset:0;background:#07291e;overflow:hidden;touch-action:none}
+#game.on{display:block}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#0e5c3f}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:6px;align-items:center;pointer-events:none;z-index:5}
+.hud .sp{flex:1}
+.hp{background:rgba(4,36,26,.72);color:#eafff2;font-weight:900;font-size:13px;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.hp b{color:#ffd94d}
+.hbtn{pointer-events:auto;background:rgba(255,255,255,.94);color:#0b3d2e;font-weight:900;border-radius:999px;padding:8px 13px;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.25);min-height:38px}
+#board{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));right:10px;z-index:4;background:rgba(4,36,26,.62);color:#eafff2;border-radius:14px;padding:8px 10px;font-size:11.5px;font-weight:800;min-width:128px;max-width:150px}
+#board h3{margin:0 0 4px;font-size:11px;letter-spacing:.05em;color:#ffd94d}
+#boardRows{display:block}
+#boardRows>div{display:flex;justify-content:space-between;gap:8px;padding:1.5px 0;white-space:nowrap}
+#boardRows>div span:first-child{overflow:hidden;text-overflow:ellipsis}
+#board .me{color:#ffd94d}
+#map{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:10px;z-index:4;width:92px;height:92px;border-radius:50%;background:rgba(4,36,26,.55);border:2px solid rgba(255,255,255,.35)}
+#fx{position:absolute;top:calc(154px + env(safe-area-inset-top,0px));left:10px;z-index:4;display:flex;flex-direction:column;gap:5px}
+.fxchip{background:#ffd94d;color:#5c4300;font-weight:900;font-size:11.5px;border-radius:999px;padding:5px 10px}
+#joy{position:absolute;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);z-index:6;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:20px;color:#0b3d2e;font-weight:900}
+#boost{position:absolute;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#ffb300);color:#5c4300;font-family:"Baloo 2";font-weight:800;font-size:17px;z-index:6;box-shadow:0 6px 0 #b57e00,0 12px 22px rgba(0,0,0,.3);touch-action:none}
+#boost:active,#boost.held{transform:scale(.93);background:radial-gradient(circle at 35% 30%,#fff3b0,#ff8f00)}
+.overlay{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(4,32,23,.62);padding:16px;overflow-y:auto}
+.overlay.on{display:flex}
+.sheet{background:#fff;border-radius:24px;padding:20px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);margin:auto}
+.sheet h2{font-family:"Baloo 2";margin:0 0 6px;font-size:30px;color:#0b3d2e}
+.sheet p{font-weight:700;color:#3d6b58;margin:6px 0;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stats div{background:#f2fff7;border-radius:14px;padding:10px 2px}
+.stats b{display:block;font-size:20px;color:#0b3d2e}
+.stats span{font-size:11px;font-weight:900;color:#1d6b4f}
+.bigbtn{width:100%;background:linear-gradient(180deg,#ff7aa5,#ff4d84);color:#fff;font-family:"Baloo 2";font-size:21px;font-weight:800;border-radius:18px;padding:14px;box-shadow:0 5px 0 #c22a5c;margin-top:8px}
+.altbtn{width:100%;background:#e7f8ee;color:#0b3d2e;font-weight:900;font-size:16px;border-radius:16px;padding:13px;margin-top:8px}
+.bonusbtn{width:100%;background:#fff3c4;color:#7a5200;font-weight:900;font-size:15px;border-radius:16px;padding:13px;margin-top:8px;border:2px dashed #ffb300}
+.how{text-align:left;font-weight:700;color:#2c5545;line-height:1.55;font-size:15px}
+.how li{margin:7px 0}
+@media (max-width:560px){.hud{left:6px;right:6px;gap:4px}.hp{font-size:11px;padding:6px 7px}.hbtn{padding:7px 8px;font-size:12px;min-width:38px}.hideNarrow{display:none}}
+@media (max-height:500px){#map{width:70px;height:70px}#fx{top:132px}#board{font-size:10.5px;min-width:112px}.hp{font-size:11.5px;padding:6px 9px}.hbtn{padding:7px 10px;font-size:12px}#joy{width:104px;height:104px}#boost{width:82px;height:82px}}
+/* ---- stage-size classes (JS sets these from the real stage size, so they
+   also work when the stage is rotated inside a portrait phone) ---- */
+#stage.st-narrow .hideNarrow{display:none}
+#stage.st-narrow .hud{left:6px;right:6px;gap:4px}
+#stage.st-narrow .hp{font-size:11px;padding:6px 7px}
+#stage.st-narrow .hbtn{padding:7px 8px;font-size:12px;min-width:38px}
+#stage.st-short #map{width:68px;height:68px;top:50px;left:8px}
+#stage.st-short #fx{top:124px;left:8px}
+#stage.st-short #board{top:50px;right:8px;font-size:10px;min-width:106px;max-width:128px;padding:6px 8px;border-radius:11px}
+#stage.st-short #board h3{font-size:10px;margin-bottom:2px}
+#stage.st-short #boardRows>div{padding:1px 0;line-height:1.3}
+#stage.st-short #joy{width:98px;height:98px;left:16px;bottom:16px}
+#stage.st-short #boost{width:78px;height:78px;right:16px;bottom:16px;font-size:15px}
+#stage.st-tiny #map{width:56px;height:56px;top:48px}
+#stage.st-tiny #fx{top:108px}
+#stage.st-tiny #joy{width:86px;height:86px;bottom:12px;left:12px}
+#stage.st-tiny #boost{width:68px;height:68px;bottom:12px;right:12px;font-size:13.5px}
+#stage.st-tiny #boardRows>div:nth-child(n+5){display:none}
+/* rotated stage: its right edge is the phone's bottom (nav bar) edge */
+body.rotated #boost{right:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:16px}
+body.rotated #joy{bottom:16px}
+body.rotated #board{right:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.rotated .hud{right:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.rotated .overlay{padding-right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* while any in-game sheet is open, hide gameplay controls behind it */
+#stage:has(.overlay.on) #joy,#stage:has(.overlay.on) #boost,#stage:has(.overlay.on) #board,
+#stage:has(.overlay.on) #map,#stage:has(.overlay.on) #fx,#stage:has(.overlay.on) .hud{visibility:hidden;pointer-events:none}
+/* ---- compact result sheet: everything visible, no scrolling ---- */
+#resultOv{overflow:hidden;padding:10px}
+#resultOv .sheet{max-width:730px;max-height:100%;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+.reshead{display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap}
+#resultOv h2{font-size:26px;margin:0;line-height:1.1}
+#resultOv #resSub{margin:0;font-size:14px}
+#resultOv .stats{margin:0;gap:7px;grid-template-columns:repeat(5,1fr)}
+#resultOv .stats div{padding:7px 2px;border-radius:12px}
+#resultOv .stats b{font-size:19px;line-height:1.15}
+#resultOv .stats span{font-size:10px}
+#resultOv #resAd{margin:0;padding:7px 44px 7px 10px;font-size:11.5px;border-radius:12px}
+#resultOv #resAd .adclose{width:30px;height:30px;min-height:30px;top:50%;transform:translateY(-50%);right:6px;font-size:13px}
+#resultOv .rrow{grid-template-columns:1fr 1fr;margin:0;gap:8px}
+#resultOv .rcard{flex-direction:row;align-items:center;text-align:left;padding:9px 11px;gap:10px;border-radius:16px}
+#resultOv .rcard .ricon{font-size:32px;flex:none}
+#resultOv .rtext{flex:1;min-width:0}
+#resultOv .rcard b{font-size:16.5px;display:block}
+#resultOv .rcard span{font-size:11.5px;display:block}
+#resultOv .watchbtn{width:auto;flex:none;margin:0;padding:11px 13px;font-size:14.5px;border-radius:12px;min-height:44px}
+.resrevive{display:flex;gap:8px}
+.resrevive .bonusbtn{flex:1;margin:0;padding:10px 6px;font-size:13.5px;min-height:42px}
+.resbtns{display:flex;gap:8px}
+.resbtns button{margin:0;flex:1;min-height:48px;padding:10px 6px}
+.resbtns .bigbtn{flex:1.35;font-size:19px}
+.resbtns .altbtn{font-size:15px}
+#stage.st-short .sheet{padding:13px 16px}
+#stage.st-short .sheet h2{font-size:24px}
+#stage.st-short .sheet p{font-size:13.5px;margin:3px 0}
+#stage.st-short .bigbtn{padding:11px;font-size:19px;margin-top:6px}
+#stage.st-short .altbtn{padding:10px;font-size:15px;margin-top:6px}
+#stage.st-short #resultOv{padding:8px}
+#stage.st-short #resultOv .sheet{padding:10px 12px;gap:6px}
+#stage.st-short #resultOv h2{font-size:23px}
+#stage.st-short #resultOv #resSub{font-size:13px}
+#stage.st-short #resultOv .stats div{padding:5px 2px}
+#stage.st-short #resultOv .stats b{font-size:17px}
+#stage.st-short #resultOv #resAd{padding-top:5px;padding-bottom:5px}
+#stage.st-short #resultOv .rcard{padding:7px 10px;gap:8px}
+#stage.st-short #resultOv .rcard .ricon{font-size:26px}
+#stage.st-short #resultOv .rcard b{font-size:15px;white-space:nowrap}
+#stage.st-short #resultOv .rcard span{font-size:11px}
+#stage.st-short #resultOv .watchbtn{padding:9px 11px;font-size:13.5px;min-height:40px;white-space:nowrap}
+#stage.st-short .resrevive .bonusbtn{min-height:38px;padding:8px 4px}
+#stage.st-short .resbtns button{min-height:44px;padding:8px 4px}
+#stage.st-tiny #resultOv{padding:7px}
+#stage.st-tiny #resultOv .sheet{padding:9px 11px;gap:5px}
+#stage.st-tiny #resultOv h2{font-size:21px}
+#stage.st-tiny #resultOv #resSub{font-size:12.5px}
+#stage.st-tiny #resultOv .stats div{padding:5px 2px}
+#stage.st-tiny #resultOv .stats b{font-size:16px}
+#stage.st-tiny #resultOv #resAd{display:none!important}
+#stage.st-tiny #resultOv .rcard{padding:7px 9px;gap:8px}
+#stage.st-tiny #resultOv .rcard .ricon{font-size:26px}
+#stage.st-tiny #resultOv .rcard b{font-size:14.5px}
+#stage.st-tiny #resultOv .watchbtn{padding:9px 10px;font-size:13px;min-height:40px}
+#stage.st-tiny .resrevive .bonusbtn{min-height:38px;padding:8px 4px;font-size:12.5px}
+#stage.st-tiny .resbtns button{min-height:44px;padding:8px 4px}
+#stage.st-tiny .resbtns .bigbtn{font-size:16.5px}
+#stage.st-tiny .sheet p{display:none}
+#stage.st-tiny #resultOv #resSub{display:block}
+#stage.st-narrow #resultOv .rcard{flex-direction:column;text-align:center;gap:3px;padding:9px 7px}
+#stage.st-narrow #resultOv .watchbtn{width:100%}
+#stage.st-narrow #resultOv h2{font-size:23px}
+#stage.st-narrow .resbtns .bigbtn{font-size:16px}
+#stage.st-narrow .resbtns .altbtn{font-size:13.5px}
+/* ---- result fit guarantee: compact content, minmax(0) tracks so nothing
+   forces overflow, JS fitOverlay() scales the sheet down if a short stage
+   still needs it. Safe margins on every side, no scroll, no clipping. ---- */
+#stage .overlay .sheet{max-height:none;transform-origin:center center}
+#resultOv{padding:10px}
+#resultOv .sheet{width:min(720px,100%);max-width:720px;padding:11px 13px;gap:6px}
+#resultOv .reshead{gap:1px 10px}
+#resultOv h2{font-size:24px}
+#resultOv #resSub{font-size:13px;line-height:1.3}
+#resultOv .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#resultOv .stats div{padding:5px 2px;min-width:0}
+#resultOv .stats b{font-size:17px}
+#resultOv .stats span{font-size:9.5px;line-height:1.15;display:block}
+#resultOv #resAd{padding:5px 40px 5px 9px;font-size:11px;line-height:1.3}
+#resultOv .rrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#resultOv .rrow.single{grid-template-columns:minmax(0,1fr)}
+#resultOv .rcard{min-width:0;padding:8px 10px;gap:8px}
+#resultOv .rcard .ricon{font-size:28px}
+#resultOv .rcard b{font-size:15.5px;white-space:normal;line-height:1.15}
+#resultOv .rcard span{font-size:11px;line-height:1.25}
+#resultOv .watchbtn{flex:0 1 auto;min-width:0;white-space:normal;line-height:1.15;padding:9px 11px;font-size:13.5px;min-height:42px}
+#resultOv .resbtns button{min-width:0;white-space:normal;line-height:1.15;min-height:46px;padding:8px 5px}
+#resultOv .resbtns .bigbtn{font-size:18px}
+#resultOv .resbtns .altbtn{font-size:14.5px}
+#stage.st-short #resultOv .sheet,#stage.st-tiny #resultOv .sheet{padding:9px 11px;gap:5px}
+#stage.st-short #resultOv h2,#stage.st-tiny #resultOv h2{font-size:21px}
+#stage.st-short #resultOv #resSub,#stage.st-tiny #resultOv #resSub{font-size:12px}
+#stage.st-tiny #resultOv #resAd{display:block!important;padding-top:4px;padding-bottom:4px}
+#stage.st-narrow #resultOv .rcard{flex-direction:row;text-align:left;gap:8px;padding:8px 10px}
+#stage.st-narrow #resultOv .watchbtn{width:auto}
+#stage.st-narrow #resultOv h2{font-size:21px}
+/* ---- v7 death-result fix: the Ouch/Try Again sheet (Revive + Double +
+   revive row + action buttons) is inherently compact, text can wrap but
+   never clip, and fitOverlay() translate+scales it to the exact centre of
+   the visible stage. No Android text inflation blowing the sheet up. ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#resultOv{padding:12px}
+#resultOv .sheet{width:min(680px,100%);max-width:680px;padding:10px 12px;gap:5px;border-radius:20px}
+#resultOv h2,#stage.st-short #resultOv h2,#stage.st-tiny #resultOv h2,#stage.st-narrow #resultOv h2{font-size:22px}
+#resultOv #resSub,#stage.st-short #resultOv #resSub,#stage.st-tiny #resultOv #resSub{font-size:12.5px;line-height:1.3;overflow-wrap:break-word}
+#resultOv .stats{gap:5px}
+#resultOv .stats div{padding:4px 2px;border-radius:11px}
+#resultOv .stats b{font-size:16px}
+#resultOv .stats span{font-size:9px}
+#resultOv #resAd,#stage.st-tiny #resultOv #resAd{padding:4px 38px 4px 9px;font-size:10.5px;line-height:1.3;border-radius:11px}
+#resultOv #resAd .adclose{width:28px;height:28px;min-height:28px}
+#resultOv .rrow{gap:7px}
+#resultOv .rcard,#stage.st-short #resultOv .rcard,#stage.st-tiny #resultOv .rcard,#stage.st-narrow #resultOv .rcard{flex-direction:row;align-items:center;text-align:left;min-height:0;padding:7px 9px;gap:7px;border-radius:14px}
+#resultOv .rcard .ricon,#stage.st-short #resultOv .rcard .ricon,#stage.st-tiny #resultOv .rcard .ricon{font-size:24px;line-height:1;width:28px;flex:none;text-align:center}
+#resultOv .rtext{flex:1 1 70px;min-width:62px}
+#resultOv .rcard b,#stage.st-short #resultOv .rcard b,#stage.st-tiny #resultOv .rcard b{font-size:14.5px;white-space:normal;overflow-wrap:break-word}
+#resultOv .rcard span,#stage.st-short #resultOv .rcard span{font-size:10.5px;white-space:normal;overflow-wrap:break-word}
+#resultOv .watchbtn,#stage.st-short #resultOv .watchbtn,#stage.st-tiny #resultOv .watchbtn,#stage.st-narrow #resultOv .watchbtn{flex:0 1 142px;width:auto;min-width:0;padding:8px 7px;font-size:12.5px;min-height:40px;white-space:normal}
+#resultOv .resrevive .bonusbtn,#stage.st-short .resrevive .bonusbtn,#stage.st-tiny .resrevive .bonusbtn{min-width:0;min-height:38px;padding:7px 5px;font-size:13px;white-space:normal;line-height:1.15}
+#resultOv .resbtns button,#stage.st-short .resbtns button,#stage.st-tiny .resbtns button{min-height:44px;padding:7px 5px}
+#resultOv .resbtns .bigbtn,#stage.st-tiny .resbtns .bigbtn,#stage.st-narrow .resbtns .bigbtn{font-size:17px}
+#resultOv .resbtns .altbtn,#stage.st-narrow .resbtns .altbtn{font-size:14px}
+/* milestone celebration chip (inside stage, rotates with the game) */
+#mile{position:absolute;top:calc(52px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-14px);z-index:7;background:linear-gradient(180deg,#ffd94d,#ffb300);color:#5c4300;font-family:"Baloo 2";font-weight:800;font-size:16px;line-height:1.2;text-align:center;max-width:92%;border-radius:999px;padding:7px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#mile.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#mile{transition:none}}
+/* ---- level map ---- */
+.mapbtn{width:100%;background:linear-gradient(180deg,#38b6ff,#1565d8);color:#fff;font-family:"Baloo 2";font-size:19px;font-weight:800;border-radius:18px;padding:13px;box-shadow:0 5px 0 #0d4a9e;margin-top:8px}
+#levelCard.flash{outline:4px solid #ffd94d;outline-offset:2px}
+.lvlhere{font-weight:900;color:#0b3d2e;background:#fff3c4;border:2px solid #ffd94d;border-radius:14px;padding:10px 12px;font-size:14.5px;margin:10px 0 0;text-align:center}
+.lvlactions{display:flex;gap:8px;margin-top:8px}
+.lvlactions button{flex:1;border-radius:16px;padding:13px 6px;font-family:"Baloo 2";font-weight:800;font-size:16.5px;min-height:50px}
+#playCurBtn{background:linear-gradient(180deg,#ff7aa5,#ff4d84);color:#fff;box-shadow:0 4px 0 #c22a5c}
+#nextLvBtn{background:#0b3d2e;color:#c9ffe0;box-shadow:0 4px 0 #052418}
+#nextLvBtn.lockednext{background:#eef1ef;color:#5c7267;box-shadow:0 4px 0 #c9d4cd}
+.quicklevels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.qlv{background:#e7f8ee;border:3px solid #bfe9d2;border-radius:16px;padding:10px 2px;font-weight:900;color:#0b3d2e;font-size:17px;min-height:58px}
+.qlv small{display:block;font-size:9.5px;color:#1d6b4f;font-weight:900;letter-spacing:.04em}
+.qlv.sel{border-color:#ff5d8f;background:#fff0f5}
+.qlv.nextlv{border-color:#ffb300;background:#fff8e1}
+.lv.nextlv{border-color:#ffb300;background:#fff8e1}
+.findrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.findrow label{font-weight:900;color:#0b3d2e;font-size:14.5px}
+.findrow input{flex:1;min-width:110px;padding:11px;border-radius:12px;border:2px solid #bfe9d2;font:inherit;font-weight:900;text-align:center}
+.lbrow{display:flex;align-items:center;gap:10px;background:#f2fff7;border-radius:14px;padding:11px 12px;margin:7px 0;font-weight:900;color:#0b3d2e}
+.lbrow .lbicon{font-size:24px;flex:none}
+.lbrow .lbname{flex:1;font-size:14.5px}
+.lbrow .lbname small{display:block;color:#1d6b4f;font-size:11.5px}
+.lbrow .lbval{font-family:"Baloo 2";font-size:21px;color:#0b3d2e;white-space:nowrap}
+#lbCats{display:grid;grid-template-columns:1fr 1fr}
+#lbCats button{min-width:0}
+.lbtop{display:flex;align-items:center;gap:10px;background:#f2fff7;border-radius:12px;padding:8px 12px;margin:5px 0;font-weight:900;color:#0b3d2e;font-size:14px}
+.lbtop .rank{flex:none;width:34px;height:34px;border-radius:50%;background:#0b3d2e;color:#ffd94d;display:flex;align-items:center;justify-content:center;font-family:"Baloo 2";font-size:16px}
+.lbtop.waiting{color:#8aa79a;background:#f7faf8}
+.lbtop.waiting .rank{background:#d7e6dd;color:#5c7267}
+.lbtop .who{flex:1;min-width:0}
+.lbtop .who small{display:block;color:#1d6b4f;font-size:11px}
+.lbtop.waiting .who small{color:#8aa79a}
+.lbtop .lbval{font-family:"Baloo 2";font-size:19px;white-space:nowrap}
+.hofgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:7px 0 3px}
+.hofgrid span{background:rgba(255,255,255,.75);border:1.5px dashed #e3c766;border-radius:10px;padding:6px 9px;font-size:12.5px;color:#7a6520;font-weight:800}
+@media (max-width:420px){.hofgrid{grid-template-columns:1fr}}
+/* external sheets rotate with the game so Revive flow stays landscape */
+body.rotated #rewardOv .sheet,body.rotated #howOv .sheet,body.rotated #lockOv .sheet{
+ transform:rotate(90deg);width:min(370px,94vw);max-height:94vh;overflow-y:auto;padding:14px 16px}
+body.rotated .rewardhero{font-size:42px}
+body.rotated .countwrap{padding:10px;margin:8px 0}
+body.rotated .countnum{font-size:34px}
+body.rotated .how{font-size:13.5px;line-height:1.45}
+/* ---- music library + expanded skins ---- */
+.nowbar{background:#0b3d2e;color:#eafff2;border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nowbar .disc{font-size:38px;line-height:1;flex:none}
+.nowbar .nowtxt{flex:1;min-width:140px}
+.nowbar .nowtxt b{font-family:"Baloo 2";font-size:18px;display:block;line-height:1.15}
+.nowbar .nowtxt span{font-size:12.5px;font-weight:800;color:#9fe8c3}
+.mctl{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.mctl button{background:#fff;color:#0b3d2e;font-weight:900;border-radius:999px;min-width:46px;min-height:46px;padding:8px 12px;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.mctl button.main{background:#ffd94d;font-size:19px;min-width:56px;min-height:52px}
+.volrow{display:flex;gap:9px;align-items:center;margin-top:10px;font-weight:900;color:#0b3d2e;font-size:13.5px;flex-wrap:wrap}
+.volrow input[type=range]{flex:1;min-width:110px;height:34px;accent-color:#ff4d84}
+.volrow button{background:#e7f8ee;color:#0b3d2e;font-weight:900;border-radius:999px;padding:8px 13px;min-height:40px}
+.searchrow{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:160px;padding:12px 14px;border-radius:14px;border:2px solid #bfe9d2;font:inherit;font-weight:800}
+.moods{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.moods button{border-radius:999px;background:#e7f8ee;color:#1d6b4f;font-weight:900;padding:9px 14px;font-size:13.5px;border:3px solid transparent;min-height:42px}
+.moods button.sel{background:#0b3d2e;color:#c9ffe0;border-color:#ffd94d}
+.track{display:flex;gap:10px;align-items:center;background:#f2fff7;border:2px solid #d7f3e2;border-radius:16px;padding:10px;margin-top:9px;flex-wrap:wrap}
+.track.playing{border-color:#ff5d8f;background:#fff0f5}
+.track.selected{border-color:#ffb300;background:#fff8e1}
+.track .tico{font-size:30px;flex:none;width:44px;text-align:center}
+.track .ttxt{flex:1;min-width:150px}
+.track .ttxt b{font-family:"Baloo 2";font-size:16.5px;color:#0b3d2e;display:block;line-height:1.15}
+.track .ttxt span{font-size:12.5px;font-weight:800;color:#1d6b4f;display:block;line-height:1.35}
+.track .tbtns{display:flex;gap:6px;flex-wrap:wrap}
+.track .tbtns button{border-radius:12px;font-weight:900;padding:10px 11px;font-size:13px;min-height:44px;background:#0b3d2e;color:#c9ffe0}
+.track .tbtns button.watch{background:linear-gradient(180deg,#ff7aa5,#ff4d84);color:#fff}
+.track .tbtns button.buy{background:#fff3c4;color:#7a5200;border:2px solid #ffd94d}
+.track .tbtns button.prev{background:#e7f8ee;color:#0b3d2e}
+.skinpreview{background:linear-gradient(160deg,#eafff2,#d7f3ff);border:2px solid #bfe9d2;border-radius:18px;padding:10px 12px 12px;margin-bottom:11px;text-align:center}
+.skinpreview svg{width:min(460px,100%);height:auto;display:block;margin:0 auto}
+.skinpreview .pvname{font-family:"Baloo 2";font-size:22px;color:#0b3d2e;line-height:1.1}
+.rarity{display:inline-block;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:900;letter-spacing:.04em;color:#fff;vertical-align:2px;margin-left:6px}
+.r-Common{background:#5c9a7d}.r-Rare{background:#1565d8}.r-Epic{background:#7b2ff7}.r-Legendary{background:linear-gradient(90deg,#e07b00,#d6336c)}
+.skinpreview .pvsub{font-weight:800;color:#1d6b4f;font-size:13px;margin:3px 0 9px}
+.pvbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pvbtns button{flex:1;min-width:128px;border-radius:15px;padding:12px 8px;font-family:"Baloo 2";font-weight:800;font-size:15.5px;min-height:50px}
+#equipBtn{background:linear-gradient(180deg,#ff7aa5,#ff4d84);color:#fff;box-shadow:0 4px 0 #c22a5c}
+#equipBtn:disabled{background:#1fd189;box-shadow:0 4px 0 #0a7a52;opacity:1}
+#buySkinBtn{background:#fff3c4;color:#7a5200;border:2px solid #ffd94d}
+#watchSkinBtn{background:#0b3d2e;color:#c9ffe0}
+.skin{position:relative}
+.skin .acc{position:absolute;top:4px;right:7px;font-size:17px}
+.skin .rar{display:block;font-size:10.5px;font-weight:900;letter-spacing:.03em;margin-top:2px}
+.skin .eq{display:block;font-size:10.5px;color:#d6336c;font-weight:900;margin-top:2px}
+.pausemusic{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;background:#f2fff7;border-radius:15px;padding:9px;margin:8px 0;font-weight:900;color:#0b3d2e;font-size:13.5px}
+.pausemusic button{background:#0b3d2e;color:#c9ffe0;border-radius:999px;min-width:44px;min-height:44px;padding:7px 12px;font-size:15px;font-weight:900}
+/* ---- FM Radio ---- */
+.audiotabs{display:flex;gap:8px;margin:0 0 11px}
+.audiotabs button{flex:1;border-radius:16px;background:#e7f8ee;font-family:"Baloo 2";font-weight:800;font-size:17px;color:#1d6b4f;padding:13px 6px;border:3px solid transparent;min-height:54px}
+.audiotabs button.sel{background:#0b3d2e;color:#c9ffe0;border-color:#ffd94d}
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d6d;margin-right:5px;animation:livepulse 1.4s infinite}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.livedot{animation:none}}
+.fmnote{font-weight:800;color:#1d6b4f;font-size:13px;margin:11px 0 0;line-height:1.45}
+.fmfavbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:2px solid #ffd94d;border-radius:15px;padding:9px 11px;margin-top:10px;font-weight:900;color:#7a5200;font-size:13.5px}
+.fmfavbar button{margin-left:auto;background:linear-gradient(180deg,#ff7aa5,#ff4d84);color:#fff;font-weight:900;border-radius:12px;padding:10px 12px;font-size:13px;min-height:44px}
+.fmunavail{display:none;background:#fff0f0;border:2px solid #ffb3c9;border-radius:15px;padding:11px 12px;margin-top:10px;font-weight:800;color:#8f1d3f;font-size:13.5px;line-height:1.45}
+.fmunavail.on{display:block}
+.fmunavail button{display:block;width:100%;margin-top:8px;background:#0b3d2e;color:#c9ffe0;font-weight:900;border-radius:12px;padding:11px;font-size:14px;min-height:46px}
+.track .tbtns button.fav{background:#fff0f5;color:#d6336c;border:2px solid #ffb3c9;min-width:48px}
+.track .tbtns button.fav.on{background:#ff4d84;color:#fff;border-color:#ff4d84}
+.track .dead{color:#c22a5c}
+@media (max-width:420px){.audiotabs button{font-size:15px}.track .tbtns{width:100%}.track .tbtns button{flex:1}}
+/* ---- Snake Upgrades ---- */
+#upgradeCard.flash{outline:4px solid #1fd189;outline-offset:2px}
+.upggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.upg{background:#f2fff7;border:3px solid #d7f3e2;border-radius:20px;padding:13px}
+.upg.owned{border-color:#1fd189;background:#eafff2}
+.upg.maxed{border-color:#ffb300;background:#fff8e1}
+.upghead{display:flex;gap:10px;align-items:center}
+.upghead .uicon{font-size:40px;line-height:1;flex:none;filter:drop-shadow(0 4px 6px rgba(11,61,46,.3))}
+.upghead b{font-family:"Baloo 2";font-size:19px;color:#0b3d2e;display:block;line-height:1.1}
+.upghead .ulv{font-weight:900;color:#1d6b4f;font-size:12.5px}
+.pips{letter-spacing:3px;font-size:15px;color:#bfe9d2}
+.pips .on{color:#ffb300}
+.upg .ueffect{font-weight:800;color:#2c5545;font-size:13.5px;line-height:1.4;margin:8px 0 2px;min-height:38px}
+.upg .unext{font-weight:800;color:#7a5200;font-size:12.5px;line-height:1.35;margin:0 0 4px}
+.upg .ustate{font-weight:900;font-size:12.5px;color:#0a7a52;margin:4px 0 8px}
+.upg .ustate.off{color:#8aa79a}
+.upgbtns{display:flex;gap:7px;flex-wrap:wrap}
+.upgbtns button{flex:1;min-width:104px;border-radius:13px;padding:11px 6px;font-weight:900;font-size:13.5px;min-height:46px;line-height:1.2}
+.upgbuy{background:#fff3c4;color:#7a5200;border:2px solid #ffd94d}
+.upgbuy.cant{opacity:.55}
+.upgwatch{background:#0b3d2e;color:#c9ffe0}
+.upgequip{background:#1fd189;color:#fff;box-shadow:0 3px 0 #0a7a52}
+.upgequip.off{background:#e7f8ee;color:#1d6b4f;box-shadow:none;border:2px solid #bfe9d2}
+#upgSummary{font-weight:900;color:#0b3d2e;background:#fff8e1;border:2px solid #ffd94d;border-radius:14px;padding:10px 12px;font-size:13.5px;margin:11px 0 0;line-height:1.45}
+#resultOv #resUpgBtn{margin:0;min-height:42px;padding:9px 6px;font-size:14px}
+/* ---- Read About: Prizes & Seasons ---- */
+.aboutbtn{width:100%;text-align:left;background:linear-gradient(180deg,#ffe98a,#ffd94d);color:#5c4300;border:2px solid #e0a100;border-radius:18px;padding:12px 16px;margin:8px 0 4px;box-shadow:0 5px 0 #b57e00}
+.aboutbtn-title{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:19px;line-height:1.2}
+.aboutbtn-sub{display:block;font-weight:800;font-size:13px;line-height:1.35;margin-top:2px}
+.lbaboutbtn{width:100%;background:linear-gradient(180deg,#ffe98a,#ffd94d);color:#5c4300;border:2px solid #e0a100;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:16.5px;border-radius:16px;padding:12px 10px;box-shadow:0 4px 0 #b57e00;margin:0 0 10px}
+#aboutOv{padding:12px}
+#aboutOv .sheet{max-width:560px;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0;text-align:left}
+.abouthead{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:2px solid #e7f8ee}
+.abouthead h2{flex:1;margin:0;font-size:24px;line-height:1.15}
+#aboutCloseTop{flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;background:#e7f8ee;color:#0b3d2e;font-weight:900;font-size:18px}
+.aboutbody{padding:4px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.aboutbody h3{font-family:"Baloo 2",Nunito,sans-serif;color:#0b3d2e;margin:16px 0 6px;font-size:18px}
+.aboutbody p{font-weight:700;color:#2c5545;line-height:1.5;font-size:14.5px;margin:6px 0}
+.seasonrows{display:grid;gap:6px;margin-top:8px}
+.srow{display:flex;justify-content:space-between;gap:10px;background:#f2fff7;border:2px solid #d7f3e2;border-radius:12px;padding:9px 12px;font-weight:900;color:#0b3d2e;font-size:14.5px}
+.srow span{color:#1d6b4f;text-align:right}
+.catchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.catchips span{background:#fff8e1;border:2px solid #ffd94d;border-radius:12px;padding:10px 6px;font-weight:900;color:#7a5200;text-align:center;font-size:13.5px;line-height:1.3}
+#aboutOv .how{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+
+<!-- ============ MENU ============ -->
+<main id="menu"><div class="wrap">
+  <div class="toprow">
+    <span class="badge">🌍 World Country Battle · <b>Pi + Non-Pi</b> · Same Game</span>
+    <span style="display:flex;gap:8px">
+      <button class="pillbtn" id="langBtn">🌐 English</button>
+      <button class="pillbtn" id="soundBtn">🔊 SFX</button>
+      <button class="pillbtn" id="howBtn">❓ <span data-i="how">How to Play</span></button>
+    </span>
+  </div>
+  <h1>Snake Arena<span class="io">.io</span></h1>
+  <p class="tag" data-i="tag">Eat, grow huge, trap the CPU snakes — don't crash!</p>
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 520 150">
+      <path d="M30 118 C120 30 200 140 290 70 C360 16 430 60 478 44" fill="none" stroke="#17b978" stroke-width="46" stroke-linecap="round"/>
+      <path d="M30 118 C120 30 200 140 290 70 C360 16 430 60 478 44" fill="none" stroke="#0e8f5c" stroke-width="46" stroke-linecap="round" stroke-dasharray="10 34" opacity=".55"/>
+      <circle cx="478" cy="44" r="34" fill="#1fd189"/>
+      <circle cx="466" cy="32" r="10" fill="#fff"/><circle cx="492" cy="30" r="10" fill="#fff"/>
+      <circle cx="469" cy="34" r="5" fill="#12352a"/><circle cx="495" cy="32" r="5" fill="#12352a"/>
+      <path d="M508 52 q18 4 24 -4 M532 48 l8 -8 M532 48 l10 2" stroke="#ff4d84" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="452" cy="52" r="7" fill="#ffb3c9"/><circle cx="150" cy="52" r="9" fill="#ffd94d"/><circle cx="330" cy="112" r="8" fill="#ff7aa5"/><circle cx="230" cy="34" r="7" fill="#54c8ff"/>
+    </svg>
+  </div>
+
+  <button class="aboutbtn" id="aboutBtn">
+    <span class="aboutbtn-title">📖 <span data-i="readAbout">Read About — Prizes &amp; Seasons</span></span>
+    <span class="aboutbtn-sub" data-i="readAboutSub">Season prizes are granted after each active-user milestone is reached. Tap to read how prizes work before you play.</span>
+  </button>
+
+  <button class="play" id="playBtn">▶ <span data-i="play">PLAY</span> · <span id="playLv">Level 1</span></button>
+  <button class="play2" id="quickBtn">⚡ <span data-i="quick">Quick Arena (free play)</span></button>
+  <button class="mapbtn" id="mapBtn">🗺️ Level Map · Levels 1–5 Open</button>
+  <button class="mapbtn" id="upgBtn" style="background:linear-gradient(180deg,#1fd189,#0a7a52);box-shadow:0 5px 0 #065c3c">⬆️ Snake Upgrades · Shield · Speed · Magnet · Revive</button>
+
+  <div class="card" id="musicCard">
+    <h2>🎧 Music &amp; FM Radio — Headset Ready</h2>
+    <div class="audiotabs" role="tablist" aria-label="Music or FM Radio">
+      <button id="tabFm" class="sel" role="tab" aria-selected="true">📻 FM Radio</button>
+      <button id="tabMusic" role="tab" aria-selected="false">🎵 Music Library</button>
+    </div>
+
+    <div id="fmPane">
+      <p style="font-family:'Baloo 2';font-weight:800;font-size:18px;color:#0b3d2e;text-align:center;margin:0 0 10px">🎧 <span data-i="fmTagline">While playing, listen to your favorite songs on the radio!</span></p>
+      <div class="nowbar">
+        <div class="disc" id="fmDisc">📻</div>
+        <div class="nowtxt"><b id="fmNowTitle">90.7 Love Radio Manila</b><span id="fmNowSub">Tap ▶ Play — live FM keeps playing in the menu and in the game 🎧</span></div>
+        <div class="mctl">
+          <button id="fmPrevBtn" aria-label="Previous station">⏮</button>
+          <button id="fmPlayBtn" class="main" aria-label="Play or pause FM radio">▶</button>
+          <button id="fmNextBtn" aria-label="Next station">⏭</button>
+        </div>
+      </div>
+      <div class="volrow">
+        <span>🔈 FM Volume</span>
+        <input type="range" id="fmVolRange" min="0" max="100" value="85" aria-label="FM radio volume">
+        <button id="fmMuteBtn">🔊 FM On</button>
+      </div>
+      <div class="searchrow">
+        <input type="search" id="fmSearch" placeholder="🔎 Search station, frequency, country or genre… (try: Love, 96.3, Oman, rock)" aria-label="Search FM station, frequency, country or genre">
+      </div>
+      <div class="moods" id="fmChips">
+        <button data-fm="ph" class="sel">🇵🇭 Philippines</button>
+        <button data-fm="all">📻 All Stations</button>
+        <button data-fm="fav">⭐ Favorites</button>
+        <button data-fm="oman">🇴🇲 Oman</button>
+        <button data-fm="gulf">🌍 Gulf / OFW</button>
+        <button data-fm="love">💖 Love Songs</button>
+        <button data-fm="opm">🎤 OPM / Pop</button>
+        <button data-fm="rock">🎸 Rock</button>
+        <button data-fm="chill">🌊 Chill</button>
+        <button data-fm="dance">💃 Dance</button>
+        <button data-fm="news">📰 News</button>
+        <button data-fm="world">🌐 USA / UK / World</button>
+      </div>
+      <div class="fmfavbar"><span id="fmFavState">⭐ Favorites 0 / 3 free slots</span><button id="fmSlotsBtn">▶ Watch &amp; Unlock +3 Favorite Slots</button></div>
+      <div class="fmunavail" id="fmUnavail" role="alert"></div>
+      <div id="fmList"></div>
+      <p class="fmnote">📻 Real live FM streams from the stations — Philippines, Oman, Gulf/OFW and world stations. Search by <b>station name, frequency, country or genre</b> (song-title search is not available). FM plays with a headset in the menu and while you play; starting FM stops the original tracks, and starting a track stops FM. No download or recording of radio — the station's own ads and announcements are theirs. A station can be unavailable or region-blocked on some networks: if one will not play, try another station or the original tracks in the Music Library.</p>
+    </div>
+
+    <div id="musicPane" style="display:none">
+    <div class="nowbar">
+      <div class="disc" id="nowDisc">🎵</div>
+      <div class="nowtxt"><b id="nowTitle">Sunny Slither</b><span id="nowSub">Tap ▶ Play — music loops in the menu and in the game</span></div>
+      <div class="mctl">
+        <button id="prevTrackBtn" aria-label="Previous track">⏮</button>
+        <button id="playMusicBtn" class="main" aria-label="Play or pause music">▶</button>
+        <button id="nextTrackBtn" aria-label="Next track">⏭</button>
+      </div>
+    </div>
+    <div class="volrow">
+      <span>🔈 Volume</span>
+      <input type="range" id="volRange" min="0" max="100" value="55" aria-label="Music volume">
+      <button id="muteMusicBtn">🔊 Music On</button>
+    </div>
+    <div class="searchrow">
+      <input type="search" id="musicSearch" placeholder="🔎 Search music by title or mood…" aria-label="Search music by title or mood">
+    </div>
+    <div class="moods" id="moodChips">
+      <button data-mood="all" class="sel">🎵 All</button>
+      <button data-mood="Happy">😊 Happy</button>
+      <button data-mood="Love">💖 Love</button>
+      <button data-mood="Chill">🌊 Chill</button>
+      <button data-mood="Energy">⚡ Energy</button>
+      <button data-mood="Victory">🏆 Victory</button>
+    </div>
+    <div id="trackList"></div>
+    <p style="font-weight:800;color:#1d6b4f;font-size:13px;margin:11px 0 0">🎼 All tracks are original Snake Arena music made for this game — warm piano, guitar, chords and soft drums, no copyrighted songs. Locked tracks: Watch &amp; Unlock or pay Test Coins. Unlocked tracks show <b>Downloaded ✓</b> and stay available offline in this prototype (real download &amp; storage at live integration).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📺 Watch &amp; Unlock — Big Rewards!</h2>
+    <div class="rewards">
+      <div class="rcard rpink"><div class="ricon">💖</div><b>+1 REVIVE</b><span id="reviveState">Bank a revive for your next crash</span><button class="watchbtn" data-reward="reviveBank">▶ Watch &amp; Unlock</button></div>
+      <div class="rcard rgold"><div class="ricon">🪙🪙</div><b>DOUBLE Coins</b><span id="doubleState">Next match pays 2× Test Coins</span><button class="watchbtn" data-reward="doubleNext">▶ Watch &amp; Unlock</button></div>
+      <div class="rcard rpurple"><div class="ricon">🌈🐍</div><b>Rare Rainbow Skin</b><span id="rareState">Progress 0 / 3 watches</span><div class="pbar"><i id="rareBar" style="width:0%"></i></div><button class="watchbtn" data-reward="rare">▶ Watch &amp; Unlock</button></div>
+      <div class="rcard rblue"><div class="ricon">🔒⭐</div><b>Bonus Level</b><span id="bonusLvState">Secret arena · goal: length 60</span><button class="watchbtn" id="bonusLvBtn" data-reward="bonusLevel">▶ Watch &amp; Unlock</button></div>
+      <div class="rcard rgreen"><div class="ricon">🎁</div><b>Daily Featured Chest</b><span id="chestState">Progress 1 / 10 · prize +500 Test Coins</span><div class="pbar"><i id="chestBar" style="width:10%"></i></div><button class="watchbtn" data-reward="chest">▶ Watch &amp; Unlock</button></div>
+    </div>
+    <p style="font-weight:800;color:#1d6b4f;font-size:13px;margin:10px 0 0">Finish the countdown to claim your reward. Close early = no reward. Every finished Watch &amp; Unlock also fills your Daily Featured Chest. Rewards are Game Coins, skins, revives and levels — never withdrawable points.</p>
+  </div>
+
+  <div class="card" id="upgradeCard">
+    <h2>⬆️ Snake Upgrades — Die Less, Grow More!</h2>
+    <p style="font-weight:800;color:#1d6b4f;font-size:13.5px;margin:0;line-height:1.45">Permanent upgrades for your snake, <b>Lv 0–5</b> each. Pay with <b>Test Coins earned by playing</b>, or fill <b>Watch &amp; Unlock</b> progress — no cash, no pay-to-win. Owned upgrades show <b>✅ Equipped</b> and work in every match (tap to unequip/equip). You will see them in game: shield ring &amp; charges, magnet circle pulling food, speed/boost/growth chips.</p>
+    <div class="upggrid" id="upgGrid"></div>
+    <p id="upgSummary"></p>
+  </div>
+
+  <div class="card">
+    <div class="lvlhead"><h2>🐍 Snake Skins — <span data-i="skin">Choose your snake skin</span></h2><span class="coins">🪙 <span id="coinBal">500</span> Test Coins</span></div>
+    <div class="skinpreview">
+      <div id="skinPreviewSvg" aria-hidden="true"></div>
+      <div class="pvname"><span id="pvName">Emerald</span><span class="rarity r-Common" id="pvRarity">COMMON</span></div>
+      <div class="pvsub" id="pvSub"></div>
+      <div class="pvbtns">
+        <button id="equipBtn">✅ Equipped</button>
+        <button id="buySkinBtn" style="display:none">🪙 Buy</button>
+        <button id="watchSkinBtn" style="display:none">▶ Watch &amp; Unlock</button>
+      </div>
+    </div>
+    <div class="skins" id="skins"></div>
+    <p style="font-weight:700;color:#5c7267;font-size:13px;margin:10px 0 0" data-i="skinNote">Tap any skin to preview it big. Locked skins: pay Test Coins earned in game, or Watch &amp; Unlock (Rare 1 watch · Epic 2 · Legendary 3). Your equipped skin shows on your snake in the game.</p>
+  </div>
+
+  <div class="card">
+    <h2 data-i="diff">Difficulty</h2>
+    <div class="seg" id="diffSeg">
+      <button data-d="easy" class="sel">😊 <span data-i="easy">Easy</span></button>
+      <button data-d="normal">🔥 <span data-i="normal">Normal</span></button>
+      <button data-d="hard">💀 <span data-i="hard">Hard</span></button>
+    </div>
+  </div>
+
+  <div class="card" id="levelCard">
+    <div class="lvlhead">
+      <h2 style="margin:0">🗺️ <span data-i="levels">Level Map</span> · 3,000</h2>
+    </div>
+    <div class="lvlhere" id="lvlHere">⭐ You are on Level 1</div>
+    <div class="lvlactions">
+      <button id="playCurBtn">▶ Play Level 1</button>
+      <button id="nextLvBtn">▶ Next: Level 2</button>
+    </div>
+    <div class="quicklevels" id="quickLevels" aria-label="Levels 1 to 5"></div>
+    <div class="findrow">
+      <label for="jumpIn">🔎 Find a level:</label>
+      <input id="jumpIn" type="number" min="1" max="3000" placeholder="Type 1–3000" aria-label="Find a level">
+      <button class="pillbtn" id="jumpBtn" data-i="go">Go</button>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="pillbtn" id="prevPg" style="flex:1">◀ <span data-i="prev">Previous</span></button>
+      <button class="pillbtn" id="nextPg" style="flex:1"><span data-i="next">Next</span> ▶</button>
+    </div>
+    <div class="goal" id="goalBox"></div>
+    <div class="goal" style="background:#fff8e1;border:2px solid #ffd94d">
+      🏆 <b>Hall of Fame — First Pass milestones:</b> the <b>first 10 players</b> to pass
+      <b>Level 1000</b> are recorded here, ranked 1–10 with username, country flag,
+      date &amp; time, and a First Pass badge. Same first-10 lists for
+      <b>Level 2000</b> and <b>Level 3000</b>.
+      <br>🥇 <b>Level 1000 First 10</b> (username · country · date/time · badge):
+      <span class="hofgrid" id="hof1000"></span>
+      <br>🥇 <b>Level 2000 First 10</b> (username · country · date/time · badge):
+      <span class="hofgrid" id="hof2000"></span>
+      <br>👑 <b>Level 3000 First 10 / Champion finishers</b> (username · country · date/time · badge):
+      <span class="hofgrid" id="hof3000"></span>
+      <br><span style="font-size:12.5px">Recorded by the live server with timestamp, anti-cheat and KYC verification at integration — no fake names.</span>
+    </div>
+  </div>
+
+  <div class="card" id="lbCard">
+    <h2>🏆 Snake Leaderboards</h2>
+    <button class="lbaboutbtn" id="lbAboutBtn">📖 <span data-i="readAbout">Read About — Prizes &amp; Seasons</span></button>
+    <div class="seg" id="lbTabs">
+      <button data-lb="daily" class="sel">📅 Daily</button>
+      <button data-lb="weekly">🗓️ Weekly</button>
+      <button data-lb="season">🏆 Season</button>
+    </div>
+    <div class="seg" id="lbSeasons" style="margin-top:8px;display:none">
+      <button data-season="1" class="sel">S1 · 1,000</button>
+      <button data-season="2">S2 · 3,000</button>
+      <button data-season="3">S3 · 5,000</button>
+      <button data-season="4">S4 · 7,000</button>
+      <button data-season="5">S5 · 10,000</button>
+    </div>
+    <div class="seg" id="lbCats" style="margin-top:8px">
+      <button data-cat="food" class="sel">🍬 Most Food</button>
+      <button data-cat="score">⭐ Highest Points</button>
+      <button data-cat="length">🐍 Longest Snake</button>
+      <button data-cat="kills">💥 Most Kills</button>
+    </div>
+    <div id="lbRows" style="margin-top:10px"></div>
+    <p style="font-weight:700;color:#5c7267;font-size:13px;margin:10px 0 0">
+      Prototype Top 10: ranks show <b>your best this session</b> plus honest waiting slots — no fake player names.
+      Real Daily / Weekly / Seasons 1–5 Top 10 rankings of verified players come from the live
+      server at integration (season milestones: 1,000 / 3,000 / 5,000 / 7,000 / 10,000 active users;
+      server snapshot at each season end). Season prize eligibility is decided by the server with
+      KYC + anti-cheat checks, paid only from a funded prize pool. The First-10 Hall of Fame above is permanent and separate from seasons.
+      CPU snakes are labeled CPU and are <b>not</b> counted in player leaderboards.</p>
+  </div>
+
+  <div class="adslot" id="menuAd"><b>Sponsored</b><span data-i="adMenu">Featured Ads — never during gameplay.</span><button class="adclose" aria-label="Close ad" onclick="document.getElementById('menuAd').style.display='none'">✕</button></div>
+  <p class="ver">Snake Arena.io v10 · ⬆️ Snake Upgrades (Shield/Speed/Magnet/Boost/Growth/Revive Lv0–5) · 🍬 Long feeding goals (75→390 food) + far gate search · 📻 FM Radio (Love Radio · 96.3 Easy Rock · MOR · DZMM · Oman · World) · Warmer original music · 📖 Read About Prizes &amp; Seasons · 🎧 Music Library + 12 Skins · Compact result fit · Smaller golden gate · AD slots are preview placeholders · Gradual difficulty Levels 1–3,000 · Level Map · Watch & Unlock rewards · CPU opponents are labeled CPU — real user-vs-user at live integration · Test Coins are not real money</p>
+</div></main>
+
+<!-- ============ GAME ============ -->
+<section id="game" aria-label="Snake Arena game">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div class="hud">
+      <span class="hp" id="hudLv">Level 1</span>
+      <span class="hp">🐍 <b id="hudLen">20</b></span>
+      <span class="hp" id="hudFoodWrap">🍬 Food <b id="hudFood">0/75</b></span>
+      <span class="hp hideNarrow">⭐ <b id="hudScore">0</b></span>
+      <span class="hp hideNarrow">💥 <b id="hudKills">0</b></span>
+      <span class="sp"></span>
+      <button class="hbtn" id="musicHudBtn" aria-label="Play or pause music">🎵</button>
+      <button class="hbtn" id="landBtn">⤢ Exit</button>
+      <button class="hbtn" id="pauseBtn">❚❚ Pause</button>
+      <button class="hbtn" id="backBtn">⌂ Menu</button>
+    </div>
+    <canvas id="map" width="184" height="184"></canvas>
+    <div id="fx"></div>
+    <div id="board"><h3>🏆 TOP SNAKES</h3><div id="boardRows"></div></div>
+    <div id="mile" role="status"></div>
+    <div id="joy"><div id="knob">✥</div></div>
+    <button id="boost">BOOST<br>⚡</button>
+
+    <div class="overlay" id="pauseOv"><div class="sheet">
+      <h2>❚❚ Paused</h2><p data-i="pauseNote">Your snake is waiting. Nothing resets.</p>
+      <div class="pausemusic"><span id="pauseTrack">🎧 Sunny Slither</span>
+        <button id="pausePrevBtn" aria-label="Previous track">⏮</button>
+        <button id="pausePlayBtn" aria-label="Play or pause music">▶</button>
+        <button id="pauseNextBtn" aria-label="Next track">⏭</button>
+      </div>
+      <button class="bigbtn" id="resumeBtn">▶ Resume</button>
+      <button class="altbtn" id="restartBtn">↻ Restart level</button>
+      <button class="altbtn" id="howBtn2">❓ How to Play</button>
+      <button class="altbtn" id="pauseLevelsBtn">🗺️ Level Map</button>
+      <button class="altbtn" id="quitBtn">⌂ Back to Menu</button>
+    </div></div>
+
+    <div class="overlay" id="resultOv"><div class="sheet">
+      <div class="reshead"><h2 id="resTitle">🎉 Level Complete!</h2><p id="resSub"></p></div>
+      <div class="stats">
+        <div><b id="rLen">0</b><span>LENGTH</span></div>
+        <div><b id="rScore">0</b><span>POINTS</span></div>
+        <div><b id="rFood">0</b><span>FOOD EATEN</span></div>
+        <div><b id="rKills">0</b><span>KILLS</span></div>
+        <div><b id="rCoins">0</b><span>TEST COINS</span></div>
+      </div>
+      <div class="adslot" id="resAd"><b>Sponsored</b>Featured Ads — between matches only.<button class="adclose" aria-label="Close ad" onclick="document.getElementById('resAd').style.display='none'">✕</button></div>
+      <div class="rrow" id="resRewards">
+        <div class="rcard rpink" id="resReviveCard"><div class="ricon">💖</div><div class="rtext"><b>+1 REVIVE</b><span>Keep kills &amp; progress</span></div><button class="watchbtn" data-reward="reviveNow">▶ Watch &amp; Unlock</button></div>
+        <div class="rcard rgold"><div class="ricon">🪙</div><div class="rtext"><b>DOUBLE Coins</b><span id="resDoubleState">Double this match's Test Coins</span></div><button class="watchbtn" id="resDoubleBtn" data-reward="doubleResult">▶ Watch &amp; Unlock</button></div>
+      </div>
+      <div class="resrevive" id="reviveRow">
+        <button class="bonusbtn" id="reviveCoinsBtn" style="display:none">💖 Revive · 100 Test Coins</button>
+        <button class="bonusbtn" id="bankReviveBtn" style="display:none">💖 Use banked Revive</button>
+      </div>
+      <button class="bonusbtn" id="resUpgBtn">⬆️ Snake Upgrades — Shield · Speed · Magnet · Revive</button>
+      <div class="resbtns">
+        <button class="bigbtn" id="nextBtn">▶ Next Level</button>
+        <button class="altbtn" id="retryBtn">↻ Play Again</button>
+        <button class="altbtn" id="resLevelsBtn">🗺️ Levels</button>
+        <button class="altbtn" id="resMenuBtn">⌂ Menu</button>
+      </div>
+    </div></div>
+
+    <div class="overlay" id="adOv"><div class="sheet">
+      <h2>📺 Ad Break</h2>
+      <div class="adslot"><b>Sponsored</b>Featured Ads — frequency-capped, between matches only.</div>
+      <p>No points are given for ad views or clicks.</p>
+      <button class="bigbtn" id="adCloseBtn">Continue ▶</button>
+    </div></div>
+
+    <div class="overlay" id="watchOv"><div class="sheet">
+      <h2>🐍 One moment…</h2><p>The arena stopped drawing. Tap Retry — your snake, score and level stay as they are.</p>
+      <button class="bigbtn" id="watchBtn">↻ Retry</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- Locked level choices -->
+<div class="overlay" id="lockOv" style="position:fixed;z-index:55"><div class="sheet">
+  <h2 id="lockTitle">🔒 Level Locked</h2>
+  <p id="lockText">Finish the previous level to open it by gameplay — always free.</p>
+  <button class="bigbtn" id="lockPlayPrev">▶ Play previous level (free)</button>
+  <button class="altbtn" id="lockCoins">🪙 Early-unlock with 200 Test Coins</button>
+  <div class="rcard rblue" style="margin-top:10px"><div class="ricon">🔓⭐</div><b>Early Unlock This Level</b><span>Watch &amp; Unlock — finish the countdown, level opens</span><button class="watchbtn" id="lockBonus">▶ Watch &amp; Unlock</button></div>
+  <button class="altbtn" id="lockClose">Close</button>
+</div></div>
+
+<!-- Watch & Unlock reward player (placeholder) -->
+<div class="overlay" id="rewardOv" style="position:fixed;z-index:80"><div class="sheet">
+  <div class="rewardhero" id="rewardIcon">🎁</div>
+  <h2 id="rewardTitle">Watch &amp; Unlock</h2>
+  <p id="rewardDesc"></p>
+  <div class="countwrap">
+    <div style="font-weight:900;font-size:13px">📺 Featured Ads</div>
+    <div class="countnum" id="countNum">5</div>
+    <div style="font-weight:800;font-size:13px" id="countLabel">Reward unlocks when the countdown finishes…</div>
+    <div class="countbar"><i id="countBar"></i></div>
+  </div>
+  <button class="bigbtn" id="claimBtn" disabled style="opacity:.55">🔒 Finish countdown to claim</button>
+  <button class="altbtn" id="rewardCloseBtn">✕ Close early (no reward)</button>
+  <p style="font-size:12px">Prototype placeholder — real rewarded video / Bonus Offer wired at live integration. Passive Monetag ads stay separate and are never used for Watch &amp; Unlock.</p>
+</div></div>
+<div id="toast" role="status"></div>
+
+<!-- How to play (menu-level, also reachable from pause) -->
+<div class="overlay" id="howOv" style="position:fixed;z-index:50"><div class="sheet">
+  <h2>❓ How to Play</h2>
+  <ul class="how">
+    <li>🕹️ <b>Steer</b> with the joystick (bottom-left), drag anywhere, or use arrow keys / WASD.</li>
+    <li>⚡ Hold <b>BOOST</b> (bottom-right) or Space to speed up — boosting slowly uses your length.</li>
+    <li>🍬 Eat glowing food to grow longer and score. Bigger food = more growth.</li>
+    <li>💥 If another snake's head crashes into <b>your body</b>, it bursts into food — that's a kill for you. If <b>your head</b> hits their body or the red arena wall, you burst.</li>
+    <li>🤖 Opponents are <b>CPU</b> snakes (labeled CPU). Real user-vs-user comes at live integration.</li>
+    <li>🎯 <b>Feed your snake well first!</b> Every level has a big feeding goal — eat the target food <b>and</b> grow to the target length (Level 1: 75 food + length 75, rising gradually to 390 food + length 335 at Level 3000). Watch <b>🍬 Food x/y</b> and <b>🐍 Length</b> at the top and on the progress bar. Levels 1–5 are open, up to 3,000.</li>
+    <li>⭐ <b>No gate until you finish feeding!</b> Only then does the golden <b>LEVEL gate</b> (like LEVEL 2) appear — <b>far away</b> across the arena, so you must search and travel to it. The golden arrow and the ⭐ on the minimap appear only after the goal is done; follow them and steer your head <b>into the gate</b> to pass. The gate sign is medium-compact so it never blocks your view.</li>
+    <li>📈 <b>Levels get gradually harder</b> from 1 to 3,000: much bigger feeding goals, more and faster CPU snakes, less food, a tighter arena, and the gate appears farther away. Early levels are a long, fun feed — not a quick exit.</li>
+    <li>🗺️ Use the <b>Level Map</b> to see Levels 1–5, find any level, and jump to the next level. Quick Arena is endless — no gate there.</li>
+    <li>🧲 Power-ups: Magnet pulls food in, Shield saves you once, 2× doubles growth.</li>
+    <li>⬆️ <b>Snake Upgrades</b> (menu, or the shortcut on the result screen): permanent <b>🛡️ Shield/extra life, 💨 Speed, 🧲 Magnet, ⚡ Boost stamina, 🌱 Growth bonus, 💖 Revive</b> — Lv 0–5 each, bought with Test Coins earned by playing or Watch &amp; Unlock progress. No cash. Equipped upgrades are active in every match and visible in game.</li>
+    <li>🏆 The leaderboard and minimap show the biggest snakes and where you are.</li>
+    <li>🎧 <b>Music Library:</b> search original Snake Arena tracks by title or mood, preview locked tracks, then Watch &amp; Unlock or pay Test Coins to download them. Your selected track loops in the menu and in the game — great with a headset. Use ⏮ ▶ ⏭, volume and mute in the Music Library, the 🎵 button in game, or the Pause screen.</li>
+    <li>🎧 <b data-i="fmTagline">While playing, listen to your favorite songs on the radio!</b></li>
+    <li>📻 <b>FM Radio:</b> tap the 📻 FM Radio tab for real live stations — 90.7 Love Radio, 96.3 Easy Rock, MOR, DZMM, Oman and world stations. Search by station, frequency, country or genre, tap ⭐ to favorite, and listen with a headset in the menu and in the game. If a station is unavailable or region-blocked, try another station or the original Music Library tracks.</li>
+    <li>🐍 <b>Skins:</b> tap a skin to preview it big, then Equip it. Rare, Epic and Legendary skins unlock with Test Coins or Watch &amp; Unlock progress.</li>
+    <li>🥇 <b>Hall of Fame:</b> the first 10 players to pass Level 1000 (and Level 2000 / 3000) are recorded ranked 1–10 with username, country flag, date &amp; time and a First Pass badge (live server + anti-cheat + KYC verified at integration).</li>
+  </ul>
+  <button class="bigbtn" id="howCloseBtn">Got it! ▶</button>
+</div></div>
+
+<!-- Read About: Prizes & Seasons (menu + leaderboard) -->
+<div class="overlay" id="aboutOv" style="position:fixed;z-index:60" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div class="sheet">
+  <div class="abouthead">
+    <h2 id="aboutTitle">📖 <span data-i="aboutTitle">Prizes &amp; Seasons</span></h2>
+    <button id="aboutCloseTop" aria-label="Close">✕</button>
+  </div>
+  <div class="aboutbody">
+    <p data-i="aboutIntro">Welcome to Snake Arena.io! Play for free, grow your snake, and climb the Top 10. Here is how season prizes work — please read before you play.</p>
+
+    <h3 data-i="aboutWhen">🏁 When are season prizes granted?</h3>
+    <p data-i="aboutWhenText">Season prizes are granted after that season's active-user milestone is reached. Each season has its own milestone:</p>
+    <div class="seasonrows">
+      <div class="srow"><b>🏆 Season 1</b><span>1,000 <span data-i="activeUsers">active users</span></span></div>
+      <div class="srow"><b>🏆 Season 2</b><span>3,000 <span data-i="activeUsers">active users</span></span></div>
+      <div class="srow"><b>🏆 Season 3</b><span>5,000 <span data-i="activeUsers">active users</span></span></div>
+      <div class="srow"><b>🏆 Season 4</b><span>7,000 <span data-i="activeUsers">active users</span></span></div>
+      <div class="srow"><b>🏆 Season 5</b><span>10,000 <span data-i="activeUsers">active users</span></span></div>
+    </div>
+
+    <h3 data-i="aboutCats">🥇 Top 10 prize categories — every season</h3>
+    <div class="catchips">
+      <span>🍬 <span data-i="catFood">Most Food Eaten</span></span>
+      <span>⭐ <span data-i="catPoints">Highest Points</span></span>
+      <span>🐍 <span data-i="catLongest">Longest Snake</span></span>
+      <span>💥 <span data-i="catKills">Most Kills</span></span>
+    </div>
+    <p data-i="aboutCatsText">The same four categories run in Seasons 1–5. In each season, the Top 10 verified players in every category are the prize places.</p>
+
+    <h3 data-i="aboutHallHead">👑 First 10 Hall of Fame</h3>
+    <p data-i="aboutHallText">Separate permanent lists honor the first 10 players to pass Level 1000, the first 10 to pass Level 2000, and the first 10 Champion finishers to pass Level 3000 — ranked 1–10 with username, country flag, date &amp; time, and a First Pass badge.</p>
+
+    <h3 data-i="aboutFundHead">🎁 How the prize pool works</h3>
+    <ul class="how">
+      <li data-i="ruleFund">The prize pool is funded from actual ads and app revenue received — prizes are paid only from a funded pool.</li>
+      <li data-i="ruleAmount">The published prize amount is announced when the pool is funded. No prize amount is promised before that announcement.</li>
+      <li data-i="ruleSnapshot">Winners are decided by the server snapshot at the end of the season — fair and final for everyone.</li>
+      <li data-i="ruleFair">Prize places require KYC verification, 1 user / 1 name / 1 device, and anti-cheat checks. Dummy and unqualified accounts are excluded.</li>
+      <li data-i="ruleOwner">Owner and test accounts are excluded from prize places, so every prize place goes to a real player.</li>
+      <li data-i="ruleFree">No spending is required to play or to qualify — this game is for everyone.</li>
+      <li data-i="ruleCoins">Game Coins and Test Coins are in-game rewards only. They are not cash and cannot be withdrawn.</li>
+    </ul>
+    <button class="bigbtn" id="aboutCloseBtn" data-i="aboutClose">Got it — let's play! ▶</button>
+  </div>
+</div></div>
+
+<script>
+"use strict";
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){
+ CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this};}
+var $=function(id){return document.getElementById(id)};
+/* ---------------- AD PLACEHOLDERS: PREVIEW ONLY ----------------
+   The "Sponsored" sign and "Ad space …" placeholder wording exist ONLY
+   so the owner can see in this test build where ads will appear.
+   LIVE INTEGRATION CHECKLIST: set AD_PREVIEW_PLACEHOLDERS=false and remove
+   every .adslot placeholder sign/text; the live app shows the real ad
+   creative only, with only the disclosure the ad provider requires.
+   Watch & Unlock reward labels are real UI and stay in the live app. */
+var AD_PREVIEW_PLACEHOLDERS=true;
+function applyAdPreview(){if(AD_PREVIEW_PLACEHOLDERS)return;
+ document.querySelectorAll(".adslot").forEach(function(el){el.style.display="none";});}
+/* ---------------- state (in-memory only) ---------------- */
+var S={coins:500,skin:0,unlocked:{0:1,1:1,2:1},diff:"easy",level:1,unlockedLv:5,page:0,lang:"en",sound:true,matches:0,chest:1,reviveBank:0,doubleNext:false,rareProg:0,bonusUnlocked:false,lastCoins:0,doubled:false,pendingReward:null,
+ best:{food:0,score:0,length:0,kills:0},lbTab:"daily",lbCat:"food",lbSeason:1,
+ previewSkin:0,skinProg:{},upg:{shield:0,speed:0,magnet:0,boost:0,growth:0,revive:0},upgProg:{},upgOn:{},musicTrack:0,musicPlaying:false,musicVol:.55,musicMuted:false,trackUnlocked:{0:1,1:1},trackProg:{},musicFilter:"all",musicSearch:"",audioMode:"fm",fmStation:0,fmPlaying:false,fmLoading:false,fmVol:.85,fmMuted:false,fmFavs:{},fmFavSlots:3,fmFilter:"ph",fmSearch:"",fmDead:{}};
+/* ---------------- Snake Upgrades (permanent, Lv 0-5, fair) ----------------
+   Bought with Test Coins earned by playing OR Watch & Unlock progress.
+   No cash / pay-to-win. Owned + equipped = active in every match. */
+var UPGRADES=[
+ {k:"shield",icon:"🛡️",name:"Shield · Extra Life",costs:[200,350,550,800,1100],
+  effect:function(lv){return lv?"Start every match with "+[0,1,1,2,2,3][lv]+" shield charge(s) — a crash that would kill you is saved instead, with "+(2.5+.4*lv).toFixed(1)+"s safe time to escape!":"No shield yet — one crash and your snake dies.";}},
+ {k:"speed",icon:"💨",name:"Speed",costs:[150,300,450,650,900],
+  effect:function(lv){return lv?"Your snake moves +"+(lv*3)+"% faster, always.":"Normal snake speed.";}},
+ {k:"magnet",icon:"🧲",name:"Magnet",costs:[200,350,500,750,1000],
+  effect:function(lv){return lv?"Food within "+(90+45*lv)+" range is pulled to your head — watch the magnet circle!":"Food only counts when your head touches it.";}},
+ {k:"boost",icon:"⚡",name:"Boost Stamina",costs:[150,300,450,650,900],
+  effect:function(lv){return lv?"Boost drains "+(lv*13)+"% less length and boosts faster — escape and chase the gate!":"Boosting slowly eats your length.";}},
+ {k:"growth",icon:"🌱",name:"Growth Bonus",costs:[200,350,550,800,1100],
+  effect:function(lv){return lv?"Every food grows you +"+(lv*12)+"% more. Reach the length goal sooner!":"Normal growth from food.";}},
+ {k:"revive",icon:"💖",name:"Revive",costs:[250,400,600,850,1200],
+  effect:function(lv){return lv?"Each level banks +1 Revive. Reviving keeps "+(50+lv*8)+"% of your length and restores shield charges.":"Revive keeps only 50% of your length.";}}
+];
+function upgDef(k){return UPGRADES.filter(function(u){return u.k===k})[0];}
+function upgLv(k){return S.upgOn[k]===false?0:(S.upg[k]||0);} /* equipped level */
+function upgNeed(k){return [1,1,2,2,3][S.upg[k]||0];} /* watches for next level */
+function shieldCharges(lv){return [0,1,1,2,2,3][lv]||0;}
+function magnetRadius(){var lv=upgLv("magnet");if(!G||!G.player)return 0;
+ return G.player.magnet>0?240+30*lv:(lv?90+45*lv:0);}
+function grantUpgrade(k){
+ if((S.upg[k]||0)>=5)return;
+ S.upg[k]++;S.upgProg[k]=0;S.upgOn[k]=true;
+ if(k==="revive")S.reviveBank++;
+ renderUpgrades();renderRewards();
+ toast(upgDef(k).icon+" "+upgDef(k).name+" Lv "+S.upg[k]+" — ✅ Equipped & active!"+(k==="revive"?" +1 Revive banked ("+S.reviveBank+").":""));
+ beep(1180,.2,"triangle",.15);
+}
+function renderUpgrades(){
+ var grid=$("upgGrid");if(!grid)return;grid.innerHTML="";
+ UPGRADES.forEach(function(u){
+  var lv=S.upg[u.k]||0,on=S.upgOn[u.k]!==false,maxed=lv>=5;
+  var card=document.createElement("div");
+  card.className="upg"+(maxed?" maxed":lv>0?" owned":"");
+  var pips="";for(var i=1;i<=5;i++)pips+='<span class="'+(i<=lv?"on":"")+'">●</span>';
+  var html='<div class="upghead"><span class="uicon">'+u.icon+'</span><span><b>'+u.name+'</b>'
+    +'<span class="ulv">Lv '+lv+' / 5</span> <span class="pips">'+pips+'</span></span></div>'
+    +'<p class="ueffect">'+u.effect(lv)+'</p>';
+  if(!maxed)html+='<p class="unext">⬆️ Next Lv '+(lv+1)+': '+u.effect(lv+1)+'</p>';
+  html+='<p class="ustate'+(lv>0&&!on?" off":"")+'">'
+    +(maxed?"👑 MAX LEVEL · "+(on?"✅ Equipped":"⏸ Not equipped")
+      :lv>0?(on?"✅ Owned · Equipped — active in game":"⏸ Owned · Not equipped")
+      :"🔒 Not owned yet")+'</p><div class="upgbtns">';
+  if(!maxed){
+    var cost=u.costs[lv],prog=S.upgProg[u.k]||0,need=upgNeed(u.k);
+    html+='<button class="upgbuy'+(S.coins<cost?" cant":"")+'" data-buy="'+u.k+'">🪙 Buy Lv '+(lv+1)+'<br>'+cost+' Test Coins</button>'
+      +'<button class="upgwatch" data-watch="'+u.k+'">▶ Watch &amp; Unlock<br>Progress '+prog+' / '+need+'</button>';
+  }
+  if(lv>0)html+='<button class="upgequip'+(on?"":" off")+'" data-equip="'+u.k+'">'+(on?"✅ Equipped":"Equip")+'</button>';
+  html+='</div>';card.innerHTML=html;grid.appendChild(card);
+ });
+ grid.querySelectorAll("[data-buy]").forEach(function(b){b.onclick=function(){
+   var u=upgDef(b.getAttribute("data-buy")),cost=u.costs[S.upg[u.k]];
+   if(S.coins>=cost){S.coins-=cost;$("coinBal").textContent=S.coins;grantUpgrade(u.k);}
+   else toast("🪙 Need "+cost+" Test Coins (you have "+S.coins+") — play matches to earn, or Watch & Unlock!");
+ };});
+ grid.querySelectorAll("[data-watch]").forEach(function(b){b.onclick=function(){
+   openReward({type:"upgrade",k:b.getAttribute("data-watch")});};});
+ grid.querySelectorAll("[data-equip]").forEach(function(b){b.onclick=function(){
+   var k=b.getAttribute("data-equip");S.upgOn[k]=S.upgOn[k]===false?true:false;
+   renderUpgrades();toast(upgDef(k).icon+" "+upgDef(k).name+(S.upgOn[k]?" ✅ Equipped":" ⏸ Unequipped"));};});
+ var equipped=UPGRADES.filter(function(u){return upgLv(u.k)>0})
+   .map(function(u){return u.icon+" Lv"+S.upg[u.k]}).join(" · ");
+ $("upgSummary").innerHTML="🪙 Balance: <b>"+S.coins+" Test Coins</b> (earned by playing — no cash) · "
+   +(equipped?"✅ Equipped: "+equipped:"No upgrades equipped yet — Shield Lv1 is a great first buy!")
+   +" · 💖 Banked Revives: "+S.reviveBank;
+ $("coinBal").textContent=S.coins;
+}
+function showUpgrades(){
+ var c=$("upgradeCard");c.scrollIntoView({behavior:"smooth",block:"start"});
+ c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1600);
+}
+window.__upgradeAudit=function(){return UPGRADES.map(function(u){
+ return{k:u.k,level:S.upg[u.k],equipped:upgLv(u.k)>0,
+  nextCost:S.upg[u.k]>=5?null:u.costs[S.upg[u.k]],
+  watchNeed:S.upg[u.k]>=5?null:upgNeed(u.k),watchProg:S.upgProg[u.k]||0};});};
+var SEASON_MILESTONES={1:1000,2:3000,3:5000,4:7000,5:10000};
+var LB_CATS=[
+ {k:"food",icon:"🍬",name:"Most Food Eaten"},
+ {k:"score",icon:"⭐",name:"Highest Points"},
+ {k:"length",icon:"🐍",name:"Longest Snake"},
+ {k:"kills",icon:"💥",name:"Most Kills"}
+];
+function renderLeaderboard(){
+ var period=S.lbTab==="season"
+   ?("Season "+S.lbSeason+" · milestone "+SEASON_MILESTONES[S.lbSeason].toLocaleString()+" active users · server snapshot at season end")
+   :{daily:"Daily · today",weekly:"Weekly · this week"}[S.lbTab];
+ $("lbSeasons").style.display=S.lbTab==="season"?"flex":"none";
+ var cat=LB_CATS.filter(function(c){return c.k===S.lbCat})[0]||LB_CATS[0];
+ var v=S.best[cat.k],html='<div class="lbrow"><span class="lbicon">'+cat.icon+'</span><span class="lbname">Top 10 · '+cat.name+
+   '<small>'+period+' · verified players at live integration</small></span></div>';
+ html+='<div class="lbtop"><span class="rank">⭐</span><span class="who">YOU — your best this session<small>'+(v>0?"live rank is set by the server":"play a match to set it")+'</small></span><span class="lbval">'+(v>0?v.toLocaleString():"—")+"</span></div>";
+ for(var r=1;r<=10;r++){
+   {
+     html+='<div class="lbtop waiting"><span class="rank">'+r+'</span><span class="who">Waiting for a verified player<small>username · country · '+(S.lbTab==="season"?"season prize eligibility: KYC + anti-cheat + funded pool":"live server ranking")+'</small></span><span class="lbval">—</span></div>';
+   }
+ }
+ $("lbRows").innerHTML=html;
+ ["hof1000","hof2000","hof3000"].forEach(function(id){
+   var hof=$(id);
+   if(hof&&!hof.innerHTML){
+     var slots="";
+     for(var i=1;i<=10;i++)slots+="<span>"+i+". — waiting · username · country · date/time · 🏅 badge</span>";
+     hof.innerHTML=slots;
+   }
+ });
+}
+document.querySelectorAll("#lbTabs button").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("#lbTabs button").forEach(function(x){x.classList.remove("sel")});
+ b.classList.add("sel");S.lbTab=b.getAttribute("data-lb");renderLeaderboard();};});
+document.querySelectorAll("#lbSeasons button").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("#lbSeasons button").forEach(function(x){x.classList.remove("sel")});
+ b.classList.add("sel");S.lbSeason=parseInt(b.getAttribute("data-season"),10);renderLeaderboard();};});
+document.querySelectorAll("#lbCats button").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("#lbCats button").forEach(function(x){x.classList.remove("sel")});
+ b.classList.add("sel");S.lbCat=b.getAttribute("data-cat");renderLeaderboard();};});
+var SKINS=[
+ {n:"Emerald",c:"#1fd189",c2:"#0e8f5c",cost:0,rarity:"Common",pattern:"plain",acc:"",need:0},
+ {n:"Berry Pink",c:"#ff6fa5",c2:"#d6336c",cost:0,rarity:"Common",pattern:"hearts",acc:"🎀",need:0},
+ {n:"Ocean Blue",c:"#38b6ff",c2:"#1565d8",cost:0,rarity:"Common",pattern:"spots",acc:"🌊",need:0},
+ {n:"Sunset",c:"#ffb340",c2:"#f06423",cost:300,rarity:"Rare",pattern:"stripes",acc:"🌇",need:1},
+ {n:"Galaxy",c:"#9b6bff",c2:"#5b2ee5",cost:600,rarity:"Epic",pattern:"stars",acc:"⭐",need:2},
+ {n:"Golden",c:"#ffd94d",c2:"#d99a00",cost:1000,rarity:"Epic",pattern:"shine",acc:"👑",need:2},
+ {n:"Rainbow",c:"#ff5d5d",c2:"#7b2ff7",cost:1500,rarity:"Legendary",pattern:"rainbow",acc:"🌈",need:3,rainbow:1},
+ {n:"Candy Stripe",c:"#ff5d8f",c2:"#ffffff",cost:450,rarity:"Rare",pattern:"candy",acc:"🍬",need:1},
+ {n:"Ice Crystal",c:"#a5e3ff",c2:"#38b6ff",cost:800,rarity:"Epic",pattern:"ice",acc:"❄️",need:2},
+ {n:"Lava Flame",c:"#ff6b35",c2:"#8f1d00",cost:900,rarity:"Epic",pattern:"lava",acc:"🔥",need:2},
+ {n:"Neon Glow",c:"#39ff88",c2:"#00c2a8",cost:1800,rarity:"Legendary",pattern:"neon",acc:"⚡",need:3},
+ {n:"Royal Crown",c:"#b388ff",c2:"#5b2ee5",cost:2000,rarity:"Legendary",pattern:"stars",acc:"👑",need:3}
+];
+var CPU_NAMES=["PH Maya","OM Salim","ID Budi","VN Linh","TH Nok","MY Aina","IN Ravi","BR Lucas","NG Ada","KE Otis","MX Diego","JP Yuki","KR Min","US Zoe","EG Omar","PK Ali","BD Rina","LK Nimal"];
+var CPU_COLORS=[["#ff8a5c","#e0521f"],["#54c8ff","#1f7fe0"],["#c792ff","#7b2ff7"],["#ffe066","#e0a100"],["#7be495","#1f9d55"],["#ff7aa5","#d6336c"],["#6ee7d8","#0e9488"],["#ffa8a8","#e03131"]];
+var I18N={
+ en:{fmTagline:"While playing, listen to your favorite songs on the radio!",how:"How to Play",tag:"Eat, grow huge, trap the CPU snakes — don't crash!",skin:"Choose your snake skin",skinNote:"Tap any skin to preview it big. Locked skins: pay Test Coins earned in game, or Watch & Unlock (Rare 1 watch · Epic 2 · Legendary 3). Your equipped skin shows on your snake in the game.",diff:"Difficulty",easy:"Easy",normal:"Normal",hard:"Hard",play:"PLAY",quick:"Quick Arena (free play)",levels:"Level Map",go:"Go",prev:"Previous",next:"Next",adMenu:"Featured Ads — never during gameplay.",pauseNote:"Your snake is waiting. Nothing resets.",readAbout:"Read About — Prizes & Seasons",readAboutSub:"Season prizes are granted after each active-user milestone is reached. Tap to read how prizes work before you play.",aboutTitle:"Prizes & Seasons",aboutIntro:"Welcome to Snake Arena.io! Play for free, grow your snake, and climb the Top 10. Here is how season prizes work — please read before you play.",aboutWhen:"🏁 When are season prizes granted?",aboutWhenText:"Season prizes are granted after that season's active-user milestone is reached. Each season has its own milestone:",activeUsers:"active users",aboutCats:"🥇 Top 10 prize categories — every season",catFood:"Most Food Eaten",catPoints:"Highest Points",catLongest:"Longest Snake",catKills:"Most Kills",aboutCatsText:"The same four categories run in Seasons 1–5. In each season, the Top 10 verified players in every category are the prize places.",aboutHallHead:"👑 First 10 Hall of Fame",aboutHallText:"Separate permanent lists honor the first 10 players to pass Level 1000, the first 10 to pass Level 2000, and the first 10 Champion finishers to pass Level 3000 — ranked 1–10 with username, country flag, date & time, and a First Pass badge.",aboutFundHead:"🎁 How the prize pool works",ruleFund:"The prize pool is funded from actual ads and app revenue received — prizes are paid only from a funded pool.",ruleAmount:"The published prize amount is announced when the pool is funded. No prize amount is promised before that announcement.",ruleSnapshot:"Winners are decided by the server snapshot at the end of the season — fair and final for everyone.",ruleFair:"Prize places require KYC verification, 1 user / 1 name / 1 device, and anti-cheat checks. Dummy and unqualified accounts are excluded.",ruleOwner:"Owner and test accounts are excluded from prize places, so every prize place goes to a real player.",ruleFree:"No spending is required to play or to qualify — this game is for everyone.",ruleCoins:"Game Coins and Test Coins are in-game rewards only. They are not cash and cannot be withdrawn.",aboutClose:"Got it — let's play! ▶"},
+ ceb:{fmTagline:"Samtang nagdula, paminaw sa imong paboritong mga kanta sa radyo!",how:"Unsaon Pagdula",tag:"Kaon, padako, lit-agi ang CPU snakes — ayaw pagbangga!",skin:"Pilia imong snake skin",skinNote:"I-tap ang skin para preview dako. Locked skins: bayri og Test Coins, o Watch & Unlock (Rare 1 · Epic 2 · Legendary 3). Makita ang equipped skin sa imong snake sa dula.",diff:"Kalibog / Difficulty",easy:"Sayon",normal:"Normal",hard:"Lisod",play:"DULA",quick:"Quick Arena (free play)",levels:"Level Map",go:"Adto",prev:"Miagi",next:"Sunod",adMenu:"Ad space — Monetag placement sa live integration. Walay ad tunga sa dula.",pauseNote:"Nagpaabot imong snake. Walay ma-reset.",readAbout:"Basaha — Premyo ug Seasons",readAboutSub:"Ang premyo sa season ihatag human maabot ang milestone sa active users. I-tap para basahon unsaon ang premyo una ka modula.",aboutTitle:"Premyo ug Seasons",aboutIntro:"Welcome sa Snake Arena.io! Dula nga libre, padakoa imong snake, ug saka sa Top 10. Mao ni unsaon ang premyo sa season — palihug basaha una ka modula.",aboutWhen:"🏁 Kanus-a ihatag ang premyo sa season?",aboutWhenText:"Ang premyo sa season ihatag human maabot ang milestone sa active users ana nga season. Kada season naay kaugalingong milestone:",activeUsers:"active users",aboutCats:"🥇 Top 10 nga kategoriya sa premyo — kada season",catFood:"Pinakadaghang Pagkaon",catPoints:"Pinakataas nga Points",catLongest:"Pinakataas nga Snake",catKills:"Pinakadaghang Kills",aboutCatsText:"Parehas nga upat ka kategoriya sa Seasons 1–5. Kada season, ang Top 10 verified players sa kada kategoriya maoy prize places.",aboutHallHead:"👑 First 10 Hall of Fame",aboutHallText:"Lahi nga permanenteng lista para sa unang 10 players nga makapasar sa Level 1000, unang 10 sa Level 2000, ug unang 10 Champion finishers sa Level 3000 — ranked 1–10 uban sa username, country flag, petsa ug oras, ug First Pass badge.",aboutFundHead:"🎁 Unsaon ang prize pool",ruleFund:"Ang prize pool gikan sa tinuod nga ads ug app revenue nga nadawat — ang premyo bayaran lang gikan sa funded nga pool.",ruleAmount:"Ang published nga kantidad sa premyo i-announce kung funded na ang pool. Walay kantidad nga gisaad una ana nga announcement.",ruleSnapshot:"Ang mananaog desisyonan sa server snapshot sa katapusan sa season — patas ug final para sa tanan.",ruleFair:"Ang prize places kinahanglan KYC verification, 1 user / 1 name / 1 device, ug anti-cheat checks. Ang dummy ug dili qualified nga accounts dili apil.",ruleOwner:"Ang owner ug test accounts dili apil sa prize places, aron kada prize place moadto sa tinuod nga player.",ruleFree:"Walay kinahanglan gastohon para modula o mo-qualify — para ni sa tanan.",ruleCoins:"Ang Game Coins ug Test Coins in-game rewards lang. Dili ni cash ug dili ma-withdraw.",aboutClose:"Nasabtan — dula na ta! ▶"}
+};
+function applyLang(){var d=I18N[S.lang];document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(d[k])el.textContent=d[k]});
+ $("langBtn").textContent=S.lang==="en"?"🌐 English":"🌐 Bisaya";renderGoal();}
+/* ---------------- levels ---------------- */
+/* Gradual difficulty across all 3,000 levels: p goes 0 -> 1 over the whole
+   campaign (bands below), so goals/CPU/arena/gate keep rising instead of
+   capping out in the first hundred levels. Early = easy, late = hard but fair
+   (CPU speed stays boostable-past, goals stay reachable). */
+function levelTuning(n){
+ var p=Math.max(0,Math.min(1,(n-1)/2999));
+ return{p:p,band:n<=250?"🌿 Warm-up":n<=750?"🌱 Growing":n<=1500?"🔥 Challenging":n<=2250?"💀 Expert":"👑 Champion",
+  cpuAdd:Math.round(7*Math.pow(p,.6)),cpuLen:Math.round(85*Math.pow(p,.7)),cpuSpeed:.14*p,
+  cpuTurn:1.1*p,react:.45-.18*p,boost:.08+.3*p,avoid:34+26*p,
+  food:Math.round(900-240*p),world:Math.round(2300-350*p),
+  gateDist:Math.round(1500+450*Math.pow(p,.8)),gateR:Math.round(46-8*p)};
+}
+/* Every campaign level is a long feed first: eat the food target AND grow
+   to the length target before any gate exists. Level 1 = 75 food / length 75
+   (about 3x the old quick goal), rising gradually to 390 / 335 at Level 3000.
+   Food and length are matched (avg food growth) so both finish together —
+   long and fun, never endless. */
+function levelGoal(n){
+ var p=Math.max(0,Math.min(1,(n-1)/2999)),e=Math.pow(p,.65);
+ var F=Math.round(75+315*e),L=Math.round(75+260*e);
+ return{type:"feed",food:F,target:L,
+  label:"Eat "+F+" food and grow to length "+L+" — feed your snake well first!"};
+}
+window.__snakeAudit=function(){var bad=0,lastF=0,lastL=0,prev=null;
+ for(var n=1;n<=3000;n++){var g=levelGoal(n),u=levelTuning(n);
+  if(g.type!=="feed"||!isFinite(g.food)||!isFinite(g.target))bad++;
+  if(g.food<75||g.food>390||g.target<75||g.target>335)bad++;
+  if(g.food<lastF||g.target<lastL)bad++;lastF=g.food;lastL=g.target;
+  if(u.gateDist<1500)bad++;
+  if(prev&&(u.cpuAdd<prev.cpuAdd||u.cpuLen<prev.cpuLen||u.cpuSpeed<prev.cpuSpeed||u.food>prev.food||u.world>prev.world||u.gateDist<prev.gateDist||u.gateR>prev.gateR))bad++;
+  prev=u;}
+ var samples=[1,10,100,500,1000,1500,2000,2500,3000].map(function(n){var u=levelTuning(n);
+  return{level:n,goal:levelGoal(n).label,foodGoal:levelGoal(n).food,lengthGoal:levelGoal(n).target,band:u.band,cpuAdd:u.cpuAdd,cpuLenBonus:u.cpuLen,
+   cpuSpeedBonus:+u.cpuSpeed.toFixed(3),food:u.food,arena:u.world,gateDist:u.gateDist,gateR:u.gateR};});
+ return{levels:3000,bad:bad,samples:samples}};
+function pickLevel(n){if(n>S.unlockedLv){openLock(n);return}S.level=n;renderLevels();}
+function renderLevels(){
+ var box=$("levels");box.innerHTML="";var start=S.page*60+1;
+ var next=Math.min(3000,S.level+1);
+ for(var n=start;n<Math.min(start+60,3001);n++){(function(n){
+  var b=document.createElement("button");var locked=n>S.unlockedLv;
+  b.className="lv"+(n===S.level?" sel":"")+(n===next&&S.level<3000?" nextlv":"")+(locked?" locked":"");
+  b.innerHTML=(locked?"🔒 ":"")+(n===S.level?"⭐ ":"")+n+"<small>"+(n===S.level?"YOU ARE HERE":n===next&&S.level<3000?"NEXT LEVEL":"FEED 🍬")+"</small>";
+  b.onclick=function(){pickLevel(n);};
+  box.appendChild(b);})(n);}
+ /* Levels 1–5 always visible at the top of the map */
+ var q=$("quickLevels");q.innerHTML="";
+ for(var m=1;m<=5;m++){(function(m){
+  var b=document.createElement("button");var locked=m>S.unlockedLv;
+  b.className="qlv"+(m===S.level?" sel":"")+(m===next&&S.level<3000?" nextlv":"");
+  b.innerHTML=(locked?"🔒 ":"")+"Lv "+m+"<small>"+(m===S.level?"⭐ YOU ARE HERE":m===next?"▶ NEXT":locked?"LOCKED":"OPEN ✓")+"</small>";
+  b.onclick=function(){pickLevel(m);};
+  q.appendChild(b);})(m);}
+ $("lvlHere").textContent="⭐ You are on Level "+S.level+(S.level<3000?" · Next is Level "+next+(next<=S.unlockedLv?" (open ✓)":" (locked 🔒)"):" · Final level 🏆");
+ $("playCurBtn").textContent="▶ Play Level "+S.level;
+ var nb=$("nextLvBtn");
+ if(S.level>=3000){nb.textContent="🏆 Final Level";nb.className="lockednext";}
+ else if(next<=S.unlockedLv){nb.textContent="▶ Next: Level "+next;nb.className="";}
+ else{nb.textContent="🔒 Next: Level "+next;nb.className="lockednext";}
+ $("playLv").textContent="Level "+S.level;renderGoal();
+}
+function showLevelMap(){
+ var c=$("levelCard");c.scrollIntoView({behavior:"smooth",block:"start"});
+ c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1600);
+}
+$("mapBtn").onclick=showLevelMap;
+$("upgBtn").onclick=showUpgrades;
+$("resUpgBtn").onclick=function(){exitToMenu(false);setTimeout(showUpgrades,60);};
+$("playCurBtn").onclick=function(){enterGame(S.level,false)};
+$("nextLvBtn").onclick=function(){var n=Math.min(3000,S.level+1);if(n>S.unlockedLv){openLock(n);return}S.level=n;S.page=Math.floor((n-1)/60);enterGame(n,false);};
+function toastGoal(n){openLock(n)}
+function openLock(n){S.lockLevel=n;$("lockTitle").textContent="🔒 Level "+n+" Locked";
+ $("lockText").textContent="Finish Level "+(n-1)+" to open it by gameplay — always free. Or early-unlock below:";
+ $("lockPlayPrev").textContent="▶ Play Level "+Math.min(n-1,S.unlockedLv)+" (free)";
+ $("lockCoins").textContent="🪙 Early-unlock with 200 Test Coins (you have "+S.coins+")";
+ $("lockOv").classList.add("on");}
+$("lockClose").onclick=function(){$("lockOv").classList.remove("on")};
+$("lockPlayPrev").onclick=function(){$("lockOv").classList.remove("on");S.level=Math.min(S.lockLevel-1,S.unlockedLv);renderLevels();enterGame(S.level,false);};
+$("lockCoins").onclick=function(){
+ if(S.coins>=200){S.coins-=200;$("coinBal").textContent=S.coins;S.unlockedLv=Math.max(S.unlockedLv,S.lockLevel);S.level=S.lockLevel;$("lockOv").classList.remove("on");renderLevels();beep(990,.16,"triangle",.15);}
+ else{$("lockText").textContent="Not enough Test Coins yet ("+S.coins+"/200). Play previous levels free to earn more, or Watch & Unlock below.";}};
+$("lockBonus").onclick=function(){$("lockOv").classList.remove("on");openReward({type:"level",n:S.lockLevel});};
+function renderGoal(){var g=levelGoal(S.level);var gate=S.level<3000?(" <b>No gate yet — feed first!</b> When both are done, the golden <b>LEVEL "+(S.level+1)+" gate</b> appears <b>far away</b>: search for it with the arrow + minimap ⭐ and enter it to pass!"):" <b>No gate yet — feed first!</b> When both are done, the golden FINISH gate appears far away: search for it with the arrow + minimap ⭐ and enter it to complete the game!";
+ $("goalBox").innerHTML="🎯 <b>Level "+S.level+" goal:</b> "+g.label+"."+gate+" · "+levelTuning(S.level).band+" stage · Difficulty: "+S.diff.toUpperCase()+" · CPU opponents labeled CPU.";$("playLv").textContent="Level "+S.level;}
+$("prevPg").onclick=function(){S.page=Math.max(0,S.page-1);renderLevels()};
+$("nextPg").onclick=function(){S.page=Math.min(49,S.page+1);renderLevels()};
+$("jumpBtn").onclick=function(){var v=parseInt($("jumpIn").value,10);if(v>=1&&v<=3000){S.page=Math.floor((v-1)/60);if(v<=S.unlockedLv)S.level=v;renderLevels();showLevelMap();if(v>S.unlockedLv)openLock(v);else toast("⭐ Level "+v+" selected — tap ▶ Play Level "+v);}};
+$("jumpIn").addEventListener("keydown",function(e){if(e.key==="Enter")$("jumpBtn").click()});
+function skinProgOf(i){return i===6?Math.max(S.rareProg,S.skinProg[6]||0):(S.skinProg[i]||0)}
+function renderSkinPreview(){
+ var i=S.previewSkin,sk=SKINS[i],unlocked=!!S.unlocked[i];
+ /* big snake preview: segments along a wave, head with face + accessory */
+ var seg="",N=13;
+ for(var k=N-1;k>=0;k--){
+   var x=34+k*33,y=64+Math.sin(k*.85)*26,r=21-(k/(N-1))*7;
+   var col=sk.rainbow?("hsl("+((k*32)%360)+",90%,60%)"):(sk.pattern==="candy"?(k%2?"#ffffff":sk.c):(k%3===2?sk.c2:sk.c));
+   seg+='<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(1)+'" fill="'+col+'"/>';
+   seg+='<circle cx="'+(x-r*.32)+'" cy="'+(y-r*.36)+'" r="'+(r*.4).toFixed(1)+'" fill="rgba(255,255,255,.3)"/>';
+   var sym={stars:"✦",hearts:"♥",ice:"✦",lava:"🔥"}[sk.pattern];
+   if(sym&&k%2===0&&k>0)seg+='<text x="'+x+'" y="'+(y+5)+'" font-size="15" text-anchor="middle" fill="rgba(255,255,255,.95)">'+sym+"</text>";
+   if(sk.pattern==="spots"&&k%2===0&&k>0)seg+='<circle cx="'+(x+4)+'" cy="'+(y+4)+'" r="5" fill="rgba(255,255,255,.75)"/>';
+ }
+ var hx=34,hy=64;
+ var headCol=sk.rainbow?"hsl(0,90%,60%)":sk.c;
+ seg+='<circle cx="'+hx+'" cy="'+hy+'" r="27" fill="'+headCol+'"/>';
+ seg+='<circle cx="'+(hx-9)+'" cy="'+(hy-10)+'" r="11" fill="rgba(255,255,255,.3)"/>';
+ seg+='<circle cx="'+(hx-11)+'" cy="'+(hy-7)+'" r="8.5" fill="#fff"/><circle cx="'+(hx+9)+'" cy="'+(hy-7)+'" r="8.5" fill="#fff"/>';
+ seg+='<circle cx="'+(hx-11)+'" cy="'+(hy-5)+'" r="4.2" fill="#12352a"/><circle cx="'+(hx+9)+'" cy="'+(hy-5)+'" r="4.2" fill="#12352a"/>';
+ seg+='<circle cx="'+(hx-19)+'" cy="'+(hy+8)+'" r="5.5" fill="rgba(255,140,170,.8)"/><circle cx="'+(hx+17)+'" cy="'+(hy+8)+'" r="5.5" fill="rgba(255,140,170,.8)"/>';
+ seg+='<path d="M '+(hx-7)+' '+(hy+9)+' Q '+hx+' '+(hy+17)+' '+(hx+7)+' '+(hy+9)+'" stroke="rgba(18,53,42,.7)" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ if(sk.acc)seg+='<text x="'+hx+'" y="'+(hy-34)+'" font-size="27" text-anchor="middle">'+sk.acc+"</text>";
+ $("skinPreviewSvg").innerHTML='<svg viewBox="0 0 470 132" role="img" aria-label="'+sk.n+' snake skin preview">'+seg+"</svg>";
+ $("pvName").textContent=sk.n;
+ var rar=$("pvRarity");rar.textContent=sk.rarity.toUpperCase();rar.className="rarity r-"+sk.rarity;
+ var eq=$("equipBtn"),buy=$("buySkinBtn"),watch=$("watchSkinBtn");
+ if(unlocked){
+   $("pvSub").textContent=S.skin===i?"✅ Equipped — this is your snake in the game":"Unlocked ✓ — tap Equip to wear this skin";
+   eq.style.display="";eq.disabled=S.skin===i;
+   eq.textContent=S.skin===i?"✅ Equipped":"🐍 Equip "+sk.n;
+   buy.style.display="none";watch.style.display="none";
+ }else{
+   var prog=skinProgOf(i);
+   $("pvSub").textContent="🔒 Locked · 🪙 "+sk.cost+" Test Coins (you have "+S.coins+") · Watch & Unlock progress "+prog+" / "+sk.need;
+   eq.style.display="none";
+   buy.style.display="";buy.textContent="🪙 Buy · "+sk.cost+" Test Coins";
+   watch.style.display="";watch.textContent="▶ Watch & Unlock · "+prog+"/"+sk.need;
+ }
+}
+function renderSkins(){
+ var box=$("skins");box.innerHTML="";
+ SKINS.forEach(function(sk,i){
+  var b=document.createElement("button");
+  b.className="skin"+(S.previewSkin===i?" sel":"");
+  b.setAttribute("aria-label",sk.n+" "+sk.rarity+" skin"+(S.unlocked[i]?"":" locked"));
+  var bg=sk.rainbow?"linear-gradient(135deg,#ff5d5d,#ffd94d,#1fd189,#38b6ff,#9b6bff)":
+    sk.pattern==="candy"?"repeating-linear-gradient(45deg,#ff5d8f 0 10px,#fff 10px 20px)":
+    ("linear-gradient(135deg,"+sk.c+","+sk.c2+")");
+  b.innerHTML=(sk.acc?'<span class="acc">'+sk.acc+"</span>":"")+
+    '<span class="dot" style="background:'+bg+'"></span>'+sk.n+
+    '<span class="rar" style="color:'+({Common:"#5c9a7d",Rare:"#1565d8",Epic:"#7b2ff7",Legendary:"#d6336c"})[sk.rarity]+'">'+sk.rarity.toUpperCase()+"</span>"+
+    (S.skin===i?'<span class="eq">✅ EQUIPPED</span>':S.unlocked[i]?'<span class="cost">Unlocked ✓</span>':
+      '<span class="cost">🔒 🪙 '+sk.cost+" · ▶ "+skinProgOf(i)+"/"+sk.need+"</span>");
+  b.onclick=function(){S.previewSkin=i;renderSkins();beep(760,.07,"triangle",.08);};
+  box.appendChild(b);});
+ renderSkinPreview();
+}
+$("equipBtn").onclick=function(){
+ if(S.unlocked[S.previewSkin]){S.skin=S.previewSkin;renderSkins();toast("🐍 "+SKINS[S.skin].n+" skin equipped!");beep(990,.14,"triangle",.14);}
+};
+$("buySkinBtn").onclick=function(){
+ var i=S.previewSkin,sk=SKINS[i];
+ if(S.unlocked[i])return;
+ if(S.coins>=sk.cost){S.coins-=sk.cost;S.unlocked[i]=1;S.skin=i;$("coinBal").textContent=S.coins;renderSkins();renderRewards();toast("🎉 "+sk.n+" skin unlocked & equipped!");beep(1180,.2,"triangle",.15);}
+ else toast("🪙 Need "+sk.cost+" Test Coins (you have "+S.coins+"). Play to earn more, or Watch & Unlock!");
+};
+$("watchSkinBtn").onclick=function(){
+ var i=S.previewSkin;
+ if(i===6)openReward({type:"rare"});else openReward({type:"skin",i:i});
+};
+document.querySelectorAll("#diffSeg button").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("#diffSeg button").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");S.diff=b.getAttribute("data-d");renderGoal();};});
+$("langBtn").onclick=function(){S.lang=S.lang==="en"?"ceb":"en";applyLang()};
+$("soundBtn").onclick=function(){S.sound=!S.sound;$("soundBtn").textContent=S.sound?"🔊 SFX":"🔇 SFX Off";toast(S.sound?"🔊 Sound effects on":"🔇 Sound effects off — music has its own mute in the Music Library")};
+$("howBtn").onclick=function(){$("howOv").classList.add("on")};
+$("howBtn2").onclick=function(){$("howOv").classList.add("on")};
+$("howCloseBtn").onclick=function(){$("howOv").classList.remove("on")};
+function openAbout(){$("aboutOv").classList.add("on");var sh=$("aboutOv").querySelector(".sheet");if(sh)sh.scrollTop=0;}
+function closeAbout(){$("aboutOv").classList.remove("on");}
+$("aboutBtn").onclick=openAbout;
+$("lbAboutBtn").onclick=openAbout;
+$("aboutCloseBtn").onclick=closeAbout;
+$("aboutCloseTop").onclick=closeAbout;
+$("aboutOv").addEventListener("click",function(e){if(e.target===$("aboutOv"))closeAbout();});
+
+/* ---------------- audio ---------------- */
+var AC=null;
+function beep(f,d,type,g){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ var o=AC.createOscillator(),gn=AC.createGain();o.type=type||"sine";o.frequency.value=f;gn.gain.setValueAtTime(g||.12,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.12));o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12));}catch(e){}}
+/* ---------------- music library (original tracks, warm synth band) ----------------
+   Every track is composed in code for Snake Arena — piano/guitar-like tones,
+   warm pad chords, round bass and soft drums through reverb + gentle echo.
+   No copyrighted songs, no external files. Unlocked = Downloaded in this
+   prototype (kept in-page; real download/storage at live integration).
+   FM Radio below is the main listening; these tracks are the fallback. */
+var TRACKS=[
+ {title:"Sunny Slither",mood:"Happy",icon:"☀️",cost:0,need:0,bpm:104,root:60,style:"pop",lead:"piano",desc:"Warm piano pop — catchy & sunny",
+  scale:[0,2,4,7,9],chords:[[0,0],[7,0],[9,1],[5,0],[0,0],[7,0],[5,0],[7,0]],
+  mel:[3,0,5,6,5,0,3,2, 3,0,5,6,8,0,6,5, 5,0,6,5,3,0,2,3, 5,0,3,2,1,0,0,0,
+       3,0,5,6,5,0,3,2, 3,0,5,8,6,0,5,3, 2,0,3,5,6,5,3,2, 3,0,2,0,1,0,0,0]},
+ {title:"Island Breeze",mood:"Chill",icon:"🏝️",cost:0,need:0,bpm:78,root:53,style:"chill",lead:"guitar",desc:"Soft guitar & warm chords, island sway",
+  scale:[0,2,4,7,9],chords:[[0,0],[9,1],[2,1],[7,0],[0,0],[9,1],[5,0],[7,0]],
+  mel:[5,0,0,3,0,0,2,0, 3,0,0,5,0,0,6,0, 5,0,0,3,0,2,0,0, 1,0,0,0,0,0,0,0,
+       5,0,0,6,0,0,5,3, 2,0,0,3,0,0,5,0, 3,0,2,0,1,0,0,0, 1,0,0,0,0,0,0,0]},
+ {title:"Candy Pop",mood:"Happy",icon:"🍬",cost:400,need:1,bpm:118,root:62,style:"pop",lead:"piano",desc:"Sweet bubblegum pop with soft drums",
+  scale:[0,2,4,7,9],chords:[[0,0],[5,0],[9,1],[7,0],[0,0],[5,0],[7,0],[7,0]],
+  mel:[6,0,5,6,8,0,6,5, 3,0,5,6,5,0,3,0, 6,0,5,6,8,0,10,8, 6,0,5,3,2,0,3,0,
+       6,0,5,6,8,0,6,5, 3,0,5,3,2,0,1,2, 3,0,5,6,5,3,2,3, 1,0,0,0,0,0,0,0]},
+ {title:"Arena Rush",mood:"Energy",icon:"⚡",cost:300,need:1,bpm:126,root:57,style:"dance",lead:"synth",desc:"Dance groove for big arenas & boosting",
+  scale:[0,3,5,7,10],chords:[[0,1],[8,0],[3,0],[10,0],[0,1],[8,0],[3,0],[10,0]],
+  mel:[6,0,6,5,6,0,8,6, 5,0,5,4,5,0,3,0, 6,0,6,5,6,0,8,10, 8,0,6,5,4,0,3,0,
+       6,0,6,5,6,0,8,6, 5,0,5,4,6,0,5,4, 3,0,4,5,6,5,4,3, 1,0,0,0,0,0,0,0]},
+ {title:"Ocean Drift",mood:"Chill",icon:"🌊",cost:600,need:2,bpm:72,root:51,style:"ballad",lead:"piano",desc:"Slow piano waves, headset friendly",
+  scale:[0,2,4,7,9],chords:[[0,0],[9,1],[5,0],[7,0],[0,0],[9,1],[5,0],[7,0]],
+  mel:[3,0,0,5,0,0,6,5, 3,0,0,2,0,0,1,0, 3,0,0,5,0,0,8,6, 5,0,0,3,0,0,0,0,
+       3,0,0,5,0,0,6,8, 6,0,0,5,3,0,2,0, 3,0,2,0,1,0,0,0, 1,0,0,0,0,0,0,0]},
+ {title:"Midnight Love Song",mood:"Love",icon:"💖",cost:500,need:2,bpm:76,root:57,style:"ballad",lead:"piano",desc:"Romantic piano love-song melody",
+  scale:[0,2,4,7,9],chords:[[9,1],[5,0],[0,0],[7,0],[9,1],[5,0],[7,0],[7,0]],
+  mel:[5,0,0,6,5,0,3,0, 2,0,0,3,5,0,0,0, 5,0,0,6,8,0,6,5, 3,0,0,2,0,0,0,0,
+       5,0,0,6,5,0,3,5, 6,0,0,5,3,0,2,3, 2,0,0,1,2,0,0,0, 1,0,0,0,0,0,0,0]},
+ {title:"Champion March",mood:"Victory",icon:"🏆",cost:800,need:2,bpm:100,root:60,style:"march",lead:"piano",desc:"Hero piano march for level champions",
+  scale:[0,2,4,5,7,9,11],chords:[[0,0],[5,0],[7,0],[0,0],[9,1],[5,0],[7,0],[0,0]],
+  mel:[1,0,3,5,5,0,6,5, 8,0,7,6,5,0,3,0, 1,0,3,5,6,0,8,6, 5,0,3,2,1,0,0,0,
+       1,0,3,5,5,0,6,8, 10,0,8,7,6,0,5,0, 8,0,6,5,3,0,2,3, 1,0,0,0,0,0,0,0]},
+ {title:"Neon Boost",mood:"Energy",icon:"🌈",cost:1000,need:3,bpm:132,root:54,style:"dance",lead:"synth",desc:"Legendary neon dance track",
+  scale:[0,3,5,7,10],chords:[[0,1],[10,0],[8,0],[10,0],[0,1],[10,0],[8,0],[10,0]],
+  mel:[6,0,5,6,8,0,6,5, 4,0,5,6,5,0,4,3, 6,0,5,6,10,0,8,6, 5,0,4,3,1,0,0,0,
+       6,0,5,6,8,0,6,5, 4,0,5,4,3,0,4,0, 6,0,8,6,5,4,3,4, 1,0,0,0,0,0,0,0]}
+];
+var musicGain=null,reverbSend=null,echoSend=null,noiseBuf=null;
+var MUS={timer:null,step:0,nextTime:0,previewTrack:-1,previewTimer:null};
+function ensureAudio(){
+ AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+ if(AC.state==="suspended")AC.resume();
+ if(!musicGain){
+   var comp=AC.createDynamicsCompressor();
+   comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=4;
+   comp.attack.value=.01;comp.release.value=.24;comp.connect(AC.destination);
+   musicGain=AC.createGain();musicGain.connect(comp);
+   /* generated hall reverb */
+   var len=Math.floor(AC.sampleRate*1.9),imp=AC.createBuffer(2,len,AC.sampleRate);
+   for(var ch=0;ch<2;ch++){var d=imp.getChannelData(ch);
+     for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+   var conv=AC.createConvolver();conv.buffer=imp;
+   var revGain=AC.createGain();revGain.gain.value=.5;
+   reverbSend=AC.createGain();reverbSend.gain.value=.34;
+   reverbSend.connect(conv);conv.connect(revGain);revGain.connect(musicGain);
+   /* gentle dotted echo for the lead */
+   var delay=AC.createDelay(1);delay.delayTime.value=.27;
+   var fb=AC.createGain();fb.gain.value=.26;
+   var dfilt=AC.createBiquadFilter();dfilt.type="lowpass";dfilt.frequency.value=2600;
+   var echoGain=AC.createGain();echoGain.gain.value=.5;
+   echoSend=AC.createGain();echoSend.gain.value=.16;
+   echoSend.connect(delay);delay.connect(dfilt);dfilt.connect(fb);fb.connect(delay);
+   delay.connect(echoGain);echoGain.connect(musicGain);
+   var nlen=AC.sampleRate,nd;
+   noiseBuf=AC.createBuffer(1,nlen,AC.sampleRate);nd=noiseBuf.getChannelData(0);
+   for(var j=0;j<nlen;j++)nd[j]=Math.random()*2-1;
+ }
+ musicGain.gain.value=S.musicMuted?0:S.musicVol*.85;
+ return AC;
+}
+function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
+function voice(midi,time,dur,kind,gain){
+ var g=AC.createGain();g.gain.value=0;
+ var filt=AC.createBiquadFilter();filt.type="lowpass";
+ g.connect(filt);filt.connect(musicGain);
+ if(kind!=="bass"&&kind!=="pad"){g.connect(reverbSend);}
+ if(kind==="piano"||kind==="guitar"||kind==="synth")g.connect(echoSend);
+ var oscs=[];
+ function osc(type,detune,og){
+   var o=AC.createOscillator();o.type=type;o.frequency.value=midiHz(midi);o.detune.value=detune||0;
+   var ogain=AC.createGain();ogain.gain.value=og;o.connect(ogain);ogain.connect(g);oscs.push(o);return o;}
+ if(kind==="piano"){
+   filt.frequency.setValueAtTime(3200,time);filt.frequency.exponentialRampToValueAtTime(1100,time+dur);
+   osc("triangle",0,.85);osc("sine",0,.55);
+   var o3=AC.createOscillator();o3.type="sine";o3.frequency.value=midiHz(midi)*2;
+   var g3=AC.createGain();g3.gain.value=.18;o3.connect(g3);g3.connect(g);oscs.push(o3);
+   g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(gain,time+.008);
+   g.gain.exponentialRampToValueAtTime(gain*.38,time+Math.min(.32,dur*.5));
+   g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+ }else if(kind==="guitar"){
+   filt.frequency.setValueAtTime(3600,time);filt.frequency.exponentialRampToValueAtTime(750,time+dur*.8);
+   osc("sawtooth",0,.34);osc("triangle",4,.5);
+   g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(gain,time+.006);
+   g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+ }else if(kind==="synth"){
+   filt.frequency.setValueAtTime(2400,time);filt.frequency.exponentialRampToValueAtTime(900,time+dur);
+   osc("sawtooth",-6,.3);osc("sawtooth",6,.3);osc("triangle",0,.5);
+   g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(gain,time+.02);
+   g.gain.setValueAtTime(gain*.8,time+dur*.55);
+   g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+ }else if(kind==="pad"){
+   filt.frequency.value=1500;
+   osc("triangle",-7,.5);osc("triangle",7,.5);osc("sine",0,.4);
+   g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(gain,time+Math.min(.5,dur*.3));
+   g.gain.setValueAtTime(gain,time+Math.max(0,dur-.35));
+   g.gain.linearRampToValueAtTime(0,time+dur);
+ }else{ /* bass */
+   filt.frequency.value=520;
+   osc("sine",0,.9);osc("triangle",0,.45);
+   g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(gain,time+.015);
+   g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+ }
+ oscs.forEach(function(o){o.start(time);o.stop(time+dur+.08);});
+}
+function drum(kind,time,gain){
+ if(kind==="kick"){
+   var o=AC.createOscillator(),g=AC.createGain();
+   o.type="sine";o.frequency.setValueAtTime(150,time);
+   o.frequency.exponentialRampToValueAtTime(46,time+.13);
+   g.gain.setValueAtTime(gain,time);g.gain.exponentialRampToValueAtTime(.0001,time+.24);
+   o.connect(g);g.connect(musicGain);o.start(time);o.stop(time+.28);return;
+ }
+ var src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+ var f=AC.createBiquadFilter(),g=AC.createGain(),dur=.06;
+ if(kind==="snare"){f.type="bandpass";f.frequency.value=1900;f.Q.value=.8;dur=.16;}
+ else if(kind==="clap"){f.type="bandpass";f.frequency.value=1200;f.Q.value=1.4;dur=.2;}
+ else if(kind==="brush"){f.type="lowpass";f.frequency.value=3800;dur=.22;}
+ else{f.type="highpass";f.frequency.value=7200;dur=kind==="ohat"?.22:.045;}
+ g.gain.setValueAtTime(gain,time);g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+ src.connect(f);f.connect(g);g.connect(musicGain);
+ if(kind==="snare"||kind==="clap")g.connect(reverbSend);
+ src.start(time);src.stop(time+dur+.03);
+}
+function scheduleStep(step,time,tr){
+ var stepDur=60/tr.bpm/2,barLen=8;
+ var bar=Math.floor(step/barLen)%tr.chords.length,sib=step%barLen;
+ var chord=tr.chords[bar],cRoot=tr.root+chord[0];
+ var tones=chord[1]?[0,3,7,10]:[0,4,7,11];
+ var soft=(tr.style==="ballad"||tr.style==="chill");
+ /* warm pad chords, one per bar */
+ if(sib===0){
+   for(var t=0;t<3;t++)voice(cRoot+tones[t],time,stepDur*barLen*1.02,"pad",soft?.052:.04);
+   if(soft)voice(cRoot+tones[3]+12,time,stepDur*barLen,"pad",.02);
+ }
+ /* piano/guitar arpeggio on gentle styles */
+ if(soft){
+   var arp=[0,1,2,3,2,1,2,3][sib];
+   voice(cRoot+12+tones[arp],time,stepDur*2.6,tr.style==="chill"?"guitar":"piano",.052);
+ }
+ /* melody */
+ var deg=tr.mel[step%tr.mel.length];
+ if(deg>0){
+   var idx=deg-1,midi=tr.root+12+tr.scale[idx%tr.scale.length]+12*Math.floor(idx/tr.scale.length);
+   voice(midi,time,stepDur*(soft?3.4:2.2),tr.lead,tr.lead==="guitar"?.13:.15);
+ }
+ /* round bass */
+ var bassRoot=cRoot-12;
+ if(tr.style==="dance"){
+   voice(bassRoot+(sib%2?12:0),time,stepDur*1.1,"bass",.15);
+ }else if(tr.style==="march"){
+   if(sib%2===0)voice(bassRoot+(sib===6?7:0),time,stepDur*1.7,"bass",.14);
+ }else if(soft){
+   if(sib===0)voice(bassRoot,time,stepDur*4.5,"bass",.13);
+   if(sib===4)voice(bassRoot+7,time,stepDur*3.5,"bass",.1);
+ }else{ /* pop */
+   if(sib===0||sib===4)voice(bassRoot,time,stepDur*2.6,"bass",.15);
+   if(sib===6)voice(bassRoot+7,time,stepDur*1.8,"bass",.11);
+   if(sib===3)voice(bassRoot+12,time,stepDur*1.2,"bass",.07);
+ }
+ /* soft drums */
+ if(tr.style==="dance"){
+   if(sib%2===0)drum("kick",time,.34);
+   if(sib===2||sib===6)drum("clap",time,.1);
+   if(sib%2===1)drum("ohat",time,.045);
+ }else if(tr.style==="march"){
+   if(sib===0||sib===4)drum("kick",time,.3);
+   if(sib===2||sib===6)drum("snare",time,.1);
+   if(sib%2===1)drum("hat",time,.03);
+ }else if(tr.style==="ballad"){
+   if(sib===0)drum("kick",time,.14);
+   if(sib===4)drum("brush",time,.035);
+ }else if(tr.style==="chill"){
+   if(sib===0)drum("kick",time,.18);
+   if(sib===4)drum("snare",time,.05);
+   if(sib===2||sib===6)drum("hat",time,.028);
+ }else{ /* pop */
+   if(sib===0||sib===4)drum("kick",time,.3);
+   if(sib===2||sib===6)drum("snare",time,.09);
+   drum("hat",time,sib%2?.04:.022);
+ }
+}
+function activeTrackIdx(){return MUS.previewTrack>=0?MUS.previewTrack:S.musicTrack}
+function startMusic(idx,preview){
+ try{ensureAudio();}catch(e){toast("🎧 Tap again to start music");return}
+ stopFM();
+ S.audioMode="music";
+ clearInterval(MUS.timer);clearTimeout(MUS.previewTimer);
+ if(preview){MUS.previewTrack=idx;}else{MUS.previewTrack=-1;S.musicTrack=idx;}
+ S.musicPlaying=true;MUS.step=0;MUS.nextTime=AC.currentTime+.07;
+ var tr=TRACKS[idx],stepDur=60/tr.bpm/2;
+ var swing=(tr.style==="chill"||tr.style==="ballad")?stepDur*.14:0;
+ MUS.timer=setInterval(function(){
+   while(MUS.nextTime<AC.currentTime+.3){
+     scheduleStep(MUS.step,MUS.nextTime+(MUS.step%2?swing:0),tr);
+     MUS.step++;MUS.nextTime+=stepDur;
+   }
+ },90);
+ if(preview){
+   MUS.previewTimer=setTimeout(function(){
+     if(MUS.previewTrack===idx){stopMusic();toast("🎧 Preview finished — Watch & Unlock or buy to keep "+tr.title+"!");}
+   },15000);
+ }
+ renderMusic();renderFM();
+}
+function stopMusic(){
+ clearInterval(MUS.timer);clearTimeout(MUS.previewTimer);
+ MUS.timer=null;MUS.previewTrack=-1;S.musicPlaying=false;renderMusic();
+}
+function toggleMusic(){
+ if(S.musicPlaying)stopMusic();
+ else startMusic(S.musicTrack,false);
+}
+function stepTrack(dir){
+ var idx=S.musicTrack;
+ for(var k=0;k<TRACKS.length;k++){
+   idx=(idx+dir+TRACKS.length)%TRACKS.length;
+   if(S.trackUnlocked[idx])break;
+ }
+ startMusic(idx,false);
+ toast("🎧 "+TRACKS[idx].icon+" "+TRACKS[idx].title);
+}
+function renderTrackList(){
+ var q=S.musicSearch.trim().toLowerCase(),html="",shown=0;
+ TRACKS.forEach(function(tr,i){
+   if(S.musicFilter!=="all"&&tr.mood!==S.musicFilter)return;
+   if(q&&(tr.title+" "+tr.mood+" "+tr.desc).toLowerCase().indexOf(q)<0)return;
+   shown++;
+   var unlocked=!!S.trackUnlocked[i],prog=S.trackProg[i]||0;
+   var isPlaying=S.musicPlaying&&activeTrackIdx()===i;
+   html+='<div class="track'+(isPlaying?" playing":S.musicTrack===i?" selected":"")+'">'
+     +'<div class="tico">'+tr.icon+"</div>"
+     +'<div class="ttxt"><b>'+tr.title+" · "+tr.mood+"</b><span>"+tr.desc+"</span><span>"
+     +(unlocked?"⬇ Downloaded ✓ · Available offline in prototype"+(S.musicTrack===i?" · ⭐ Selected track":"")
+               :"🔒 Locked · 🪙 "+tr.cost+" Test Coins · Watch & Unlock "+prog+" / "+tr.need)
+     +"</span></div>"
+     +'<div class="tbtns">';
+   if(unlocked){
+     html+='<button data-track="'+i+'" data-act="play">'+(isPlaying?"⏸ Pause":"▶ Play")+"</button>";
+   }else{
+     html+='<button class="prev" data-track="'+i+'" data-act="preview">'+(isPlaying?"⏸ Stop":"▶ Preview")+"</button>"
+          +'<button class="watch" data-track="'+i+'" data-act="watch">▶ Watch &amp; Unlock '+prog+"/"+tr.need+"</button>"
+          +'<button class="buy" data-track="'+i+'" data-act="buy">🪙 '+tr.cost+"</button>";
+   }
+   html+="</div></div>";
+ });
+ $("trackList").innerHTML=shown?html:'<p style="font-weight:800;color:#1d6b4f;margin:12px 0 0">🔎 No music found — try “happy”, “love”, “chill”, “energy” or a title.</p>';
+ document.querySelectorAll("#trackList button[data-track]").forEach(function(b){
+   b.onclick=function(){
+     var i=parseInt(b.getAttribute("data-track"),10),act=b.getAttribute("data-act"),tr=TRACKS[i];
+     if(act==="play"){if(S.musicPlaying&&activeTrackIdx()===i&&MUS.previewTrack<0)stopMusic();else startMusic(i,false);}
+     else if(act==="preview"){if(S.musicPlaying&&MUS.previewTrack===i)stopMusic();
+       else{startMusic(i,true);toast("🎧 Previewing "+tr.title+" — unlock to download & keep it!");}}
+     else if(act==="watch"){openReward({type:"track",i:i});}
+     else if(act==="buy"){
+       if(S.coins>=tr.cost){S.coins-=tr.cost;$("coinBal").textContent=S.coins;S.trackUnlocked[i]=1;S.musicTrack=i;renderMusic();renderSkins();toast("⬇ "+tr.title+" downloaded ✓ — tap ▶ Play!");beep(1180,.2,"triangle",.15);}
+       else toast("🪙 Need "+tr.cost+" Test Coins (you have "+S.coins+"). Play to earn more, or Watch & Unlock!");
+     }
+   };
+ });
+}
+function renderMusic(){
+ var idx=activeTrackIdx(),tr=TRACKS[idx];
+ var previewing=MUS.previewTrack>=0;
+ $("nowDisc").textContent=tr.icon;
+ $("nowTitle").textContent=(previewing?"Preview: ":"")+tr.title;
+ $("nowSub").textContent=S.musicPlaying
+   ?("🎧 "+(previewing?"Preview playing":"Now playing · loops in menu & game")+" · "+tr.mood+(S.musicMuted?" · 🔇 Muted":""))
+   :("⭐ Selected: "+TRACKS[S.musicTrack].title+" · Tap ▶ Play — loops in menu & game");
+ $("playMusicBtn").textContent=S.musicPlaying?"⏸":"▶";
+ $("muteMusicBtn").textContent=S.musicMuted?"🔇 Music Muted":"🔊 Music On";
+ renderTrackList();renderAudioChrome();
+}
+$("playMusicBtn").onclick=toggleMusic;
+$("nextTrackBtn").onclick=function(){stepTrack(1)};
+$("prevTrackBtn").onclick=function(){stepTrack(-1)};
+$("muteMusicBtn").onclick=function(){
+ S.musicMuted=!S.musicMuted;
+ if(musicGain)musicGain.gain.value=S.musicMuted?0:S.musicVol*.85;
+ renderMusic();toast(S.musicMuted?"🔇 Music muted":"🔊 Music on");
+};
+$("volRange").addEventListener("input",function(){
+ S.musicVol=parseInt(this.value,10)/100;
+ if(S.musicVol>0)S.musicMuted=false;
+ if(musicGain)musicGain.gain.value=S.musicMuted?0:S.musicVol*.85;
+ $("muteMusicBtn").textContent=S.musicMuted?"🔇 Music Muted":"🔊 Music On";
+});
+$("musicSearch").addEventListener("input",function(){S.musicSearch=this.value;renderTrackList();});
+document.querySelectorAll("#moodChips button").forEach(function(b){
+ b.onclick=function(){
+   document.querySelectorAll("#moodChips button").forEach(function(x){x.classList.remove("sel")});
+   b.classList.add("sel");S.musicFilter=b.getAttribute("data-mood");renderTrackList();
+ };
+});
+
+/* ---------------- FM Radio (live public station streams) ----------------
+   Stream URLs are the stations' public streams, each endpoint tested live
+   (audio response) on 2026-12-15; dead/geo-barked endpoints were removed.
+   No download/record: playback only, station ads/announcements are theirs. */
+var STATIONS=[
+ {n:"90.7 Love Radio Manila",freq:"90.7 FM",country:"🇵🇭 Philippines · Manila",genre:"OPM · Love · Masa hits",icon:"💖",tags:"ph love opm",kw:"love radio manila dzmb 90.7 abs masa",
+  url:"https://azura.loveradio.com.ph/listen/love_radio_manila/radio.mp3"},
+ {n:"96.3 Easy Rock Manila",freq:"96.3 FM",country:"🇵🇭 Philippines · Manila",genre:"Soft rock · Love songs · OPM",icon:"🎸",tags:"ph rock love opm chill",kw:"96.3 easy rock wrock wt rock dwrk soft rock",
+  url:"https://azura.easyrock.com.ph/listen/easy_rock_manila/radio.mp3"},
+ {n:"MOR · FMR Star Radio 101.9 Manila",freq:"101.9 FM",country:"🇵🇭 Philippines · Manila",genre:"OPM · Pop · ABS-CBN MOR",icon:"🎤",tags:"ph opm love",kw:"mor abs-cbn abs cbn 101.9 fmr star radio opm",
+  url:"https://28093.live.streamtheworld.com/MORFM_S01AAC_SC"},
+ {n:"DZMM Radyo Patrol 630",freq:"630 AM",country:"🇵🇭 Philippines · Manila",genre:"News · Talk · ABS-CBN",icon:"📰",tags:"ph news",kw:"dzmm radyopatrol 630 abs-cbn abs cbn news teleradyo radyo 630",
+  url:"https://us1.amfmph.com:8852/live"},
+ {n:"Magic 89.9 Manila",freq:"89.9 FM",country:"🇵🇭 Philippines · Manila",genre:"Pop · Top 40 · English hits",icon:"✨",tags:"ph opm dance",kw:"magic 89.9 pop hits english",
+  url:"https://playerservices.streamtheworld.com/api/livestream-redirect/LIN_MAGIC899AAC_SC"},
+ {n:"91.5 Win Radio Manila",freq:"91.5 FM",country:"🇵🇭 Philippines · Manila",genre:"OPM · Pop · Masa",icon:"🏆",tags:"ph opm love",kw:"win radio 91.5 manila opm",
+  url:"https://stream.zeno.fm/2ss1hgnu6hhvv"},
+ {n:"Love Radio Cebu",freq:"Cebu",country:"🇵🇭 Philippines · Cebu",genre:"OPM · Love · Bisaya masa",icon:"💖",tags:"ph love opm",kw:"love radio cebu bisaya",
+  url:"https://loveradiocebu.radioca.st/stream"},
+ {n:"102.7 Easy Rock Cebu",freq:"102.7 FM",country:"🇵🇭 Philippines · Cebu",genre:"Soft rock · Love songs",icon:"🎸",tags:"ph rock love chill",kw:"easy rock cebu 102.7 soft rock",
+  url:"https://easyrockcebu.radioca.st/stream"},
+ {n:"106.3 Energy FM Naga",freq:"106.3 FM",country:"🇵🇭 Philippines · Naga",genre:"OPM · Pop · Dance",icon:"⚡",tags:"ph opm dance",kw:"energy fm naga 106.3 pop",
+  url:"https://stream.zeno.fm/klewk28qlqquv"},
+ {n:"98.9 Budots FM",freq:"98.9 FM",country:"🇵🇭 Philippines",genre:"Budots · Remix · Dance",icon:"💃",tags:"ph dance opm",kw:"budots remix dance bisaya",
+  url:"https://stream.zeno.fm/2uhuu5hvzqzuv"},
+ {n:"OPM Radio 105.5",freq:"105.5 FM",country:"🇵🇭 Philippines",genre:"OPM hits · Love songs",icon:"🎤",tags:"ph opm love",kw:"opm radio 105.5 pinoy hits love",
+  url:"https://listen.streamaudio.co/proxy/kaibiganradio/opm"},
+ {n:"90s Pinoy Alternative",freq:"Online",country:"🇵🇭 Philippines",genre:"90s OPM · Alternative rock",icon:"🎸",tags:"ph rock opm",kw:"90s pinoy alternative opm rock eraserheads era",
+  url:"https://cast3.my-control-panel.com/proxy/ronald/stream"},
+ {n:"DYHP 612 RMN Cebu",freq:"612 AM",country:"🇵🇭 Philippines · Cebu",genre:"News · Talk · Bisaya",icon:"📰",tags:"ph news",kw:"dyhp rmn cebu 612 news bisaya",
+  url:"https://de3.amfmph.com/ssl/rmncebu?mp=%2Fstream"},
+ {n:"DZRH Manila 666",freq:"666 AM",country:"🇵🇭 Philippines · Manila",genre:"News · Talk · Drama",icon:"📰",tags:"ph news",kw:"dzrh 666 manila news drama",
+  url:"https://azura.dzrh.com.ph/listen/dzrh_manila/radio.mp3"},
+ {n:"95.9 Hi FM Oman",freq:"95.9 FM",country:"🇴🇲 Oman · Muscat",genre:"English pop · Top 40",icon:"🎤",tags:"oman gulf opm",kw:"hi fm oman 95.9 muscat english pop",
+  url:"https://listen-hifmtemp.sharp-stream.com/hifmmid.mp3"},
+ {n:"102.7 Hala FM Oman",freq:"102.7 FM",country:"🇴🇲 Oman · Muscat",genre:"Arabic pop · Top 40",icon:"🌙",tags:"oman gulf dance",kw:"hala fm oman 102.7 muscat arabic",
+  url:"https://listen-halafm.sharp-stream.com/halafmlow.mp3"},
+ {n:"105.3 Muscat FM",freq:"105.3 FM",country:"🇴🇲 Oman · Muscat",genre:"Arabic · Pop",icon:"🇴🇲",tags:"oman gulf",kw:"muscat fm 105.3 oman arabic pop",
+  url:"https://stream.aiir.com/r9fyk1khuywtv"},
+ {n:"91.4 So Radio Oman",freq:"91.4 FM",country:"🇴🇲 Oman · Muscat",genre:"Rock · Classic rock",icon:"🎸",tags:"oman gulf rock",kw:"so radio oman 91.4 rock muscat",
+  url:"https://listen-soradio.sharp-stream.com/soradio_high.mp3"},
+ {n:"90.4 Oman FM (English)",freq:"90.4 FM",country:"🇴🇲 Oman · Muscat",genre:"English · Music · News",icon:"🇴🇲",tags:"oman gulf news chill",kw:"oman fm 90.4 english muscat radio oman",
+  url:"https://partwota.cdn.mgmlcdn.com/omengrdoorg/omengrdo.stream_aac/chunklist.m3u8"},
+ {n:"94.3 Qabayan Radio Qatar",freq:"94.3 FM",country:"🇶🇦 Qatar · Doha",genre:"Filipino · OPM · OFW",icon:"🇵🇭",tags:"gulf opm love",kw:"qabayan 94.3 qatar doha filipino ofw opm",
+  url:"https://c2.radioboss.fm:8478/live"},
+ {n:"TAG 91.1 Dubai",freq:"91.1 FM",country:"🇦🇪 UAE · Dubai",genre:"Filipino · OPM · OFW",icon:"🇵🇭",tags:"gulf opm love",kw:"tag 91.1 dubai uae filipino ofw opm",
+  url:"https://cast4.servcast.net/proxy/v81radioworldwide/live"},
+ {n:"Bestfriend FM Saudi Arabia",freq:"Online",country:"🇸🇦 Saudi Arabia",genre:"Filipino · OPM · OFW",icon:"🇵🇭",tags:"gulf opm love",kw:"bestfriend fm saudi filipino ofw opm",
+  url:"https://stream-47.zeno.fm/ewvmpjn7kultv"},
+ {n:"LOVE.radio — Only Love Songs",freq:"Online",country:"🌐 World",genre:"Love songs 70s · 80s · 90s",icon:"💖",tags:"world love chill",kw:"love radio only love songs romantic oldies",
+  url:"https://loveradio.streamingmedia.it/england"},
+ {n:"181.FM The Heart",freq:"Online",country:"🇺🇸 USA",genre:"Love songs · Soft pop",icon:"💖",tags:"world love chill",kw:"181 fm heart love songs usa soft",
+  url:"https://listen.181fm.com/181-heart_128k.mp3"},
+ {n:"SomaFM PopTron",freq:"Online",country:"🇺🇸 USA · San Francisco",genre:"Electropop · Indie pop",icon:"🎤",tags:"world opm dance",kw:"somafm poptron pop usa electropop",
+  url:"https://ice6.somafm.com/poptron-128-mp3"},
+ {n:"SomaFM Indie Pop Rocks",freq:"Online",country:"🇺🇸 USA · San Francisco",genre:"Indie pop · Indie rock",icon:"🎸",tags:"world rock opm",kw:"somafm indie pop rocks usa",
+  url:"https://ice6.somafm.com/indiepop-128-aac"},
+ {n:"SomaFM Lush",freq:"Online",country:"🇺🇸 USA · San Francisco",genre:"Chill vocals · Love · Lounge",icon:"🌊",tags:"world chill love",kw:"somafm lush chill lounge vocals",
+  url:"https://ice6.somafm.com/lush-128-mp3"},
+ {n:"SomaFM Groove Salad",freq:"Online",country:"🇺🇸 USA · San Francisco",genre:"Chillout · Downtempo",icon:"🥗",tags:"world chill",kw:"somafm groove salad chillout ambient",
+  url:"https://ice4.somafm.com/groovesalad-128-mp3"},
+ {n:"SomaFM Left Coast 70s",freq:"Online",country:"🇺🇸 USA · San Francisco",genre:"70s soft rock · Love oldies",icon:"🎸",tags:"world rock love chill",kw:"somafm left coast 70s soft rock oldies",
+  url:"https://ice4.somafm.com/seventies-320-mp3"},
+ {n:"Dance Wave!",freq:"Online",country:"🌐 World",genre:"Club dance · House · Trance",icon:"💃",tags:"world dance",kw:"dance wave club house trance edm",
+  url:"https://dancewave.online/dance.mp3"},
+ {n:"Heart Dance UK",freq:"Online",country:"🇬🇧 UK",genre:"Dance pop · Club classics",icon:"💃",tags:"world dance opm",kw:"heart dance uk dance pop club",
+  url:"https://media-ssl.musicradio.com/HeartDanceMP3"},
+ {n:"Smooth Chill UK",freq:"Online",country:"🇬🇧 UK",genre:"Chill · Soft pop",icon:"🌊",tags:"world chill love",kw:"smooth chill uk chill soft pop",
+  url:"https://media-ssl.musicradio.com/ChillMP3"},
+ {n:"bigFM Tomorrowland One World Radio",freq:"Online",country:"🇩🇪 Germany · World",genre:"EDM · Dance festival",icon:"🎪",tags:"world dance",kw:"bigfm tomorrowland edm dance festival",
+  url:"https://stream.bigfm.de/tomorrowland/mp3-128/radiobrowser"},
+ {n:"BBC World Service",freq:"Online",country:"🇬🇧 UK · World",genre:"World news · Talk",icon:"📰",tags:"world news",kw:"bbc world service news uk english",
+  url:"https://stream.live.vc.bbcmedia.co.uk/bbc_world_service"}
+];
+var fmAudio=new Audio();
+fmAudio.preload="none";
+var fmGen=0,fmWant=false,fmTimer=null;
+function fmStation(){return STATIONS[S.fmStation]}
+function showFmUnavail(msg){
+ var box=$("fmUnavail");
+ box.innerHTML="⚠️ "+msg+
+  '<button id="fmFallbackBtn">🎵 Play original tracks instead (Music Library)</button>';
+ box.classList.add("on");
+ $("fmFallbackBtn").onclick=function(){
+   box.classList.remove("on");showAudioTab("music");startMusic(S.musicTrack,false);
+ };
+}
+function hideFmUnavail(){$("fmUnavail").classList.remove("on");}
+function fmUnavailable(gen,stillTrying){
+ if(gen!==fmGen||!fmWant)return;
+ var st=fmStation();
+ S.fmLoading=false;
+ if(!stillTrying){S.fmPlaying=false;S.fmDead[S.fmStation]=1;fmWant=false;}
+ showFmUnavail("<b>"+st.n+"</b> is unavailable right now on this network — it may be offline, region-blocked, or your connection is slow. "+
+   (stillTrying?"Still trying to connect… ":"")+
+   "Try another station below (Love Radio, 96.3 Easy Rock and MOR are good Philippines choices), or play the original tracks.");
+ renderFM();
+}
+function playFM(i){
+ stopMusic();
+ S.audioMode="fm";S.fmStation=i;
+ var st=fmStation(),gen=++fmGen;
+ fmWant=true;S.fmLoading=true;S.fmPlaying=false;hideFmUnavail();
+ fmAudio.volume=S.fmVol;fmAudio.muted=S.fmMuted;
+ try{fmAudio.pause();}catch(e){}
+ fmAudio.src=st.url; /* always reload: live edge, no old buffered audio */
+ renderFM();
+ clearTimeout(fmTimer);
+ fmTimer=setTimeout(function(){if(S.fmLoading)fmUnavailable(gen,true);},14000);
+ var pr=fmAudio.play();
+ if(pr&&pr.catch)pr.catch(function(){fmUnavailable(gen,false);});
+}
+function stopFM(){
+ if(!fmWant&&!S.fmPlaying&&!S.fmLoading)return;
+ fmWant=false;fmGen++;clearTimeout(fmTimer);
+ S.fmPlaying=false;S.fmLoading=false;
+ try{fmAudio.pause();fmAudio.removeAttribute("src");fmAudio.load();}catch(e){}
+ renderFM();
+}
+function toggleFM(){
+ if(S.fmPlaying||S.fmLoading)stopFM();
+ else playFM(S.fmStation);
+}
+function stepStation(dir){
+ playFM((S.fmStation+dir+STATIONS.length)%STATIONS.length);
+ toast("📻 "+fmStation().n);
+}
+fmAudio.addEventListener("playing",function(){
+ if(!fmWant)return;
+ clearTimeout(fmTimer);S.fmLoading=false;S.fmPlaying=true;
+ delete S.fmDead[S.fmStation];hideFmUnavail();renderFM();
+});
+fmAudio.addEventListener("waiting",function(){
+ if(fmWant&&!S.fmPlaying){S.fmLoading=true;renderFM();}
+});
+fmAudio.addEventListener("error",function(){
+ if(fmWant)fmUnavailable(fmGen,false);
+});
+fmAudio.addEventListener("pause",function(){
+ if(fmWant&&S.fmPlaying){S.fmPlaying=false;renderFM();}
+});
+function favCount(){return Object.keys(S.fmFavs).length}
+function toggleFav(i){
+ if(S.fmFavs[i]){delete S.fmFavs[i];toast("⭐ Removed "+STATIONS[i].n+" from Favorites");renderFM();return;}
+ if(favCount()>=S.fmFavSlots){
+   toast("⭐ Favorite slots full ("+favCount()+"/"+S.fmFavSlots+") — Watch & Unlock +3 more slots!");
+   openReward({type:"fmSlots"});return;
+ }
+ S.fmFavs[i]=1;toast("⭐ "+STATIONS[i].n+" added to Favorites ("+favCount()+"/"+S.fmFavSlots+")");
+ beep(990,.12,"triangle",.12);renderFM();
+}
+function renderFM(){
+ var st=fmStation();
+ $("fmDisc").textContent=st.icon;
+ $("fmNowTitle").textContent=st.n;
+ $("fmNowSub").innerHTML=S.fmPlaying
+   ?('<span class="livedot"></span>LIVE · '+st.country+" · "+st.genre+(S.fmMuted?" · 🔇 Muted":" · 🎧 headset ready, menu & game"))
+   :S.fmLoading?("⏳ Connecting to "+st.n+"…")
+   :("Tap ▶ Play — live FM keeps playing in the menu and in the game 🎧");
+ $("fmPlayBtn").textContent=(S.fmPlaying||S.fmLoading)?"⏸":"▶";
+ $("fmMuteBtn").textContent=S.fmMuted?"🔇 FM Muted":"🔊 FM On";
+ $("fmFavState").textContent="⭐ Favorites "+favCount()+" / "+S.fmFavSlots+" slots";
+ var q=S.fmSearch.trim().toLowerCase(),html="",shown=0;
+ STATIONS.forEach(function(x,i){
+   if(S.fmFilter==="fav"&&!S.fmFavs[i])return;
+   if(S.fmFilter!=="all"&&S.fmFilter!=="fav"&&x.tags.split(" ").indexOf(S.fmFilter)<0)return;
+   if(q&&(x.n+" "+x.freq+" "+x.country+" "+x.genre+" "+x.kw).toLowerCase().indexOf(q)<0)return;
+   shown++;
+   var isCur=S.fmStation===i,isPlaying=isCur&&(S.fmPlaying||S.fmLoading),dead=S.fmDead[i];
+   html+='<div class="track'+(isPlaying?" playing":isCur?" selected":"")+'">'
+     +'<div class="tico">'+x.icon+"</div>"
+     +'<div class="ttxt"><b>'+x.n+"</b><span>"+x.freq+" · "+x.country+" · "+x.genre+"</span><span>"
+     +(isPlaying?(S.fmLoading?"⏳ Connecting…":'<span class="livedot"></span>LIVE now — playing 🎧')
+       :dead?'<span class="dead">⚠️ Unavailable last try — tap Play to retry, or pick another station</span>'
+       :S.fmFavs[i]?"⭐ Favorite station":"Live station — tap ▶ Play")
+     +"</span></div>"
+     +'<div class="tbtns">'
+     +'<button data-station="'+i+'" data-act="play">'+(isPlaying?"⏸ Pause":"▶ Play")+"</button>"
+     +'<button class="fav'+(S.fmFavs[i]?" on":"")+'" data-station="'+i+'" data-act="fav" aria-label="Favorite '+x.n+'">'+(S.fmFavs[i]?"⭐":"☆")+"</button>"
+     +"</div></div>";
+ });
+ $("fmList").innerHTML=shown?html:'<p style="font-weight:800;color:#1d6b4f;margin:12px 0 0">🔎 No station found — try “Love”, “96.3”, “MOR”, “DZMM”, “Oman”, “rock”, “chill” or “news”. Song-title search is not available on FM.</p>';
+ document.querySelectorAll("#fmList button[data-station]").forEach(function(b){
+   b.onclick=function(){
+     var i=parseInt(b.getAttribute("data-station"),10);
+     if(b.getAttribute("data-act")==="fav")toggleFav(i);
+     else if(S.fmStation===i&&(S.fmPlaying||S.fmLoading))stopFM();
+     else playFM(i);
+   };
+ });
+ renderAudioChrome();
+}
+function renderAudioChrome(){
+ var fm=S.audioMode==="fm";
+ var playing=fm?(S.fmPlaying||S.fmLoading):S.musicPlaying;
+ $("pauseTrack").textContent=fm?("📻 "+fmStation().n):("🎧 "+TRACKS[activeTrackIdx()].title);
+ $("pausePlayBtn").textContent=playing?"⏸":"▶";
+ $("musicHudBtn").textContent=playing?(fm?"📻⏸":"🎵⏸"):(fm?"📻":"🎵");
+ $("musicHudBtn").setAttribute("aria-label",fm?"Play or pause FM radio":"Play or pause music");
+}
+function toggleAudio(){if(S.audioMode==="fm")toggleFM();else toggleMusic();}
+function stepAudio(dir){if(S.audioMode==="fm")stepStation(dir);else stepTrack(dir);}
+function showAudioTab(which){
+ var fm=which==="fm";
+ $("fmPane").style.display=fm?"":"none";
+ $("musicPane").style.display=fm?"none":"";
+ $("tabFm").classList.toggle("sel",fm);$("tabMusic").classList.toggle("sel",!fm);
+ $("tabFm").setAttribute("aria-selected",fm?"true":"false");
+ $("tabMusic").setAttribute("aria-selected",fm?"false":"true");
+}
+$("tabFm").onclick=function(){showAudioTab("fm");};
+$("tabMusic").onclick=function(){showAudioTab("music");};
+$("fmPlayBtn").onclick=toggleFM;
+$("fmNextBtn").onclick=function(){stepStation(1)};
+$("fmPrevBtn").onclick=function(){stepStation(-1)};
+$("fmMuteBtn").onclick=function(){
+ S.fmMuted=!S.fmMuted;fmAudio.muted=S.fmMuted;renderFM();
+ toast(S.fmMuted?"🔇 FM muted":"🔊 FM on");
+};
+$("fmVolRange").addEventListener("input",function(){
+ S.fmVol=parseInt(this.value,10)/100;
+ if(S.fmVol>0)S.fmMuted=false;
+ fmAudio.volume=S.fmVol;fmAudio.muted=S.fmMuted;
+ $("fmMuteBtn").textContent=S.fmMuted?"🔇 FM Muted":"🔊 FM On";
+});
+$("fmSearch").addEventListener("input",function(){
+ S.fmSearch=this.value;
+ if(this.value.trim()){S.fmFilter="all";
+   document.querySelectorAll("#fmChips button").forEach(function(x){
+     x.classList.toggle("sel",x.getAttribute("data-fm")==="all");});}
+ renderFM();});
+document.querySelectorAll("#fmChips button").forEach(function(b){
+ b.onclick=function(){
+   document.querySelectorAll("#fmChips button").forEach(function(x){x.classList.remove("sel")});
+   b.classList.add("sel");S.fmFilter=b.getAttribute("data-fm");renderFM();
+ };
+});
+$("fmSlotsBtn").onclick=function(){openReward({type:"fmSlots"});};
+$("pausePlayBtn").onclick=toggleAudio;
+$("musicHudBtn").onclick=function(){toggleAudio();};
+$("pauseNextBtn").onclick=function(){stepAudio(1)};
+$("pausePrevBtn").onclick=function(){stepAudio(-1)};
+
+window.__musicSkinAudit=function(){
+ return{tracks:TRACKS.length,skins:SKINS.length,
+  freeTracks:TRACKS.filter(function(t){return t.cost===0}).length,
+  rarities:SKINS.map(function(x){return x.rarity}),
+  selectedTrack:TRACKS[S.musicTrack].title,equippedSkin:SKINS[S.skin].n,
+  downloaded:Object.keys(S.trackUnlocked).length,fmStations:STATIONS.length,fmStation:fmStation().n,fmPlaying:S.fmPlaying,audioMode:S.audioMode};
+};
+
+
+/* ---------------- game engine ---------------- */
+var WORLD=2300, cv=$("cv"), ctx=cv.getContext("2d"), mapCv=$("map"), mapCtx=mapCv.getContext("2d");
+var G=null, rafId=null, lastT=0, lastFrameAt=Date.now(), staticDrawn=false, mileTimer=null;
+var MILESTONES=[50,75,100,150,200,250,300,400,500,650,800,1000,1250,1500,2000];
+function showMile(txt){var m=$("mile");m.textContent=txt;m.classList.add("on");clearTimeout(mileTimer);mileTimer=setTimeout(function(){m.classList.remove("on")},2400);}
+var stageW=800,stageH=450,landscapeMode=true,rotated=false;
+function layoutStage(){
+ var vw=window.innerWidth,vh=window.innerHeight,st=$("stage");
+ rotated=landscapeMode&&vh>vw;
+ if(rotated){stageW=vh;stageH=vw;st.style.width=vh+"px";st.style.height=vw+"px";st.style.transform="translate(-50%,-50%) rotate(90deg)";}
+ else{stageW=vw;stageH=vh;st.style.width=vw+"px";st.style.height=vh+"px";st.style.transform="translate(-50%,-50%)";}
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ cv.width=Math.round(stageW*dpr);cv.height=Math.round(stageH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ st.classList.toggle("st-short",stageH<=500);
+ st.classList.toggle("st-tiny",stageH<=370);
+ st.classList.toggle("st-narrow",stageW<=560);
+ document.body.classList.toggle("rotated",rotated&&$("game").classList.contains("on"));
+ var narrow=stageW<560;
+ $("landBtn").textContent=narrow?"⤢":(landscapeMode?"⤢ Exit":"⤢ Landscape");
+ $("pauseBtn").textContent=narrow?"❚❚":"❚❚ Pause";
+ fitOverlays();
+ $("backBtn").textContent=narrow?"⌂":"⌂ Menu";
+}
+window.addEventListener("resize",function(){if($("game").classList.contains("on"))layoutStage()});
+window.addEventListener("orientationchange",function(){setTimeout(function(){if($("game").classList.contains("on"))layoutStage()},120)});
+
+function makeSnake(x,y,angle,len,name,skin,isPlayer){
+ return{x:x,y:y,angle:angle,targetAngle:angle,len:len,name:name,skin:skin,isPlayer:!!isPlayer,alive:true,
+  path:[{x:x,y:y}],samples:[],boost:false,aiT:Math.random()*.4,wander:angle,shield:0,magnet:0,double:0,invuln:0,tongue:Math.random()*3};
+}
+function radiusOf(s){return Math.min(42,17+Math.sqrt(s.len)*1.9)}
+function worldR(){return G&&G.world?G.world:WORLD}
+function spawnFood(x,y,big,color){G.food.push({x:x,y:y,r:big?11+Math.random()*5:5+Math.random()*4,v:big?2.2:.55,c:color||["#ffd94d","#ff7aa5","#54c8ff","#7be495","#c792ff","#ffb340"][Math.floor(Math.random()*6)],ph:Math.random()*6.28})}
+function startMatch(level,quick,bonus){
+ var diff=S.diff;
+ var tune=quick?levelTuning(600):bonus?levelTuning(300):levelTuning(level);
+ var cpuCount=Math.min(22,(diff==="easy"?9:diff==="normal"?13:17)+(quick?2:tune.cpuAdd));
+ G={level:level,quick:!!quick,bonus:!!bonus,goal:bonus?{type:"feed",food:0,target:60,label:"Reach length 60"}:(quick?null:levelGoal(level)),time:0,kills:0,eaten:0,over:false,paused:false,
+    food:[],power:[],snakes:[],camX:0,camY:0,scale:1,shake:0,powT:6,gate:null,goalDone:false,mileNext:50,eatPulse:0,tune:tune,world:tune.world,foodTarget:tune.food};
+ staticDrawn=false;boostHeld=false;joyVec=null;$("mile").classList.remove("on");
+ var startLen=20+Math.min(50,Math.floor(level/60));
+ var p=makeSnake(0,0,-Math.PI/2,startLen,"YOU",SKINS[S.skin],true);
+ p.shield=shieldCharges(upgLv("shield")); /* Shield upgrade charges */
+ $("boost").innerHTML="BOOST<br>⚡"+(upgLv("boost")?" Lv"+upgLv("boost"):"");
+ for(var i=1;i<40;i++)p.path.push({x:0,y:i*9});
+ G.player=p;G.snakes.push(p);
+ for(var c=0;c<cpuCount;c++){
+   var a=(c/cpuCount)*6.283+Math.random()*.7,d=470+Math.random()*1050;
+   var cs=makeSnake(Math.cos(a)*d,Math.sin(a)*d,Math.random()*6.283,16+Math.random()*46+tune.cpuLen*(.55+Math.random()*.45),"CPU • "+CPU_NAMES[c%CPU_NAMES.length],
+     {c:CPU_COLORS[c%CPU_COLORS.length][0],c2:CPU_COLORS[c%CPU_COLORS.length][1]},false);
+   for(var j=1;j<40;j++)cs.path.push({x:cs.x-Math.cos(cs.angle)*j*9,y:cs.y-Math.sin(cs.angle)*j*9});
+   G.snakes.push(cs);
+ }
+ for(var f=0;f<tune.food;f++){var fa=Math.random()*6.283,fd=Math.sqrt(Math.random())*(tune.world-90);spawnFood(Math.cos(fa)*fd,Math.sin(fa)*fd,Math.random()<.07);}
+ G.camX=p.x;G.camY=p.y;
+ $("hudLv").textContent=bonus?"⭐ Bonus Level":quick?"⚡ Quick Arena":"Level "+level;
+ ["pauseOv","resultOv","adOv","watchOv"].forEach(function(id){$(id).classList.remove("on")});
+ updateHUD();updateBoard();
+}
+function enterGame(level,quick,bonus){
+ $("menu").style.display="none";$("game").classList.add("on");
+ landscapeMode=true;layoutStage();startMatch(level,quick,bonus);
+ lastT=performance.now();lastFrameAt=Date.now();
+ if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);
+ beep(660,.12,"triangle",.14);setTimeout(function(){beep(880,.14,"triangle",.14)},110);
+}
+function exitToMenu(toLevels){
+ if(G)G.paused=true;
+ boostHeld=false;joyVec=null;
+ $("game").classList.remove("on");$("menu").style.display="";
+ document.body.classList.remove("rotated");
+ ["pauseOv","resultOv","adOv","watchOv"].forEach(function(id){$(id).classList.remove("on")});
+ $("coinBal").textContent=S.coins;renderLevels();renderSkins();renderUpgrades();renderMusic();renderFM();
+ if(toLevels)setTimeout(showLevelMap,60);else window.scrollTo(0,0);
+}
+$("playBtn").onclick=function(){enterGame(S.level,false)};
+$("quickBtn").onclick=function(){enterGame(S.level,true)};
+$("backBtn").onclick=function(){exitToMenu(false)};
+$("quitBtn").onclick=function(){exitToMenu(false)};
+$("resMenuBtn").onclick=function(){exitToMenu(false)};
+$("resLevelsBtn").onclick=function(){exitToMenu(true)};
+$("pauseLevelsBtn").onclick=function(){exitToMenu(true)};
+$("landBtn").onclick=function(){landscapeMode=!landscapeMode;layoutStage();/* layout only: never pauses/resets */};
+$("pauseBtn").onclick=function(){if(G&&!G.over){G.paused=true;boostHeld=false;joyVec=null;hideToast();$("pauseOv").classList.add("on");fitOverlay($("pauseOv"));}};
+$("resumeBtn").onclick=function(){if(G){G.paused=false;staticDrawn=false;$("pauseOv").classList.remove("on");lastT=performance.now()}};
+$("restartBtn").onclick=function(){startMatch(G.level,G.quick,G.bonus)};
+$("retryBtn").onclick=function(){startMatch(G.level,G.quick,G.bonus)};
+$("nextBtn").onclick=function(){var n=Math.min(3000,G.level+1);S.level=n;S.page=Math.floor((n-1)/60);startMatch(n,false)};
+$("adCloseBtn").onclick=function(){$("adOv").classList.remove("on");hideToast();$("resultOv").classList.add("on");fitOverlay($("resultOv"));};
+/* ---------------- Watch & Unlock ---------------- */
+var REWARD_INFO={
+ reviveBank:{icon:"💖",title:"+1 Revive",desc:"Finish the countdown and a Revive is banked for your next crash."},
+ reviveNow:{icon:"💖",title:"+1 Revive",desc:"Finish the countdown to revive right now — kills and goal progress stay."},
+ doubleNext:{icon:"🪙🪙",title:"DOUBLE Coins",desc:"Finish the countdown and your next match pays 2× Test Coins."},
+ doubleResult:{icon:"🪙🪙",title:"DOUBLE Coins",desc:"Finish the countdown to double the Test Coins from this match."},
+ rare:{icon:"🌈🐍",title:"Rare Rainbow Skin",desc:"Each finished watch fills the Rainbow Skin progress. 3 watches unlock it forever."},
+ bonusLevel:{icon:"🔓⭐",title:"Bonus Level",desc:"Finish the countdown to open the secret Bonus Level arena."},
+ chest:{icon:"🎁",title:"Daily Featured Chest",desc:"Finish the countdown to fill your Daily Featured Chest progress."},
+ skin:{icon:"🐍✨",title:"Unlock Skin",desc:"Finish the countdown to unlock this skin."},
+ track:{icon:"🎧",title:"Download Music",desc:"Finish the countdown to download this track."},
+ level:{icon:"🔓⭐",title:"Early Unlock Level",desc:"Finish the countdown to open this level right away."},
+ fmSlots:{icon:"📻⭐",title:"+3 FM Favorite Slots",desc:"Finish the countdown to add 3 more FM Radio favorite slots."},
+ upgrade:{icon:"⬆️🐍",title:"Snake Upgrade",desc:"Finish the countdown for Watch & Unlock upgrade progress."}
+};
+var countTimer=null,toastTimer=null;
+function hideToast(){var t=$("toast");t.classList.remove("on");clearTimeout(toastTimer);}
+function toast(msg){
+ /* never cover the result/ad sheet: state text on the sheet already confirms */
+ if($("resultOv").classList.contains("on")||$("adOv").classList.contains("on"))return;
+ var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},3400);}
+/* True scale-to-fit for every stage sheet (Passed / Ouch-Try Again /
+   Arena Over / pause / ad break): measure the unscaled sheet, scale it
+   down just enough for the padded visible stage, AND translate it so its
+   centre lands on the stage centre. The translate is essential: when a
+   sheet is taller than the stage, flex auto-margins collapse to 0 and a
+   plain centre-origin scale still leaves the bottom buttons clipped
+   off-screen (the death-result bug in the owner's screenshot). */
+function fitOverlay(ov){
+ if(!ov||!ov.classList.contains("on"))return;
+ var sheet=ov.querySelector(".sheet");if(!sheet)return;
+ sheet.style.transform="";
+ var cs=getComputedStyle(ov);
+ var padL=parseFloat(cs.paddingLeft)||0,padR=parseFloat(cs.paddingRight)||0;
+ var padT=parseFloat(cs.paddingTop)||0,padB=parseFloat(cs.paddingBottom)||0;
+ var availW=Math.max(80,ov.clientWidth-padL-padR-4);
+ var availH=Math.max(80,ov.clientHeight-padT-padB-4);
+ var w=sheet.offsetWidth,h=sheet.offsetHeight;
+ if(!(w>0&&h>0))return;
+ var sc=Math.min(1,availW/w,availH/h);
+ sc=Math.max(.35,sc);
+ /* sheet centre in overlay (stage) coordinates, before any transform */
+ var cx=sheet.offsetLeft+w/2,cy=sheet.offsetTop+h/2;
+ var tx=(padL+(ov.clientWidth-padL-padR)/2)-cx;
+ var ty=(padT+(ov.clientHeight-padT-padB)/2)-cy;
+ sheet.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale("+sc.toFixed(3)+")";
+}
+function fitOverlays(){["pauseOv","resultOv","adOv","watchOv"].forEach(function(id){fitOverlay($(id));});}
+if(window.visualViewport)window.visualViewport.addEventListener("resize",function(){
+ if($("game").classList.contains("on"))layoutStage();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitOverlays();});
+function renderRewards(){
+ $("reviveState").textContent=S.reviveBank>0?("Banked Revives: "+S.reviveBank+" · bank one more"):"Bank a revive for your next crash";
+ $("doubleState").textContent=S.doubleNext?"✅ ACTIVE — next match pays 2× Test Coins":"Next match pays 2× Test Coins";
+ $("rareState").textContent=S.unlocked[6]?"✅ Rainbow Skin unlocked!":("Progress "+S.rareProg+" / 3 watches");
+ $("rareBar").style.width=(S.unlocked[6]?100:S.rareProg/3*100)+"%";
+ $("bonusLvState").textContent=S.bonusUnlocked?"✅ Open! Secret arena · goal: length 60":"Secret arena · goal: length 60";
+ $("bonusLvBtn").textContent=S.bonusUnlocked?"▶ Play Bonus Level":"▶ Watch & Unlock";
+ $("chestState").textContent="Progress "+S.chest+" / 10 · prize +500 Test Coins";
+ $("chestBar").style.width=(S.chest*10)+"%";
+}
+function openReward(action){
+ if(action.type==="bonusLevel"&&S.bonusUnlocked){enterGame(S.level,false,true);return}
+ if(action.type==="rare"&&S.unlocked[6]){toast("🌈 Rainbow Skin already unlocked — pick it below!");return}
+ S.pendingReward=action;
+ var info=REWARD_INFO[action.type]||REWARD_INFO.chest;
+ if(action.type==="track"){var tr=TRACKS[action.i];
+   info={icon:tr.icon+"🎧",title:"Download: "+tr.title,
+     desc:"Finish the countdown for Watch & Unlock progress "+((S.trackProg[action.i]||0)+1)+" / "+tr.need+" on “"+tr.title+"” ("+tr.mood+"). Complete it to download the track and play it anytime, headset ready."};}
+ if(action.type==="skin"){var sk2=SKINS[action.i];
+   info={icon:(sk2.acc||"🐍")+"🐍",title:"Unlock Skin: "+sk2.n,
+     desc:"Finish the countdown for Watch & Unlock progress "+(skinProgOf(action.i)+1)+" / "+sk2.need+" on the "+sk2.rarity+" "+sk2.n+" skin. Complete it to unlock and equip it."};}
+ if(action.type==="upgrade"){var uu=upgDef(action.k);
+   info={icon:uu.icon+"⬆️",title:"Upgrade: "+uu.name+" Lv "+((S.upg[action.k]||0)+1),
+     desc:"Finish the countdown for Watch & Unlock progress "+((S.upgProg[action.k]||0)+1)+" / "+upgNeed(action.k)
+       +" on "+uu.name+". Complete it to equip Lv "+((S.upg[action.k]||0)+1)+": "+uu.effect((S.upg[action.k]||0)+1)};}
+ if(action.type==="rare"){
+   info={icon:"🌈🐍",title:"Rare Rainbow Skin",
+     desc:"Finish the countdown for Watch & Unlock progress "+(skinProgOf(6)+1)+" / 3 on the Legendary Rainbow skin. Complete it to unlock and equip it."};}
+ $("rewardIcon").textContent=info.icon;
+ $("rewardTitle").textContent="Watch & Unlock: "+info.title;
+ $("rewardDesc").textContent=info.desc;
+ $("rewardOv").classList.add("on");
+ var left=50; /* 5.0s in tenths */
+ var claim=$("claimBtn");claim.disabled=true;claim.style.opacity=".55";claim.textContent="🔒 Finish countdown to claim";
+ $("countLabel").textContent="Reward unlocks when the countdown finishes…";
+ clearInterval(countTimer);
+ function tick(){
+   $("countNum").textContent=Math.ceil(left/10);
+   $("countBar").style.width=((50-left)/50*100)+"%";
+   if(left<=0){clearInterval(countTimer);$("countNum").textContent="🎉";
+     $("countLabel").textContent="Done! Your reward is ready.";
+     claim.disabled=false;claim.style.opacity="1";claim.textContent="🎁 Claim: "+info.title;beep(990,.18,"triangle",.15);return}
+   left--;
+ }
+ tick();countTimer=setInterval(tick,100);
+}
+document.querySelectorAll("[data-reward]").forEach(function(b){
+ b.onclick=function(){openReward({type:b.getAttribute("data-reward")});};
+});
+$("rewardCloseBtn").onclick=function(){
+ clearInterval(countTimer);S.pendingReward=null;$("rewardOv").classList.remove("on");
+ toast("Closed early — no reward. Watch & Unlock again when ready!");
+};
+$("claimBtn").onclick=function(){
+ var a=S.pendingReward;if(!a)return;S.pendingReward=null;
+ $("rewardOv").classList.remove("on");
+ /* every finished watch fills the Daily Featured Chest */
+ if(S.chest<10){S.chest++;if(S.chest>=10){S.coins+=500;$("coinBal").textContent=S.coins;setTimeout(function(){toast("🎁 Daily Featured Chest complete: +500 Test Coins!")},600);}}
+ if(a.type==="reviveBank"){S.reviveBank++;toast("💖 +1 Revive banked! Total: "+S.reviveBank);}
+ else if(a.type==="reviveNow"){revive();toast("💖 Revived! Keep going!");}
+ else if(a.type==="doubleNext"){S.doubleNext=true;toast("🪙🪙 DOUBLE Coins active for your next match!");}
+ else if(a.type==="doubleResult"){
+   if(!S.doubled&&S.lastCoins>0){S.doubled=true;S.coins+=S.lastCoins;$("coinBal").textContent=S.coins;
+     $("rCoins").textContent="+"+(S.lastCoins*2)+" (2×!)";
+     $("resDoubleState").textContent="✅ Doubled! +"+(S.lastCoins*2)+" Test Coins";
+     $("resDoubleBtn").disabled=true;$("resDoubleBtn").textContent="✅ Claimed";
+     toast("🪙🪙 Doubled! +"+(S.lastCoins*2)+" Test Coins total.");fitOverlay($("resultOv"));}
+ }
+ else if(a.type==="rare"){S.rareProg++;S.skinProg[6]=S.rareProg;S.previewSkin=6;
+   if(S.rareProg>=3){S.unlocked[6]=1;S.skin=6;renderSkins();toast("🌈 Rare Rainbow Skin UNLOCKED & equipped!");}
+   else{renderSkins();toast("🌈 Rainbow Skin progress: "+S.rareProg+" / 3");}}
+ else if(a.type==="skin"){S.skinProg[a.i]=(S.skinProg[a.i]||0)+1;S.previewSkin=a.i;
+   if(S.skinProg[a.i]>=SKINS[a.i].need){S.unlocked[a.i]=1;S.skin=a.i;renderSkins();toast("🎉 "+SKINS[a.i].n+" skin unlocked & equipped!");}
+   else{renderSkins();toast("🐍 "+SKINS[a.i].n+" skin progress: "+S.skinProg[a.i]+" / "+SKINS[a.i].need);}}
+ else if(a.type==="track"){S.trackProg[a.i]=(S.trackProg[a.i]||0)+1;
+   if(S.trackProg[a.i]>=TRACKS[a.i].need){S.trackUnlocked[a.i]=1;S.musicTrack=a.i;renderMusic();toast("⬇ "+TRACKS[a.i].title+" downloaded ✓ — tap ▶ Play!");}
+   else{renderMusic();toast("🎧 "+TRACKS[a.i].title+" progress: "+S.trackProg[a.i]+" / "+TRACKS[a.i].need);}}
+ else if(a.type==="level"){S.unlockedLv=Math.max(S.unlockedLv,a.n);S.level=a.n;renderLevels();toast("🔓 Level "+a.n+" unlocked! Tap PLAY.");}
+ else if(a.type==="bonusLevel"){S.bonusUnlocked=true;toast("⭐ Bonus Level open! Tap Play Bonus Level.");}
+ else if(a.type==="fmSlots"){S.fmFavSlots+=3;renderFM();toast("📻⭐ +3 FM favorite slots! Now "+favCount()+" / "+S.fmFavSlots);}
+ else if(a.type==="upgrade"){var need=upgNeed(a.k);S.upgProg[a.k]=(S.upgProg[a.k]||0)+1;
+   if(S.upgProg[a.k]>=need)grantUpgrade(a.k);
+   else{renderUpgrades();toast(upgDef(a.k).icon+" "+upgDef(a.k).name+" upgrade progress: "+S.upgProg[a.k]+" / "+need);}}
+ else if(a.type==="chest"){toast("🎁 Chest progress: "+S.chest+" / 10");}
+ renderRewards();beep(1180,.2,"triangle",.15);
+};
+function revive(){
+ if(!G)return;var p=G.player;
+ p.alive=true;p.len=Math.max(20,Math.round(p.len*(.5+.08*upgLv("revive"))));
+ p.shield=Math.max(p.shield,shieldCharges(upgLv("shield")));p.x=0;p.y=0;p.angle=-Math.PI/2;p.targetAngle=p.angle;p.invuln=3;p.path=[{x:0,y:0}];
+ for(var i=1;i<40;i++)p.path.push({x:0,y:i*9});
+ G.over=false;G.paused=false;G.camX=0;G.camY=0;staticDrawn=false;boostHeld=false;joyVec=null;
+ $("resultOv").classList.remove("on");$("adOv").classList.remove("on");lastT=performance.now();lastFrameAt=Date.now();updateHUD();
+ if(G.gate)showMile("⭐ Find the "+gateLabel()+" gate! Follow the arrow ➤");
+ beep(880,.2,"triangle",.15);
+}
+$("reviveCoinsBtn").onclick=function(){
+ if(S.coins>=100){S.coins-=100;$("coinBal").textContent=S.coins;revive();}
+ else{$("resSub").textContent="Not enough Test Coins for revive ("+S.coins+"/100). Watch & Unlock the +1 Revive above, or Play Again free.";fitOverlay($("resultOv"));}};
+$("bankReviveBtn").onclick=function(){if(S.reviveBank>0){S.reviveBank--;renderRewards();revive();}};
+$("watchBtn").onclick=function(){$("watchOv").classList.remove("on");layoutStage();staticDrawn=false;lastT=performance.now();lastFrameAt=Date.now();if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop)};
+setInterval(function(){
+ if(G&&$("game").classList.contains("on")&&!G.paused&&!G.over&&!document.hidden&&Date.now()-lastFrameAt>3500)$("watchOv").classList.add("on");
+},1000);
+document.addEventListener("visibilitychange",function(){lastT=performance.now();lastFrameAt=Date.now();staticDrawn=false;});
+
+/* steering input */
+var joyVec=null,boostHeld=false,keys={};
+function stageDelta(dx,dy){return rotated?{x:dy,y:-dx}:{x:dx,y:dy}}
+function bindSteer(el,isJoy){
+ var pid=null,cx=0,cy=0;
+ el.addEventListener("pointerdown",function(e){pid=e.pointerId;el.setPointerCapture&&el.setPointerCapture(pid);
+   var r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;move(e);e.preventDefault()});
+ function move(e){if(e.pointerId!==pid)return;var d=stageDelta(e.clientX-cx,e.clientY-cy);
+   var m=Math.hypot(d.x,d.y);if(m>14){joyVec=Math.atan2(d.y,d.x);
+     if(isJoy){var k=Math.min(m,38);$("knob").style.transform="translate(calc(-50% + "+(d.x/m*k)+"px),calc(-50% + "+(d.y/m*k)+"px))";}}}
+ el.addEventListener("pointermove",move);
+ function end(e){if(e.pointerId!==pid)return;pid=null;if(isJoy){joyVec=null;$("knob").style.transform="translate(-50%,-50%)"}}
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+}
+bindSteer($("joy"),true);bindSteer(cv,false);
+var boostEl=$("boost");
+boostEl.addEventListener("pointerdown",function(e){boostHeld=true;boostEl.classList.add("held");e.preventDefault()});
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){boostEl.addEventListener(ev,function(){boostHeld=false;boostEl.classList.remove("held")})});
+window.addEventListener("keydown",function(e){keys[e.key.toLowerCase()]=true;if(e.key===" "){boostHeld=true;e.preventDefault()}
+ /* steer immediately on key press too (a quick tap still turns the snake) */
+ if(G&&G.player&&G.player.alive&&!G.over){var k=e.key.toLowerCase();
+   if(k==="arrowright"||k==="d")G.player.targetAngle=0;
+   else if(k==="arrowleft"||k==="a")G.player.targetAngle=Math.PI;
+   else if(k==="arrowdown"||k==="s")G.player.targetAngle=Math.PI/2;
+   else if(k==="arrowup"||k==="w")G.player.targetAngle=-Math.PI/2;}
+ if((e.key==="p"||e.key==="P")&&G&&!G.over){G.paused=!G.paused;$("pauseOv").classList.toggle("on",G.paused);lastT=performance.now()}});
+window.addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false;if(e.key===" ")boostHeld=false});
+document.addEventListener("touchmove",function(e){
+ if(!$("game").classList.contains("on"))return;
+ var sheet=e.target&&e.target.closest?e.target.closest(".sheet"):null;
+ if(sheet&&sheet.scrollHeight>sheet.clientHeight+4)return; /* let tall sheets scroll */
+ e.preventDefault();
+},{passive:false});
+
+function angleLerp(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*Math.min(1,t)}
+function buildSamples(s){
+ /* spacing grows a little at very long lengths so a huge snake stays smooth
+    and fast (circles still overlap, body looks continuous) */
+ s.samples=[];var spacing=Math.max(10,radiusOf(s)*.82)+Math.min(9,Math.max(0,s.len-220)*.022),acc=0,prev=s.path[0];s.samples.push(prev);
+ for(var i=1;i<s.path.length;i++){var p=s.path[i];acc+=Math.hypot(p.x-prev.x,p.y-prev.y);prev=p;
+   if(acc>=spacing){s.samples.push(p);acc=0;}}
+}
+function trimPath(s){
+ var maxDist=s.len*14,acc=0;
+ for(var i=1;i<s.path.length;i++){acc+=Math.hypot(s.path[i].x-s.path[i-1].x,s.path[i].y-s.path[i-1].y);
+   if(acc>maxDist){s.path.length=i+1;break}}
+}
+function killSnake(s,killer){
+ if(!s.alive)return;s.alive=false;
+ s.samples.forEach(function(p,i){if(i%2===0)spawnFood(p.x+(Math.random()-.5)*30,p.y+(Math.random()-.5)*30,Math.random()<.25,s.skin.c)});
+ if(s.isPlayer){endMatch(false,killer?("💥 You crashed into "+killer.name+"."):"💥 You hit the arena wall.");beep(160,.4,"sawtooth",.16);}
+ else{
+   if(killer&&killer.isPlayer){G.kills++;beep(1180,.15,"triangle",.15);updateHUD();}
+   setTimeout(function(){if(!G||G.over)return;var a=Math.random()*6.283,d=900+Math.random()*1000;
+     var ns=makeSnake(Math.cos(a)*d,Math.sin(a)*d,Math.random()*6.283,16+Math.random()*30,s.name,s.skin,false);
+     for(var j=1;j<40;j++)ns.path.push({x:ns.x-Math.cos(ns.angle)*j*9,y:ns.y-Math.sin(ns.angle)*j*9});
+     var idx=G.snakes.indexOf(s);if(idx>=0)G.snakes[idx]=ns;},2500);
+ }
+}
+function score(){return Math.round(G.player.len*10+G.kills*250+G.eaten*5)}
+function updateHUD(){if(!G)return;$("hudLen").textContent=Math.round(G.player.len)+(G.goal?"/"+G.goal.target:"");$("hudScore").textContent=score().toLocaleString();$("hudKills").textContent=G.kills;
+ $("hudFoodWrap").style.display=(G.goal&&G.goal.food>0)?"":"none";
+ if(G.goal&&G.goal.food>0)$("hudFood").textContent=Math.min(G.eaten,G.goal.food)+"/"+G.goal.food;
+ var fx=[];if(G.player.magnet>0)fx.push("🧲 Magnet "+Math.ceil(G.player.magnet)+"s");
+ if(G.player.shield>0)fx.push("🛡️ Shield ×"+G.player.shield);if(G.player.double>0)fx.push("✨ 2× Growth "+Math.ceil(G.player.double)+"s");
+ var upgChip=UPGRADES.filter(function(u){return upgLv(u.k)>0})
+   .map(function(u){return u.icon+"Lv"+S.upg[u.k]}).join(" ");
+ if(upgChip)fx.push("⬆️ "+upgChip+(S.reviveBank>0?" 💖×"+S.reviveBank:""));
+ $("fx").innerHTML=fx.map(function(t){return '<span class="fxchip">'+t+"</span>"}).join("");}
+function updateBoard(){
+ if(!G)return;var rows=G.snakes.filter(function(s){return s.alive}).slice().sort(function(a,b){return b.len-a.len}).slice(0,5);
+ $("boardRows").innerHTML=rows.map(function(s,i){return '<div class="'+(s.isPlayer?"me":"")+'"><span>'+(i+1)+". "+s.name+'</span><span>'+Math.round(s.len)+"</span></div>"}).join("");
+}
+function gateLabel(){return G.bonus?"FINISH":G.level>=3000?"FINISH":"LEVEL "+(G.level+1)}
+function spawnGate(){
+ /* The gate appears FAR from the player (campaign: ~1500+ units, farther on
+    later levels) so passing means searching/travelling across the arena.
+    Candidates all around the arena are scored: strongly prefer at least the
+    desired distance (or the farthest reachable spot), stay inside the wall,
+    and keep clear of CPU heads so entry is fair. */
+ var p=G.player,desired=G.bonus?620:G.tune.gateDist,maxR=worldR()-260;
+ var best=null,bestScore=-1e18;
+ for(var i=0;i<110;i++){
+   var a=(i/110)*6.283+Math.random()*.25;
+   var rad=maxR*(.32+.63*(((i*37)%110)/109))+ (Math.random()-.5)*60;
+   rad=Math.max(0,Math.min(maxR*.96,rad));
+   var gx=Math.cos(a)*rad,gy=Math.sin(a)*rad;
+   var dist=Math.hypot(gx-p.x,gy-p.y);
+   var sc=dist>=desired?-(dist-desired)*.35:-(desired-dist)*2.2;
+   for(var k=0;k<G.snakes.length;k++){var o=G.snakes[k];
+     if(o.alive&&!o.isPlayer&&Math.hypot(gx-o.x,gy-o.y)<200)sc-=260;}
+   if(sc>bestScore){bestScore=sc;best={x:gx,y:gy,dist:dist};}
+ }
+ G.gate={x:best.x,y:best.y,r:G.bonus?44:G.tune.gateR,ph:0};G.goalDone=true;G.gateSpawnDist=Math.round(best.dist);
+ showMile("⭐ Gate appeared far away — search! Follow the arrow ➤");
+ beep(880,.18,"triangle",.16);setTimeout(function(){beep(1174,.22,"triangle",.16)},150);
+ setTimeout(function(){beep(1568,.3,"triangle",.16)},320);
+}
+function endMatch(won,msg){
+ if(G.over)return;G.over=true;staticDrawn=false;boostHeld=false;joyVec=null;S.matches++;
+ var coins=Math.max(10,Math.round(score()/25)+(won?100:0));
+ if(S.doubleNext){coins*=2;S.doubleNext=false;renderRewards();}
+ S.lastCoins=coins;S.doubled=false;S.coins+=coins;$("coinBal").textContent=S.coins;
+ if(won&&!G.quick&&!G.bonus){S.unlockedLv=Math.max(S.unlockedLv,Math.min(3000,G.level+1));S.level=Math.min(3000,G.level+1);S.page=Math.floor((S.level-1)/60);}
+ $("resTitle").textContent=won?(G.bonus?"⭐ Bonus Level Complete!":"🎉 Level "+G.level+" Passed!"):(G.quick?"💥 Arena Over":"💥 Ouch! Try Again");
+ $("resUpgBtn").textContent=won?"⬆️ Snake Upgrades — Shield · Speed · Magnet · Revive"
+   :"💀 Snake died? Upgrade it: 🛡️ Shield · 💨 Speed · 🧲 Magnet · 💖 Revive ⬆️";
+ if(won&&(G.level===1000||G.level===2000||G.level===3000))
+   msg=(msg||"")+" 🏆 First Pass milestone: Level "+G.level+"! At live integration the first 10 verified players are recorded ranked 1–10 in the Hall of Fame with username, country, date & time and badge.";
+ $("resSub").textContent=msg||"";
+ $("rLen").textContent=Math.round(G.player.len);$("rScore").textContent=score().toLocaleString();
+ $("rFood").textContent=G.eaten.toLocaleString();
+ $("rKills").textContent=G.kills;$("rCoins").textContent="+"+coins;
+ S.best.food=Math.max(S.best.food,G.eaten);
+ S.best.score=Math.max(S.best.score,score());
+ S.best.length=Math.max(S.best.length,Math.round(G.player.len));
+ S.best.kills=Math.max(S.best.kills,G.kills);
+ renderLeaderboard();
+ $("nextBtn").style.display=won&&!G.bonus&&G.level<3000?"":"none";
+ $("nextBtn").textContent="▶ Next Level "+Math.min(3000,G.level+1);
+ $("reviveCoinsBtn").style.display=won?"none":"";
+ $("bankReviveBtn").style.display=(!won&&S.reviveBank>0)?"":"none";
+ $("reviveRow").style.display=won?"none":"flex";
+ /* Passed: no revive card (nothing to revive) — Double Coins gets full width */
+ $("resReviveCard").style.display=won?"none":"";
+ $("resRewards").classList.toggle("single",!!won);
+ if(S.reviveBank>0)$("bankReviveBtn").textContent="💖 Use banked Revive ("+S.reviveBank+" left)";
+ $("resDoubleBtn").disabled=false;$("resDoubleBtn").textContent="▶ Watch & Unlock";
+ $("resDoubleState").textContent="+"+coins+" → +"+(coins*2)+" Test Coins";
+ $("resAd").style.display=AD_PREVIEW_PLACEHOLDERS?"":"none";
+ $("retryBtn").textContent=won?("↻ Replay Lv "+G.level):"↻ Play Again";
+ beep(won?880:220,.3,"triangle",.16);if(won)setTimeout(function(){beep(1320,.35,"triangle",.16)},180);
+ hideToast();
+ if(S.matches%3===0){$("adOv").classList.add("on");fitOverlay($("adOv"));}
+ else{$("resultOv").classList.add("on");fitOverlay($("resultOv"));
+  requestAnimationFrame(function(){fitOverlay($("resultOv"));
+   requestAnimationFrame(function(){fitOverlay($("resultOv"));});});}
+}
+function checkGoal(){
+ if(G.over||G.quick)return;var g=G.goal,p=G.player;
+ /* entering the golden gate is what passes the level */
+ if(G.gate){
+   if(p.alive&&Math.hypot(p.x-G.gate.x,p.y-G.gate.y)<G.gate.r*.82){
+     endMatch(true,G.bonus?("⭐ You entered the FINISH gate — Bonus Level complete at length "+Math.round(p.len)+"!")
+       :G.level>=3000?"🏆 You entered the FINISH gate — all 3,000 levels complete!"
+       :("⭐ You entered the LEVEL "+(G.level+1)+" gate — Level "+G.level+" Passed! Level "+(G.level+1)+" is open."));
+   }
+   return;
+ }
+ /* gate exists only after BOTH the food count and the length are reached */
+ var done=G.eaten>=g.food&&p.len>=g.target;
+ if(done)spawnGate();
+}
+function cpuThink(s,dt){
+ s.aiT-=dt;if(s.aiT>0)return;s.aiT=G.tune.react*(.7+Math.random()*.6);
+ var dc=Math.hypot(s.x,s.y);
+ if(dc>worldR()-380){s.targetAngle=Math.atan2(-s.y,-s.x)+(Math.random()-.5)*.6;s.boost=false;return}
+ var best=null,bd=520;
+ for(var i=0;i<G.food.length;i++){var f=G.food[i],d=Math.hypot(f.x-s.x,f.y-s.y);if(d<bd){bd=d;best=f}}
+ if(best)s.targetAngle=Math.atan2(best.y-s.y,best.x-s.x);
+ else{s.wander+=(Math.random()-.5)*1.1;s.targetAngle=s.wander;}
+ /* avoid bodies ahead */
+ var px=s.x+Math.cos(s.angle)*130,py=s.y+Math.sin(s.angle)*130;
+ for(var k=0;k<G.snakes.length;k++){var o=G.snakes[k];if(o===s||!o.alive)continue;
+   for(var j=2;j<o.samples.length;j+=2){var q=o.samples[j];
+     if(Math.hypot(q.x-px,q.y-py)<radiusOf(o)+G.tune.avoid){s.targetAngle=s.angle+(Math.random()<.5?1.5:-1.5);s.boost=S.diff!=="easy"&&Math.random()<G.tune.boost;return}}}
+ s.boost=(S.diff==="hard"||G.tune.p>.55)&&Math.random()<G.tune.boost*.55;
+}
+function step(dt){
+ var p=G.player;G.time+=dt;
+ /* player steering */
+ var kx=(keys["arrowright"]||keys["d"]?1:0)-(keys["arrowleft"]||keys["a"]?1:0);
+ var ky=(keys["arrowdown"]||keys["s"]?1:0)-(keys["arrowup"]||keys["w"]?1:0);
+ if(kx||ky)p.targetAngle=Math.atan2(ky,kx);
+ else if(joyVec!=null)p.targetAngle=joyVec;
+ p.boost=boostHeld&&p.len>14;
+ var baseSpeed=S.diff==="easy"?215:S.diff==="normal"?235:255;
+ var playerSpeed=baseSpeed*(1+.03*upgLv("speed")); /* Speed upgrade */
+ G.snakes.forEach(function(s){
+   if(!s.alive)return;
+   if(!s.isPlayer)cpuThink(s,dt);
+   var turn=s.isPlayer?5.2:(S.diff==="easy"?3.4:S.diff==="normal"?4.2:5)+G.tune.cpuTurn;
+   s.angle=angleLerp(s.angle,s.targetAngle,turn*dt);
+   var sp=(s.isPlayer?playerSpeed:baseSpeed*((S.diff==="easy"?.82:S.diff==="normal"?.92:1.02)+G.tune.cpuSpeed))
+     *(s.boost?(s.isPlayer?1.75+.05*upgLv("boost"):1.75):1); /* Boost upgrade */
+   s.x+=Math.cos(s.angle)*sp*dt;s.y+=Math.sin(s.angle)*sp*dt;
+   /* thin path points: only record every ~2.4px so very long snakes stay fast */
+   if(s.path.length&&Math.hypot(s.x-s.path[0].x,s.y-s.path[0].y)<2.4){s.path[0].x=s.x;s.path[0].y=s.y;}
+   else s.path.unshift({x:s.x,y:s.y});
+   if(s.boost&&s.len>12){s.len=Math.max(12,s.len-dt*2.2*(s.isPlayer?1-.13*upgLv("boost"):1));
+     if(Math.random()<dt*7)spawnFood(s.x-Math.cos(s.angle)*radiusOf(s)*2,s.y-Math.sin(s.angle)*radiusOf(s)*2,false,s.skin.c);}
+   trimPath(s);buildSamples(s);
+   if(s.magnet>0)s.magnet-=dt;if(s.double>0)s.double-=dt;if(s.invuln>0)s.invuln-=dt;s.tongue+=dt;
+ });
+ /* food (Magnet upgrade pulls food in; Growth upgrade grows more) */
+ var magR=magnetRadius(),magPull=p.magnet>0?4:1.4+.35*upgLv("magnet");
+ var growthMult=(1+.12*upgLv("growth"));
+ for(var i=G.food.length-1;i>=0;i--){var f=G.food[i],eaten=false;
+   for(var k=0;k<G.snakes.length;k++){var s=G.snakes[k];if(!s.alive)continue;
+     if(Math.abs(f.x-s.x)>380||Math.abs(f.y-s.y)>380)continue;
+     var d=Math.hypot(f.x-s.x,f.y-s.y),rr=radiusOf(s)+f.r;
+     if(s.isPlayer&&magR>0&&d<magR&&d>1){f.x+=(s.x-f.x)*dt*magPull;f.y+=(s.y-f.y)*dt*magPull;}
+     if(d<rr){s.len+=f.v*(s.isPlayer?growthMult*(s.double>0?2:1):1);if(s.isPlayer){G.eaten++;G.eatPulse=1;beep(740+Math.random()*320,.06,"sine",.05);updateHUD();
+     if(G.goal&&G.goal.food>0&&!G.gate){if(G.eaten===Math.ceil(G.goal.food/2))showMile("🍬 Halfway fed! Food "+G.eaten+"/"+G.goal.food+" — keep eating, grow huge! 🐍");
+       else if(G.eaten===G.goal.food&&s.len<G.goal.target)showMile("🍬 Food goal done! Now grow to length "+G.goal.target+" 🐍");}}eaten=true;break}}
+   if(eaten){G.food.splice(i,1);
+     if(G.food.length<G.foodTarget-30){var a=Math.random()*6.283,dd=Math.sqrt(Math.random())*(worldR()-90);spawnFood(Math.cos(a)*dd,Math.sin(a)*dd,Math.random()<.07);}}}
+ /* power-ups */
+ G.powT-=dt;
+ if(G.powT<=0&&G.power.length<3){G.powT=11+Math.random()*8;var pa=Math.atan2(p.y,p.x)+(Math.random()-.5)*1.6,pd=Math.min(worldR()-200,Math.hypot(p.x,p.y)+380+Math.random()*420);
+   G.power.push({x:Math.cos(pa)*pd,y:Math.sin(pa)*pd,kind:["magnet","shield","double"][Math.floor(Math.random()*3)],ph:0});}
+ for(var pi=G.power.length-1;pi>=0;pi--){var pw=G.power[pi];pw.ph+=dt;
+   if(p.alive&&Math.hypot(pw.x-p.x,pw.y-p.y)<radiusOf(p)+24){
+     if(pw.kind==="magnet")p.magnet=14;else if(pw.kind==="shield")p.shield=Math.min(5,p.shield+1);else p.double=14;
+     beep(1040,.18,"triangle",.15);G.power.splice(pi,1);updateHUD();}}
+ /* collisions */
+ G.snakes.forEach(function(s){
+   if(!s.alive||G.over)return;
+   if(Math.hypot(s.x,s.y)>worldR()-radiusOf(s)*.4){
+     if(s.isPlayer&&s.shield>0){s.shield--;s.invuln=2+.4*upgLv("shield");s.targetAngle=Math.atan2(-s.y,-s.x);s.angle=s.targetAngle;
+       showMile("🛡️ Shield saved you from the wall! Charges left: "+s.shield);beep(520,.2,"triangle",.15);updateHUD();}
+     else killSnake(s,null);
+     return;}
+   for(var k=0;k<G.snakes.length;k++){var o=G.snakes[k];if(o===s||!o.alive)continue;
+     for(var j=3;j<o.samples.length;j++){var q=o.samples[j];
+       if(Math.hypot(q.x-s.x,q.y-s.y)<radiusOf(o)*.92+radiusOf(s)*.55){
+         if(s.isPlayer&&s.shield>0&&s.invuln<=0){s.shield--;s.invuln=2.5+.4*upgLv("shield");s.targetAngle=s.angle+2.4;
+           showMile("🛡️ Shield saved you! Charges left: "+s.shield);beep(520,.2,"triangle",.15);updateHUD();}
+         else if(!(s.isPlayer&&s.invuln>0))killSnake(s,o);
+         return;}}}
+ });
+ if(G.gate)G.gate.ph+=dt;
+ if(G.eatPulse>0)G.eatPulse=Math.max(0,G.eatPulse-dt*5);
+ /* length milestones — celebrate growing huge */
+ if(p.alive&&p.len>=G.mileNext){
+   showMile("🎉 Length "+G.mileNext+"! "+(G.mileNext>=300?"GIANT snake! 🐍👑":G.mileNext>=150?"Huge! Keep growing! 🐍":"Keep growing! 🐍"));
+   beep(1046,.16,"triangle",.15);setTimeout(function(){beep(1318,.2,"triangle",.15)},130);
+   var nx=MILESTONES.filter(function(m){return m>G.mileNext})[0];
+   G.mileNext=nx||G.mileNext+500;
+ }
+ checkGoal();
+ if(Math.floor(G.time*2)!==Math.floor((G.time-dt)*2))updateBoard();
+ if(Math.floor(G.time)!==Math.floor(G.time-dt))updateHUD();
+}
+/* ---------------- drawing ---------------- */
+function drawSnake(s,camX,camY,scale){
+ var r=radiusOf(s),n=s.samples.length;
+ for(var i=n-1;i>=0;i--){var p=s.samples[i];
+   var sx=(p.x-camX)*scale+stageW/2,sy=(p.y-camY)*scale+stageH/2;
+   if(sx<-90||sy<-90||sx>stageW+90||sy>stageH+90)continue;
+   var taper=1-(i/Math.max(1,n))*0.55,rr=r*taper*scale;
+   var col=s.skin.c,pat=s.skin.pattern||"plain";
+   if(s.skin.rainbow)col="hsl("+((i*14+G.time*90)%360)+",90%,60%)";
+   else if(pat==="candy")col=i%2?"#ffffff":s.skin.c;
+   else if(pat==="lava")col=i%3===2?"#3d0c00":s.skin.c;
+   else if(i%3===2)col=s.skin.c2;
+   if(pat==="neon"){ctx.beginPath();ctx.arc(sx,sy,rr*1.28,0,6.284);ctx.fillStyle="rgba(57,255,136,.22)";ctx.fill();}
+   ctx.beginPath();ctx.arc(sx,sy,rr,0,6.284);ctx.fillStyle=col;ctx.fill();
+   ctx.beginPath();ctx.arc(sx-rr*.32,sy-rr*.36,rr*.42,0,6.284);
+   ctx.fillStyle=pat==="shine"?"rgba(255,255,255,.55)":"rgba(255,255,255,.28)";ctx.fill();
+   if(i>0&&i%2===0&&(pat==="spots"||pat==="ice"||pat==="lava")){
+     ctx.beginPath();ctx.arc(sx+rr*.3,sy+rr*.28,rr*.3,0,6.284);
+     ctx.fillStyle=pat==="lava"?"rgba(255,217,77,.9)":"rgba(255,255,255,.8)";ctx.fill();}
+   if(i>0&&i%3===0&&(pat==="stars"||pat==="hearts"||pat==="ice")){
+     ctx.font=Math.max(9,rr*.95)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+     ctx.fillStyle=pat==="hearts"?"rgba(255,255,255,.95)":"rgba(255,240,170,.95)";
+     ctx.fillText(pat==="hearts"?"♥":"✦",sx,sy+1);ctx.textBaseline="alphabetic";}
+ }
+ /* head + face */
+ var hx=(s.x-camX)*scale+stageW/2,hy=(s.y-camY)*scale+stageH/2;
+ var hr=r*1.08*scale*(s.isPlayer?1+G.eatPulse*.13:1);
+ if(hx>-120&&hy>-120&&hx<stageW+120&&hy<stageH+120){
+   ctx.save();ctx.translate(hx,hy);ctx.rotate(s.angle);
+   ctx.beginPath();ctx.arc(0,0,hr,0,6.284);ctx.fillStyle=s.skin.rainbow?"hsl("+((G.time*90)%360)+",90%,60%)":s.skin.c;ctx.fill();
+   ctx.beginPath();ctx.arc(-hr*.3,-hr*.38,hr*.45,0,6.284);ctx.fillStyle="rgba(255,255,255,.3)";ctx.fill();
+   /* tongue flick */
+   if(Math.sin(s.tongue*3.2)>0.55){ctx.strokeStyle="#ff4d84";ctx.lineWidth=Math.max(2,hr*.11);ctx.lineCap="round";
+     ctx.beginPath();ctx.moveTo(hr*.92,0);ctx.lineTo(hr*1.45,0);ctx.moveTo(hr*1.45,0);ctx.lineTo(hr*1.62,-hr*.2);ctx.moveTo(hr*1.45,0);ctx.lineTo(hr*1.62,hr*.2);ctx.stroke();}
+   /* eyes */
+   [-1,1].forEach(function(side){
+     ctx.beginPath();ctx.arc(hr*.34,side*hr*.46,hr*.34,0,6.284);ctx.fillStyle="#fff";ctx.fill();
+     ctx.beginPath();ctx.arc(hr*.48,side*hr*.46,hr*.17,0,6.284);ctx.fillStyle="#12352a";ctx.fill();
+     ctx.beginPath();ctx.arc(hr*.54,side*hr*.4,hr*.06,0,6.284);ctx.fillStyle="#fff";ctx.fill();
+   });
+   /* cheeks + smile */
+   ctx.beginPath();ctx.arc(hr*.05,-hr*.72,hr*.2,0,6.284);ctx.arc(hr*.05,hr*.72,hr*.2,0,6.284);ctx.fillStyle="rgba(255,140,170,.75)";ctx.fill();
+   ctx.strokeStyle="rgba(18,53,42,.65)";ctx.lineWidth=Math.max(2,hr*.08);ctx.lineCap="round";
+   ctx.beginPath();ctx.arc(hr*.55,0,hr*.34,-.7,.7);ctx.stroke();
+   if(s.isPlayer&&s.shield>0){ctx.beginPath();ctx.arc(0,0,hr*1.35,0,6.284);ctx.strokeStyle="rgba(84,200,255,.9)";ctx.lineWidth=4;ctx.stroke();}
+   if(s.isPlayer&&s.skin.acc){ctx.font=Math.max(16,hr*.95)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+     ctx.fillText(s.skin.acc,0,-hr*1.28);ctx.textBaseline="alphabetic";}
+   ctx.restore();
+   /* name label */
+   ctx.font="900 "+Math.max(11,13*scale)+"px Nunito,sans-serif";ctx.textAlign="center";
+   ctx.lineWidth=4;ctx.strokeStyle="rgba(4,36,26,.75)";
+   var label=s.isPlayer?"YOU ⭐":s.name;
+   ctx.strokeText(label,hx,hy-hr-10);ctx.fillStyle=s.isPlayer?"#ffd94d":"#fff";ctx.fillText(label,hx,hy-hr-10);
+ }
+}
+function drawGate(camX,camY,scale){
+ var g=G.gate;
+ var sx=(g.x-camX)*scale+stageW/2,sy=(g.y-camY)*scale+stageH/2;
+ var R=g.r*scale*(1+Math.sin(g.ph*3.2)*.05);
+ if(sx<-R*1.9||sy<-R*1.9||sx>stageW+R*1.9||sy>stageH+R*1.9)return;
+ /* glow (kept tight: medium-compact gate, never blocks the view) */
+ var glow=ctx.createRadialGradient(sx,sy,R*.2,sx,sy,R*1.22);
+ glow.addColorStop(0,"rgba(255,217,77,.38)");glow.addColorStop(1,"rgba(255,217,77,0)");
+ ctx.beginPath();ctx.arc(sx,sy,R*1.22,0,6.284);ctx.fillStyle=glow;ctx.fill();
+ /* portal swirl */
+ ctx.beginPath();ctx.arc(sx,sy,R,0,6.284);
+ var pg=ctx.createRadialGradient(sx,sy,4,sx,sy,R);
+ pg.addColorStop(0,"rgba(255,248,200,.95)");pg.addColorStop(.55,"rgba(255,196,0,.75)");pg.addColorStop(1,"rgba(255,140,0,.9)");
+ ctx.fillStyle=pg;ctx.fill();
+ ctx.save();ctx.translate(sx,sy);ctx.rotate(g.ph*1.4);
+ ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=Math.max(3,R*.07);ctx.lineCap="round";
+ for(var i=0;i<3;i++){ctx.beginPath();ctx.arc(0,0,R*(.38+i*.2),i*2.1,i*2.1+3.6);ctx.stroke();}
+ ctx.restore();
+ /* rotating dashed gold ring */
+ ctx.save();ctx.translate(sx,sy);ctx.rotate(-g.ph*.9);
+ ctx.beginPath();ctx.arc(0,0,R*1.05,0,6.284);
+ ctx.strokeStyle="#ffd94d";ctx.lineWidth=Math.max(3,R*.08);ctx.setLineDash([R*.24,R*.15]);ctx.stroke();
+ ctx.restore();ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(sx,sy,R*1.05,0,6.284);ctx.strokeStyle="rgba(122,82,0,.55)";ctx.lineWidth=2;ctx.stroke();
+ /* sparkles */
+ ctx.font=Math.max(10,R*.24)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+ for(var k=0;k<3;k++){var sa=g.ph*1.8+k*2.094;
+   ctx.fillText("✨",sx+Math.cos(sa)*R*1.15,sy+Math.sin(sa)*R*1.15);}
+ ctx.textBaseline="alphabetic";
+ /* compact labels, close to the portal so the sign stays medium-small */
+ var label=G.level>=3000&&!G.bonus?"🏆 FINISH":gateLabel();
+ ctx.font="800 "+Math.max(13,Math.min(16,R*.36))+"px 'Baloo 2',Nunito,sans-serif";ctx.textAlign="center";
+ ctx.lineWidth=4;ctx.strokeStyle="rgba(92,67,0,.9)";
+ ctx.strokeText(label,sx,sy-R*1.16);ctx.fillStyle="#ffe98a";ctx.fillText(label,sx,sy-R*1.16);
+ ctx.font="900 "+Math.max(9.5,Math.min(11.5,R*.24))+"px Nunito,sans-serif";
+ ctx.lineWidth=3.5;ctx.strokeText("▶ ENTER THE GATE ◀",sx,sy+R*1.3);
+ ctx.fillStyle="#fff";ctx.fillText("▶ ENTER THE GATE ◀",sx,sy+R*1.3);
+}
+function drawGateArrow(camX,camY,scale){
+ var g=G.gate,p=G.player;
+ var gsx=(g.x-camX)*scale+stageW/2,gsy=(g.y-camY)*scale+stageH/2;
+ if(gsx>56&&gsx<stageW-56&&gsy>56&&gsy<stageH-56)return; /* gate already clearly on screen */
+ var hx=(p.x-camX)*scale+stageW/2,hy=(p.y-camY)*scale+stageH/2;
+ var ang=Math.atan2(g.y-p.y,g.x-p.x);
+ var dist=Math.round(Math.hypot(g.x-p.x,g.y-p.y)/10);
+ var ax=hx+Math.cos(ang)*72,ay=hy+Math.sin(ang)*72;
+ ax=Math.max(38,Math.min(stageW-38,ax));ay=Math.max(58,Math.min(stageH-48,ay));
+ var bob=1+Math.sin(G.time*6)*.12;
+ ctx.save();ctx.translate(ax,ay);ctx.rotate(ang);ctx.scale(bob,bob);
+ ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(-11,-13);ctx.lineTo(-4,0);ctx.lineTo(-11,13);ctx.closePath();
+ ctx.fillStyle="#ffd94d";ctx.fill();ctx.lineWidth=3.5;ctx.strokeStyle="#7a5200";ctx.stroke();
+ ctx.restore();
+ ctx.font="900 11.5px Nunito,sans-serif";ctx.textAlign="center";
+ var tag="⭐ "+gateLabel()+" · "+dist+"m";
+ ctx.lineWidth=4;ctx.strokeStyle="rgba(4,36,26,.8)";
+ ctx.strokeText(tag,ax,ay+28);ctx.fillStyle="#ffe98a";ctx.fillText(tag,ax,ay+28);
+}
+function draw(){
+ var p=G.player;
+ /* camera eases out as the snake grows very long: head stays big and
+    prominent, more arena ahead becomes visible */
+ var targetScale=Math.max(.6,Math.min(1.28,stageH/455))*(1-Math.min(.5,Math.max(0,p.len-20)*.0015));
+ G.scale+=(targetScale-G.scale)*.035;
+ /* slight look-ahead so the arena in front of the head is clear */
+ var look=Math.min(105,34+p.len*.22);
+ var tx=p.x+Math.cos(p.angle)*look,ty=p.y+Math.sin(p.angle)*look;
+ G.camX+=(tx-G.camX)*.09;G.camY+=(ty-G.camY)*.09;
+ var scale=G.scale,camX=G.camX,camY=G.camY;
+ /* grass */
+ var grad=ctx.createRadialGradient(stageW/2,stageH/2,60,stageW/2,stageH/2,Math.max(stageW,stageH)*.75);
+ grad.addColorStop(0,"#159a63");grad.addColorStop(1,"#0a6b44");
+ ctx.fillStyle=grad;ctx.fillRect(0,0,stageW,stageH);
+ /* checker mowing stripes in world space */
+ var cell=180,ox=(-camX*scale+stageW/2)%(cell*2*scale),oy=(-camY*scale+stageH/2)%(cell*2*scale);
+ ctx.fillStyle="rgba(255,255,255,.045)";
+ for(var x=ox-cell*2*scale;x<stageW;x+=cell*2*scale)for(var y=oy-cell*2*scale;y<stageH;y+=cell*2*scale){
+   ctx.fillRect(x,y,cell*scale,cell*scale);ctx.fillRect(x+cell*scale,y+cell*scale,cell*scale,cell*scale);}
+ /* arena wall */
+ var wx=(0-camX)*scale+stageW/2,wy=(0-camY)*scale+stageH/2;
+ ctx.beginPath();ctx.arc(wx,wy,worldR()*scale,0,6.284);ctx.strokeStyle="#ff4d5e";ctx.lineWidth=10;ctx.stroke();
+ ctx.beginPath();ctx.arc(wx,wy,(worldR()+26)*scale,0,6.284);ctx.strokeStyle="rgba(255,77,94,.35)";ctx.lineWidth=22;ctx.stroke();
+ /* food */
+ G.food.forEach(function(f){
+   var sx=(f.x-camX)*scale+stageW/2,sy=(f.y-camY)*scale+stageH/2;
+   if(sx<-30||sy<-30||sx>stageW+30||sy>stageH+30)return;
+   var rr=f.r*scale*(1+Math.sin(G.time*4+f.ph)*.14);
+   ctx.beginPath();ctx.arc(sx,sy,rr*1.9,0,6.284);ctx.fillStyle=f.c+"33";ctx.fill();
+   ctx.beginPath();ctx.arc(sx,sy,rr,0,6.284);ctx.fillStyle=f.c;ctx.fill();
+   ctx.beginPath();ctx.arc(sx-rr*.3,sy-rr*.35,rr*.38,0,6.284);ctx.fillStyle="rgba(255,255,255,.85)";ctx.fill();
+ });
+ /* magnet attraction circle around the player's head */
+ var mR=magnetRadius();
+ if(mR>0&&p.alive){var mhx=(p.x-camX)*scale+stageW/2,mhy=(p.y-camY)*scale+stageH/2;
+   ctx.beginPath();ctx.arc(mhx,mhy,mR*scale,0,6.284);
+   ctx.strokeStyle="rgba(255,217,77,.45)";ctx.lineWidth=2.5;ctx.setLineDash([9,8]);ctx.stroke();ctx.setLineDash([]);
+   ctx.beginPath();ctx.arc(mhx,mhy,mR*scale,0,6.284);ctx.fillStyle="rgba(255,217,77,.05)";ctx.fill();}
+ /* power-ups */
+ G.power.forEach(function(pw){
+   var sx=(pw.x-camX)*scale+stageW/2,sy=(pw.y-camY)*scale+stageH/2;
+   if(sx<-60||sy<-60||sx>stageW+60||sy>stageH+60)return;
+   var bob=Math.sin(pw.ph*4)*5;
+   ctx.beginPath();ctx.arc(sx,sy+bob,26,0,6.284);ctx.fillStyle="#fff";ctx.fill();
+   ctx.lineWidth=4;ctx.strokeStyle="#ffd94d";ctx.stroke();
+   ctx.font="26px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(pw.kind==="magnet"?"🧲":pw.kind==="shield"?"🛡️":"✨",sx,sy+bob+1);ctx.textBaseline="alphabetic";
+ });
+ /* golden next-level gate portal */
+ if(G.gate)drawGate(camX,camY,scale);
+ /* snakes: CPU first, player last (prominent) */
+ G.snakes.forEach(function(s){if(s.alive&&!s.isPlayer)drawSnake(s,camX,camY,scale)});
+ if(p.alive)drawSnake(p,camX,camY,scale);
+ if(G.gate&&p.alive&&!G.over)drawGateArrow(camX,camY,scale);
+ /* goal progress */
+ if(!G.quick&&G.goal&&!G.over){
+   var g=G.goal,frac=0,txt="";
+   if(G.gate){frac=1;txt="⭐ Fed & grown! Gate is far — search! Follow arrow ➤ · "+Math.round(Math.hypot(G.gate.x-p.x,G.gate.y-p.y)/10)+"m";}
+   else{
+     var ff=g.food>0?Math.min(1,G.eaten/g.food):1,lf=Math.min(1,p.len/g.target);
+     frac=(ff+lf)/2;
+     txt=(g.food>0?("🍬 Food "+Math.min(G.eaten,g.food)+"/"+g.food+(ff>=1?" ✓":"")+"  ·  "):"")
+       +"🐍 Length "+Math.round(p.len)+"/"+g.target+(lf>=1?" ✓":"")
+       +(ff>=1&&lf<1?" — keep eating to grow!":lf>=1&&ff<1?" — keep eating!":"");
+   }
+   var bw=stageW<560?Math.min(380,stageW-16):Math.min(580,stageW*.72),bx=(stageW-bw)/2,by=stageW<560?stageH-128:stageH-42;
+   ctx.fillStyle="rgba(4,36,26,.72)";ctx.beginPath();ctx.roundRect(bx,by,bw,30,15);ctx.fill();
+   ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.roundRect(bx+3,by+3,Math.max(0,(bw-6)*Math.min(1,frac)),24,12);ctx.fill();
+   ctx.font="900 "+(stageW<560?12.5:14)+"px Nunito,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#12352a";
+   ctx.fillText(txt,stageW/2,by+16);ctx.textBaseline="alphabetic";
+ }
+ drawMap();
+}
+function drawMap(){
+ var w=184,c=w/2,k=(c-8)/worldR();
+ mapCtx.clearRect(0,0,w,w);
+ mapCtx.beginPath();mapCtx.arc(c,c,c-6,0,6.284);mapCtx.fillStyle="rgba(21,154,99,.5)";mapCtx.fill();
+ mapCtx.strokeStyle="rgba(255,77,94,.9)";mapCtx.lineWidth=3;mapCtx.stroke();
+ G.snakes.forEach(function(s){if(!s.alive)return;
+   mapCtx.beginPath();mapCtx.arc(c+s.x*k,c+s.y*k,s.isPlayer?7:4.5,0,6.284);
+   mapCtx.fillStyle=s.isPlayer?"#ffd94d":s.skin.c;mapCtx.fill();
+   if(s.isPlayer){mapCtx.strokeStyle="#fff";mapCtx.lineWidth=2.5;mapCtx.stroke();}});
+ if(G.gate){ /* pulsing gold star = next-level gate */
+   var gx=c+G.gate.x*k,gy=c+G.gate.y*k,pr=8+Math.sin(G.time*6)*2;
+   mapCtx.beginPath();mapCtx.arc(gx,gy,pr,0,6.284);
+   mapCtx.strokeStyle="#ffd94d";mapCtx.lineWidth=3;mapCtx.stroke();
+   mapCtx.font="13px sans-serif";mapCtx.textAlign="center";mapCtx.textBaseline="middle";
+   mapCtx.fillText("⭐",gx,gy+1);mapCtx.textBaseline="alphabetic";
+ }
+}
+function loop(t){
+ rafId=requestAnimationFrame(loop);lastFrameAt=Date.now();
+ if(!G||!$("game").classList.contains("on"))return;
+ var dt=Math.min(.033,(t-lastT)/1000||.016);lastT=t;
+ if(!G.paused&&!G.over){step(dt);draw();}
+ else if(!staticDrawn){draw();staticDrawn=true;} /* result/pause: draw once, then idle — no hang */
+}
+/* init */
+renderSkins();renderLevels();renderUpgrades();renderRewards();renderLeaderboard();renderMusic();renderFM();applyLang();applyAdPreview();
+console.log("Snake audit",window.__snakeAudit(),window.__musicSkinAudit());
+</script>
+<script src="../wcb-config.js"></script><script src="../wcb-ads.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../wcb-supabase.js"></script></body>
+</html>
