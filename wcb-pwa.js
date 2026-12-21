@@ -42,6 +42,54 @@
           document.head.appendChild(m);
         }
       });
+      /* Admin modal keyboard-safe (MatePad/tablet/phone). */
+      if (!document.getElementById("wcb-admin-kb-style")) {
+        var st = document.createElement("style");
+        st.id = "wcb-admin-kb-style";
+        st.textContent =
+          "#adminModal{place-items:start center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));overflow-y:auto}" +
+          "#adminModal .sheet{max-height:calc(var(--wcb-vvh,100dvh) - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-padding-bottom:120px}" +
+          "#adminUnlockWrap{position:sticky;bottom:0;background:linear-gradient(140deg,#2b1b63,#4b2fb3);padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:2}" +
+          "#adminPin{font-size:16px;min-height:52px;width:100%}" +
+          "#adminUnlockBtn{min-height:54px;width:100%}" +
+          "@media (max-height:500px){#adminModal .sheet{padding:14px}#adminModal h2{font-size:1.1rem!important}}";
+        document.head.appendChild(st);
+      }
+      function setVvh() {
+        var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        document.documentElement.style.setProperty("--wcb-vvh", h + "px");
+      }
+      setVvh();
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", setVvh);
+        window.visualViewport.addEventListener("scroll", setVvh);
+      }
+      window.addEventListener("resize", setVvh);
+      window.addEventListener("orientationchange", function () { setTimeout(setVvh, 250); });
+      var pin = document.getElementById("adminPin");
+      if (pin && !pin.dataset.wcbKb) {
+        pin.dataset.wcbKb = "1";
+        pin.addEventListener("focus", function () {
+          setTimeout(function () {
+            try { pin.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+            var btn = document.getElementById("adminUnlockBtn");
+            if (btn) setTimeout(function () {
+              try { btn.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+            }, 350);
+          }, 300);
+        });
+      }
+      var eye2 = document.getElementById("secretAccessBtn");
+      if (eye2 && !eye2.dataset.wcbKb) {
+        eye2.dataset.wcbKb = "1";
+        eye2.addEventListener("click", function () {
+          setTimeout(function () {
+            setVvh();
+            var pin2 = document.getElementById("adminPin");
+            if (pin2) { try { pin2.focus({ preventScroll: true }); } catch (e) { pin2.focus(); } }
+          }, 350);
+        });
+      }
       if (!document.querySelector('link[rel="apple-touch-icon"]')) {
         var l = document.createElement("link");
         l.rel = "apple-touch-icon"; l.href = "/icons/icon.svg";
