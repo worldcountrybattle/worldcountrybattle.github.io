@@ -89,6 +89,7 @@
     }).catch(function () { return { type: type, result: "AD_DISPLAY_ERROR" }; });
   }
   function maybeShow(placement) {
+    if (!navigator.onLine) return false; /* ads online only */
     if (isPiBrowser()) {
       /* Pi Ads exclusive: interstitial only at proper non-midgame
          placements, same frequency cap, never any other network. */
@@ -107,6 +108,7 @@
     return true;
   }
   function openBonusOffers() {
+    if (!navigator.onLine) return false; /* offers online only */
     if (isPiBrowser()) {
       /* Pi rewarded only — CPAgrip never opens inside Pi Browser.
          Returns a Promise of the real Pi result; AD_REWARDED still needs
@@ -136,65 +138,50 @@
   else hidePreviewSigns();
 })();
 
-/* Online-required guard (owner rule): the app/games must not be playable
-   offline. If the connection drops mid-game, a full-screen notice blocks
-   play until the internet returns; it then hides so the player can resume.
-   Online behaviour (Pi Ads inside Pi Browser, Monetag/CPAgrip outside)
-   is untouched. */
+/* Offline play: cached games keep playing. Small banner only, no hard block.
+   Local progress/scores queue in localStorage and sync placeholder runs
+   when back online (server ledger wiring remains secure-server phase). */
 (function () {
-  var overlay = null, checking = false;
+  var KEY = "wcb_offline_queue_v1", banner = null;
+  window.WCB_OFFLINE = {
+    queue: function (type, data) {
+      try {
+        var q = JSON.parse(localStorage.getItem(KEY) || "[]");
+        q.push({ type: type, data: data || {}, at: Date.now() });
+        localStorage.setItem(KEY, JSON.stringify(q.slice(-200)));
+      } catch (e) {}
+    },
+    pending: function () {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+    },
+    sync: function () {
+      /* Placeholder: keep queued until secure server RPC accepts them.
+         Never credit payout points from local queue alone. */
+      if (!navigator.onLine) return;
+      try { window.dispatchEvent(new CustomEvent("wcb:online-sync", { detail: window.WCB_OFFLINE.pending() })); } catch (e) {}
+    }
+  };
   function build() {
-    var box = document.createElement("div");
-    box.setAttribute("role", "alertdialog");
-    box.setAttribute("aria-label", "Internet required");
-    box.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:grid;" +
-      "place-items:center;padding:24px;text-align:center;color:#fff;" +
-      "font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;" +
-      "background:radial-gradient(120% 90% at 50% 0%,#2a1a6e 0%,#0a1236 62%)";
-    box.innerHTML =
-      '<div style="max-width:400px;width:100%">' +
-      '<div style="font-size:3rem;line-height:1">\uD83D\uDCF6</div>' +
-      '<h1 style="margin:16px 0 10px;font-size:1.7rem;font-weight:900">Internet Required</h1>' +
-      '<p style="margin:0 0 8px;font-size:1.05rem;line-height:1.55;font-weight:700;color:#d9d4ff">' +
-      'World Country Battle needs an internet connection to play.</p>' +
-      '<p style="margin:0;font-size:1.05rem;line-height:1.55;font-weight:700;color:#d9d4ff">' +
-      'Please turn on your Wi-Fi or mobile data.</p>' +
-      '<button type="button" style="margin-top:20px;width:100%;min-height:54px;border:0;' +
-      'border-radius:999px;cursor:pointer;font:inherit;font-weight:900;font-size:1.05rem;' +
-      'color:#241b4d;background:linear-gradient(120deg,#ffb703,#ff8a00);' +
-      'box-shadow:0 8px 22px rgba(0,0,0,.35)">Try Again</button>' +
-      '<p style="margin-top:16px;font-size:.92rem;color:#a79fe0">' +
-      'Your account, points and progress are safe.</p></div>';
-    box.querySelector("button").addEventListener("click", function () { verify(true); });
-    return box;
+    var b = document.createElement("div");
+    b.setAttribute("role", "status");
+    b.textContent = "Offline mode — games still play. Points, ads & payouts sync when online.";
+    b.style.cssText = "position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));" +
+      "z-index:2147483000;background:#241b4d;color:#fff;border:2px solid #ffb703;border-radius:999px;" +
+      "padding:10px 16px;text-align:center;font:800 13px Nunito,system-ui,sans-serif;" +
+      "box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none";
+    return b;
   }
-  function show() {
-    if (!overlay) overlay = build();
-    if (!overlay.parentNode && document.body) document.body.appendChild(overlay);
+  function update() {
+    if (!navigator.onLine) {
+      if (!banner) banner = build();
+      if (!banner.parentNode && document.body) document.body.appendChild(banner);
+    } else {
+      if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+      window.WCB_OFFLINE.sync();
+    }
   }
-  function hide() {
-    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-  }
-  function verify(reloadIfOnline) {
-    if (checking) return;
-    checking = true;
-    var done = function (online) {
-      checking = false;
-      if (online) { hide(); if (reloadIfOnline) location.reload(); }
-      else show();
-    };
-    try {
-      fetch("/manifest.webmanifest?ping=" + Date.now(),
-        { method: "HEAD", cache: "no-store" })
-        .then(function (res) { done(!!res); })
-        .catch(function () { done(false); });
-    } catch (e) { done(false); }
-  }
-  window.addEventListener("offline", function () { verify(false); });
-  window.addEventListener("online", function () { verify(false); });
-  if (!navigator.onLine) {
-    if (document.body) verify(false);
-    else document.addEventListener("DOMContentLoaded", function () { verify(false); });
-  }
-  setInterval(function () { if (!navigator.onLine) verify(false); }, 20000);
+  window.addEventListener("offline", update);
+  window.addEventListener("online", update);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", update);
+  else update();
 })();

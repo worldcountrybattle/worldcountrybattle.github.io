@@ -1,18 +1,1 @@
-{
-  "name": "World Country Battle — Play & Earn",
-  "short_name": "Country Battle",
-  "description": "Play 17 fun games, invite friends, earn points, join country leaderboards and community seasons.",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a1236",
-  "theme_color": "#4b2fb3",
-  "lang": "en",
-  "categories": ["games", "entertainment"],
-  "icons": [
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
-  ]
-}
+{"background_color":"#0a1236","categories":["games","entertainment"],"description":"Play fun games, invite friends, earn points, join country leaderboards and community seasons. Pi and Non-Pi users welcome. Works offline after first open.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon.svg","type":"image/svg+xml"},{"purpose":"any","sizes":"512x512","src":"icons/icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"192x192","src":"icons/icon-maskable.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"512x512","src":"icons/icon-maskable.svg","type":"image/svg+xml"}],"id":"/","lang":"en","name":"World Country Battle — Play & Earn","orientation":"portrait","scope":"/","short_name":"Country Battle","start_url":"/?source=pwa","theme_color":"#4b2fb3"}

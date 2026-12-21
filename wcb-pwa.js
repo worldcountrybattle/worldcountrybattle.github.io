@@ -16,10 +16,65 @@
   } catch (e) {}
   var standalone = window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
+  /* Welcome Back clean English UI + discreet owner eye + iOS meta. */
+  function welcomeFix() {
+    try {
+      var tap = document.getElementById("tapEnterPreview");
+      if (tap) tap.innerHTML = "\u25B6 TAP HERE TO PLAY<small>Continue as Guest</small>";
+      var eyeWrap = document.getElementById("secretAccessWrap");
+      if (eyeWrap) {
+        eyeWrap.style.opacity = "0.35";
+        var eyeBtn = eyeWrap.querySelector("button");
+        if (eyeBtn) {
+          eyeBtn.setAttribute("aria-label", "Owner access");
+          eyeBtn.style.width = "34px"; eyeBtn.style.height = "34px";
+          eyeBtn.style.minHeight = "34px"; eyeBtn.style.border = "0";
+          eyeBtn.style.background = "transparent"; eyeBtn.style.boxShadow = "none";
+          var svg = eyeBtn.querySelector("svg");
+          if (svg) { svg.style.width = "18px"; svg.style.height = "18px"; }
+        }
+      }
+      [["apple-mobile-web-app-capable","yes"],["mobile-web-app-capable","yes"],
+       ["apple-mobile-web-app-status-bar-style","black-translucent"],
+       ["apple-mobile-web-app-title","Country Battle"]].forEach(function (kv) {
+        if (!document.querySelector('meta[name="' + kv[0] + '"]')) {
+          var m = document.createElement("meta"); m.name = kv[0]; m.content = kv[1];
+          document.head.appendChild(m);
+        }
+      });
+      if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+        var l = document.createElement("link");
+        l.rel = "apple-touch-icon"; l.href = "/icons/icon.svg";
+        document.head.appendChild(l);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", welcomeFix);
+  else welcomeFix();
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
-        .then(function (reg) { if (reg) reg.update(); }).catch(function () {});
+        .then(function (reg) {
+          if (!reg) return;
+          reg.update();
+          function warm() {
+            var sw = reg.active || reg.waiting || reg.installing;
+            if (sw) sw.postMessage({ type: "WCB_CACHE_ALL" });
+          }
+          if (navigator.serviceWorker.controller) warm();
+          navigator.serviceWorker.addEventListener("controllerchange", warm);
+          reg.addEventListener("updatefound", function () {
+            var nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener("statechange", function () {
+              if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                /* New version ready: activate quietly, next open uses it. */
+                nw.postMessage({ type: "SKIP_WAITING" });
+              }
+            });
+          });
+          setInterval(function () { reg.update(); }, 3600000);
+        }).catch(function () {});
     });
   }
   if (standalone) return;
