@@ -105,12 +105,8 @@
         .then(function (reg) {
           if (!reg) return;
           reg.update();
-          function warm() {
-            var sw = reg.active || reg.waiting || reg.installing;
-            if (sw) sw.postMessage({ type: "WCB_CACHE_ALL" });
-          }
-          if (navigator.serviceWorker.controller) warm();
-          navigator.serviceWorker.addEventListener("controllerchange", warm);
+          /* No game caching: ordinary users must be online to play/earn.
+             Owner offline play is private Owner Offline ZIP only. */
           reg.addEventListener("updatefound", function () {
             var nw = reg.installing;
             if (!nw) return;

@@ -138,46 +138,45 @@
   else hidePreviewSigns();
 })();
 
-/* Offline play: cached games keep playing. Small banner only, no hard block.
-   Local progress/scores queue in localStorage and sync placeholder runs
-   when back online (server ledger wiring remains secure-server phase). */
+/* Online-required rule: ordinary users cannot play/earn offline.
+   Full-screen Internet Required block when connection drops (incl. mid-game).
+   Owner offline play is private Owner Offline ZIP only; Admin secret-code
+   verification is server RPC and cannot securely unlock offline client-side. */
 (function () {
-  var KEY = "wcb_offline_queue_v1", banner = null;
+  var block = null;
   window.WCB_OFFLINE = {
-    queue: function (type, data) {
-      try {
-        var q = JSON.parse(localStorage.getItem(KEY) || "[]");
-        q.push({ type: type, data: data || {}, at: Date.now() });
-        localStorage.setItem(KEY, JSON.stringify(q.slice(-200)));
-      } catch (e) {}
-    },
-    pending: function () {
-      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
-    },
-    sync: function () {
-      /* Placeholder: keep queued until secure server RPC accepts them.
-         Never credit payout points from local queue alone. */
-      if (!navigator.onLine) return;
-      try { window.dispatchEvent(new CustomEvent("wcb:online-sync", { detail: window.WCB_OFFLINE.pending() })); } catch (e) {}
-    }
+    queue: function () { return false; },
+    pending: function () { return []; },
+    sync: function () {}
   };
   function build() {
     var b = document.createElement("div");
-    b.setAttribute("role", "status");
-    b.textContent = "Offline mode — games still play. Points, ads & payouts sync when online.";
-    b.style.cssText = "position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));" +
-      "z-index:2147483000;background:#241b4d;color:#fff;border:2px solid #ffb703;border-radius:999px;" +
-      "padding:10px 16px;text-align:center;font:800 13px Nunito,system-ui,sans-serif;" +
-      "box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none";
+    b.id = "wcb-internet-required";
+    b.setAttribute("role", "alertdialog");
+    b.setAttribute("aria-label", "Internet Required");
+    b.innerHTML = '<div style="max-width:400px;text-align:center">' +
+      '<div style="font-size:54px">\uD83C\uDF10</div>' +
+      '<h2 style="margin:14px 0 8px;font-size:1.6rem">Internet Required</h2>' +
+      '<p style="color:#d9d4ff;font-weight:700;line-height:1.55;margin:0 0 18px">' +
+      'World Country Battle needs an internet connection to play and earn points. ' +
+      'Please reconnect to continue.</p>' +
+      '<button type="button" style="width:100%;min-height:54px;border:0;border-radius:999px;' +
+      'font-weight:900;font-size:1.05rem;color:#241b4d;cursor:pointer;' +
+      'background:linear-gradient(120deg,#ffb703,#ff8a00)">Try Again</button></div>';
+    b.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;" +
+      "padding:24px;color:#fff;font-family:Nunito,system-ui,sans-serif;" +
+      "background:radial-gradient(120% 90% at 50% 0%,#2a1a6e 0%,#0a1236 62%)";
+    b.querySelector("button").addEventListener("click", function () {
+      if (navigator.onLine) update(); else location.reload();
+    });
     return b;
   }
   function update() {
     if (!navigator.onLine) {
-      if (!banner) banner = build();
-      if (!banner.parentNode && document.body) document.body.appendChild(banner);
-    } else {
-      if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
-      window.WCB_OFFLINE.sync();
+      if (!block) block = build();
+      if (!block.parentNode && document.body) document.body.appendChild(block);
+    } else if (block && block.parentNode) {
+      block.parentNode.removeChild(block);
     }
   }
   window.addEventListener("offline", update);
